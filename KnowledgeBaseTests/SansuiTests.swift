@@ -95,8 +95,10 @@ struct SansuiTests {
         let i = "就寝90分前の入浴は体温の変化を通じて寝つきを助ける"
         #expect(SansuiQuiz.parse("Q: 寝つきを助けるには、いつ入浴する？\nA: 就寝90分前", insight: i) == QuizFace(question: "寝つきを助けるには、いつ入浴する？", answer: i))
         #expect(SansuiQuiz.parse("**Q：** 入浴が寝つきを助けるのはなぜ？\n\n**A：** 体温の変化", insight: i)?.answer == i)
-        #expect(SansuiQuiz.parse("Q: 就寝90分前の入浴は何を助ける？\nA: 就寝90分前", insight: i) == nil)   // 答えが漏れている
-        #expect(SansuiQuiz.parse("Q: 日本の首都はどこですか？\nA: 東京", insight: i) == nil)              // 要点にない答え
+        #expect(SansuiQuiz.parse("Q: 就寝90分前の入浴は、体温の変化を通じて寝つきを助ける？\nA: はい", insight: i) == nil)   // 要点を言い尽くしている
+        #expect(SansuiQuiz.parse("Q: 日本の首都はどこですか？\nA: 東京", insight: i) == nil)                          // 別の話
+        #expect(SansuiQuiz.parse("Q: 就寝30分前の入浴は何を助ける？\nA: 寝つき", insight: i) == nil)                  // 要点にない数
+        #expect(SansuiQuiz.parse("Q: 入浴は寝つきを助けます\nA: 寝つき", insight: i) == nil)                          // 問いになっていない
         #expect(SansuiQuiz.parse("すみません、作れません", insight: i) == nil)
         #expect(SansuiQuiz.parse("Q: When should you take a bath?\nA: 90 minutes before bed",
                                  insight: "A bath 90 minutes before bed helps you sleep") != nil)
@@ -105,26 +107,20 @@ struct SansuiTests {
                     "Q:\n寝つきを助けるには、いつ入浴する？\n\nA:\n「就寝90分前」", "Frage: 寝つきを助けるには、いつ入浴する？\nAntwort: 就寝90分前",
                     "Here is the question:\n\nQ: 寝つきを助けるには、いつ入浴する？\nA: 就寝90分前", "Sure! Here is one: \nA: 就寝90分前\nQ: 寝つきを助けるには、いつ入浴する？",
                     "作りました：\n\nA:\n就寝90分前\nQ: 寝つきを助けるには、いつ入浴する？",
+                    "K: 例\nA: 例\nQ: 頼みごとに1つ添えるものは？\n\nK: 就寝90分前の入浴\nA: 就寝90分前\nQ: 寝つきを助けるには、いつ入浴する？",
                     "P: 寝つきを助けるには、いつ入浴する？\nR: 就寝90分前"] {
             #expect(SansuiQuiz.parse(raw, insight: i) == QuizFace(question: "寝つきを助けるには、いつ入浴する？", answer: i), "\(raw)")
         }
-        #expect(SansuiQuiz.parse("Q: 最初にすることは何ですか？\nA: 「守」から始める", insight: "学びは「守」から始めるとよく身につく") != nil)
+        #expect(SansuiQuiz.parse("Q: 学びは何から始めるとよい？\nA: 「守」から始める", insight: "学びは「守」から始めるとよく身につく") != nil)
         #expect(SansuiQuiz.parse("A: 就寝90分前\nQ: 寝つきを助けるには、いつ入浴する？", insight: i) != nil)   // 順番は逆でもよい
-        #expect(SansuiQuiz.parse("Q: 入浴はなぜよいのですか？\nA: " + i, insight: i) == nil)            // 全文の丸写し
     }
 
-    /// 要点と違う数・語の一部・否定の取りこぼしは、答えとして見せない。
-    @Test func answersMustBeExactExcerpts() {
-        for (i, a) in [("A bath 90 minutes before bed helps you sleep", "30 minutes before bed"), ("就寝90分前の入浴は寝つきを助ける", "就寝30分前の入浴"),
-                       ("寝る1〜2時間前に入浴する", "12時間前"), ("寝る1〜2時間前に入浴する", "2時間前"), ("It grew by 1.5% last year", "15%"),
-                       ("It changed by -5% this year", "5%"), ("A bath 90 minutes before bed", "9"), ("Rationale Planung hilft", "rat"),
-                       ("Coffee does not help sleep", "coffee helps sleep"), ("It costs 1,000 yen", "1")] {
-            #expect(!SansuiQuiz.isExcerpt(a, of: i), "\(i) / \(a)")
-        }
-        for (i, a) in [("会議メモは「要点・決定事項・宿題」に分けて要約させる", "要点、決定事項、宿題"), ("寝る1〜2時間前に入浴する", "1~2 時間前"),
-                       ("It grew by 1.5% last year", "1.5 %"), ("저축은 월급날에 먼저 떼어 둔다", "월급날"), ("It costs 1,000 yen", "1,000 yen"),
-                       ("AI に例を1つ添える", "例を 1 つ"), ("Summarize as key points, decisions and to-dos", "Key points, decisions and to-dos.")] {
-            #expect(SansuiQuiz.isExcerpt(a, of: i), "\(i) / \(a)")
+    /// AI がどんな答えを書いても、見せるのは自分の要点。
+    @Test func answerIsAlwaysTheKeyPointItself() {
+        for (q, a, i) in [("How long before bed should you bathe?", "30 minutes", "A bath 90 minutes before bed helps you sleep"),
+                          ("What happens when you drink coffee?", "You sleep better", "Coffee does not help sleep"),
+                          ("家計簿は、どの要素を優先するべき？", "細かさ", "家計簿は、細かさより続けやすさを優先する")] {
+            #expect(SansuiQuiz.parse("A: \(a)\nQ: \(q)", insight: i) == QuizFace(question: q, answer: i))
         }
     }
 

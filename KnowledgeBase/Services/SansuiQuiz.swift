@@ -136,32 +136,34 @@ nonisolated enum SansuiQuiz {
 
     // MARK: AI が作った問いの点検
 
-    /// 「Q: … / A: …」を読み取り、答えが漏れている問い・要点にない答えは捨てる。
-    /// AI の答えは点検にだけ使う (要点からの抜き出しで、問いに漏れていないこと)。
-    /// 画面に出す答えは要点そのものなので、AI が答えを間違えて見せることはない。
+    /// AI の出力から問いを読み取り、使えないものは捨てる。
+    /// 画面に出す答えは要点そのもの。AI の書いた答えは使わないので、間違った答えを見せることはない。
     static func parse(_ raw: String, insight: String) -> QuizFace? {
-        // 見出しは言語によって訳されることがある。順番はどちらでもよい。
-        guard let rawQ = field(/(?:Question|Pregunta|Frage|問題|问题|問い|질문|문제|Q|P|F)/, in: raw),
-              let rawA = field(/(?:Answer|Respuesta|Antwort|答え|答案|回答|정답|답|答|A|R)/, in: raw) else { return nil }
-        let q = unquoted(rawQ), a = unquoted(rawA).trimmingCharacters(in: CharacterSet(charactersIn: "。．. "))
-        // 要点のほとんどを抜き出しただけの答えは、問いになっていない
-        guard (6...120).contains(q.count), (1...80).contains(a.count), a.count * 10 <= insight.count * 7,
-              !contains(q, a), !contains(q, insight), isExcerpt(a, of: insight) else { return nil }
+        // 見出しは言語によって訳されることがある
+        guard let rawQ = field(/(?:Question|Pregunta|Frage|問題|问题|問い|질문|문제|Q|P|F)/, in: raw) else { return nil }
+        let q = unquoted(rawQ)
+        guard (6...120).contains(q.count), q.contains(where: { "?？".contains($0) }),
+              numbers(q).isSubset(of: numbers(insight)),   // 要点にない数を問いに書いていない
+              askableCoverage.contains(coverage(of: insight, by: q)) else { return nil }
         return QuizFace(question: q, answer: insight)
     }
 
-    /// 「見出し: 中身」の中身 (次の見出しか行末まで)。
+    /// 問いが要点のことばをどれだけ使っているか。少なすぎれば別の話、多すぎれば答えを言ってしまっている。
+    static let askableCoverage = 0.06...0.72
+
+    /// 「見出し: 中身」の中身 (次の見出しか行末まで)。例を復唱してから答えることがあるので、最後のものを使う。
     private static func field(_ label: Regex<Substring>, in raw: String) -> String? {
         // 「A:」だけの行は次の行とつなぎ、1 行に詰まった見出しは行を分ける (前置きの文とはつながない)
         let text = raw.replacing(/(^|\n)([\s*#\-]*(?:Question|Pregunta|Frage|Answer|Respuesta|Antwort|問題|问题|問い|질문|문제|答え|答案|回答|정답|답|答|[QAPFR])\s*\d*[\s*]*[:：])[ *]*\n+\s*/.ignoresCase(), with: { "\($0.1)\($0.2) " })
             .replacing(/[ *　]+([QAPFR]\s*\d*\s*\**\s*[:：])/.ignoresCase(), with: { "\n\($0.1)" })
+        var found: String?
         for line in text.split(whereSeparator: \.isNewline) {
             guard let i = line.firstIndex(where: { $0 == ":" || $0 == "：" }) else { continue }
             let head = line[..<i].filter { !" *#-　".contains($0) && !$0.isNumber }
             let value = line[line.index(after: i)...].trimmingCharacters(in: CharacterSet(charactersIn: " *　"))
-            if !value.isEmpty, (try? label.ignoresCase().wholeMatch(in: String(head))) != nil { return value }
+            if !value.isEmpty, (try? label.ignoresCase().wholeMatch(in: String(head))) != nil { found = value }
         }
-        return nil
+        return found
     }
 
     /// 両端が対になっている引用符だけを外す。
@@ -175,16 +177,6 @@ nonisolated enum SansuiQuiz {
         return s
     }
 
-    /// 答えの各部分 (読点などで区切った単位) が要点にそのまま現れ、数も同じ形で現れるか。
-    static func isExcerpt(_ answer: String, of insight: String) -> Bool {
-        guard numbers(answer).isSubset(of: numbers(insight)) else { return false }
-        // 「1,000」の途中では区切らない
-        let parts = answer.replacing(/(\d),(\d)/) { "\($0.1)\($0.2)" }
-            .split(whereSeparator: { "、，,・;；。/".contains($0) }).map(String.init).filter { !normalized($0).isEmpty }
-        let whole = insight.replacing(/(\d),(\d)/) { "\($0.1)\($0.2)" }
-        return !parts.isEmpty && parts.allSatisfy { contains(whole, $0) }
-    }
-
     // MARK: 共通
 
     /// 小数・範囲・符号・% を保った数の集まり。「1〜2」と「12」、「1.5%」と「15%」を区別する。
@@ -195,29 +187,23 @@ nonisolated enum SansuiQuiz {
         })
     }
 
-    /// 比べるための形: 記号は空白に、かな漢字のまわりの空白は詰める。
-    private static func normalized(_ s: String) -> [Character] {
-        let folded = s.folding(options: [.caseInsensitive, .widthInsensitive, .diacriticInsensitive], locale: nil)
-        var out: [Character] = []
-        for c in folded {
-            if c.isLetter || c.isNumber || c == "%" {
-                if out.last == " ", out.count > 1, !(isWordLatin(c) && isWordLatin(out[out.count - 2])) { out.removeLast() }
-                out.append(c)
-            } else if !out.isEmpty, out.last != " " { out.append(" ") }
+    /// text の内容のうち other にも現れる割合。かな漢字・ハングルは 2 文字ずつ、欧文と数は単語 (先頭 5 文字) で比べる。
+    static func coverage(of text: String, by other: String) -> Double {
+        func grams(_ s: String) -> Set<String> {
+            var out = Set<String>(), word = "", prev: Character?
+            func endWord() { if word.count >= 4 || word.contains(where: \.isNumber) { out.insert(String(word.prefix(5))) }; word = "" }
+            for c in s.folding(options: [.caseInsensitive, .widthInsensitive, .diacriticInsensitive], locale: nil) {
+                if isWordLatin(c) { word.append(c); prev = nil; continue }
+                endWord()
+                guard c.isLetter else { prev = nil; continue }
+                if let prev { out.insert(String([prev, c])) }
+                prev = c
+            }
+            endWord()
+            return out
         }
-        if out.last == " " { out.removeLast() }
-        return out
-    }
-    /// 欧文と数は語の途中では一致とみなさない (rat と Rationale、9 と 90)。
-    private static func contains(_ text: String, _ part: String) -> Bool {
-        let t = normalized(text), p = normalized(part)
-        guard !p.isEmpty, t.count >= p.count else { return false }
-        return (0...(t.count - p.count)).contains { i in
-            guard t[i] == p[0], Array(t[i..<(i + p.count)]) == p else { return false }
-            if i > 0, isWordLatin(p[0]), isWordLatin(t[i - 1]) { return false }
-            let end = i + p.count
-            return !(end < t.count && isWordLatin(p[p.count - 1]) && isWordLatin(t[end]))
-        }
+        let x = grams(text)
+        return x.isEmpty ? 0 : Double(x.intersection(grams(other)).count) / Double(x.count)
     }
     private static func isWordLatin(_ c: Character) -> Bool {
         guard let u = c.unicodeScalars.first else { return false }
