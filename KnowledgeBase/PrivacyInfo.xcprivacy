@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- アプリ本体はトラッキングを行わない -->
+	<!-- アプリ本体のコードはトラッキングを行わない。広告 SDK のぶんは SDK 同梱の申告にあり、追跡の許可 (ATT) を求める -->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>

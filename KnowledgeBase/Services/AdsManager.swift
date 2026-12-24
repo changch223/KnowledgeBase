@@ -97,11 +97,12 @@ final class AdsManager: NSObject {
     }
 
     /// 追跡の許可を 1 回だけ求める (回答済みなら画面は出ない)。画面テストでは出さない。
-    private func requestTrackingPermission() async {
+    /// 戻り値 false = まだ答えていない (前面でないと、画面を出さずに未回答で返ることがある)。
+    private func requestTrackingPermission() async -> Bool {
         #if DEBUG
-        if ScreenshotDemo.isEnabled, !UserDefaults.standard.bool(forKey: "askTracking") { return }
+        if ScreenshotDemo.isEnabled, !UserDefaults.standard.bool(forKey: "askTracking") { return true }
         #endif
-        _ = await ATTrackingManager.requestTrackingAuthorization()
+        return await ATTrackingManager.requestTrackingAuthorization() != .notDetermined
     }
 
     func presentPrivacyOptions() async {
@@ -125,7 +126,8 @@ final class AdsManager: NSObject {
 
     private func gatherConsentAndStart() async -> Bool {
         guard await gatherConsent() else { return false }
-        await requestTrackingPermission()
+        // 未回答のままなら SDK を起動せず、次の表示機会に聞き直す。
+        guard await requestTrackingPermission() else { return false }
 
         let request = MobileAds.shared.requestConfiguration
         request.maxAdContentRating = .general

@@ -14,6 +14,8 @@ struct HomeAdSlot: View {
     /// 直前のカードとの間隔。広告が無いときに余白だけ残さないよう、枠の内側に持つ。
     let topSpacing: CGFloat
     @State private var ads = AdsManager.shared
+    @State private var width: CGFloat = 0
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         if ads.isEnabled {
@@ -21,7 +23,13 @@ struct HomeAdSlot: View {
                 Color.clear
                     .frame(maxWidth: .infinity)
                     .frame(height: 0)
-                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
+                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { newWidth in
+                        width = newWidth
+                        Task { await ads.loadHomeBanner(width: newWidth) }
+                    }
+                    // 許可の確認や広告が途中で終わっていたら、前面に戻ったときにやり直す (読み込み済みなら何もしない)。
+                    .onChange(of: scenePhase) { _, phase in
+                        guard phase == .active else { return }
                         Task { await ads.loadHomeBanner(width: width) }
                     }
                 #if canImport(GoogleMobileAds)
