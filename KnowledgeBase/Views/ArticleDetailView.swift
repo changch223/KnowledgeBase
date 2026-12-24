@@ -512,7 +512,8 @@ struct ArticleDetailView: View {
         switch status {
         case .failed:
             return true
-        case .extracting:
+        case .extracting, .pending:
+            // spec 111: 利用制限で止まった .pending も、待たずに手動で続きを始められる。
             // active task が在れば本当に処理中、無ければ stale
             return monitor.tasksByArticle[article.id] == nil
         default:

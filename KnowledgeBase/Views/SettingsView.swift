@@ -363,6 +363,7 @@ struct SettingsView: View {
         .scrollContentBackground(.hidden)
         .background(DS.Color.washiBackground)
         .navigationTitle("settings.title")
+        .task { await AdsManager.shared.refreshPrivacyOptions() }  // spec 111
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(DS.Color.washiBackground, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)

@@ -26,9 +26,10 @@ private final class CountingConceptService: ConceptSynthesisServiceProtocol {
     var ingested: [UUID] = []
     var resynthesizeCalls = 0
     func processNewArticle(article: Article) async {}
-    func ingestArticle(_ article: Article) async { ingested.append(article.id) }
+    func ingestArticle(_ article: Article) async { ingested.append(article.id); await onIngest?() }
     func processConceptHierarchy(article: Article, hierarchy: ConceptHierarchyOutput) async {}
     func resynthesize(_ conceptPage: ConceptPage) async {}
+    var onIngest: (() async -> Void)?
     func resynthesizeAllStale() async { resynthesizeCalls += 1 }
     func backfillFromExistingArticles() async {}
 }
@@ -309,5 +310,152 @@ struct UsageLimitResumeTests {
         await sut.resume()
         #expect(knowledge.retried == [broken.id, broken.id])
         #expect(queue.ids == [])
+    }
+
+    // MARK: 検証で見つかった取りこぼし
+
+    private func coordinator(
+        _ context: ModelContext, _ knowledge: ScriptedKnowledgeService, _ concept: CountingConceptService,
+        pending: PendingConceptIngestStore, queue: IncompleteArticleQueue,
+        available: @escaping @MainActor () -> Bool = { true }, active: Bool = false,
+        sleep: @escaping @MainActor (Double) async -> Void = { _ in }
+    ) -> AIResumeCoordinator {
+        AIResumeCoordinator(
+            context: context, knowledgeService: knowledge, conceptSynthesisService: concept, recoveryRunner: nil,
+            pendingIngest: pending, incompleteQueue: queue, isAIAvailable: available,
+            isAppActive: { active }, sleep: sleep
+        )
+    }
+
+    /// 1 回の停止で何度知らせが来ても、待ち時間の枠は 1 つしか使わない。
+    @Test func manyNotesUseOneRetrySlot() async throws {
+        let context = try makeContext()
+        var waits: [Double] = []
+        let sut = coordinator(
+            context, ScriptedKnowledgeService(), CountingConceptService(),
+            pending: PendingConceptIngestStore(defaults: defaults()), queue: IncompleteArticleQueue(defaults: defaults()),
+            active: true, sleep: { waits.append($0); try? await Task.sleep(for: .seconds(30)) }
+        )
+        for _ in 0..<4 { sut.noteLimited() }
+        for _ in 0..<50 { await Task.yield() }
+        #expect(waits == [60])
+    }
+
+    /// 実行中に前面へ戻っても、走っている仕事を取り消さず、終わってからもう一度進める。
+    @Test func foregroundDuringRunNeverCancelsIt() async throws {
+        let context = try makeContext()
+        let knowledge = ScriptedKnowledgeService()
+        let concept = CountingConceptService()
+        let pending = PendingConceptIngestStore(defaults: defaults())
+        let target = article(context, chars: 270)
+        pending.add(target.id)
+        let sut = coordinator(context, knowledge, concept, pending: pending, queue: IncompleteArticleQueue(defaults: defaults()))
+        var wasCancelled = false
+        concept.onIngest = { [weak sut] in
+            guard concept.ingested.count == 1 else { return }
+            sut?.noteLimited()
+            sut?.appDidBecomeActive()
+            await Task.yield()
+            wasCancelled = Task.isCancelled
+        }
+        sut.noteLimited()
+        sut.appDidBecomeActive()
+        for _ in 0..<500 where !pending.ids.isEmpty { await Task.yield() }
+        #expect(!wasCancelled)
+        #expect(knowledge.backfills == 2)
+        #expect(concept.ingested == [target.id, target.id])   // 途中で止まった記事は控えに残り、やり直された
+        #expect(pending.ids.isEmpty)
+    }
+
+    /// AI が使えない間は、控えも読み直し待ちも消費しない。
+    @Test func nothingIsConsumedWhileAIUnavailable() async throws {
+        let context = try makeContext()
+        let knowledge = ScriptedKnowledgeService()
+        let concept = CountingConceptService()
+        let pending = PendingConceptIngestStore(defaults: defaults())
+        let queue = IncompleteArticleQueue(defaults: defaults())
+        let target = article(context, chars: 270)
+        pending.add(target.id); queue.set([target.id])
+        var available = false
+        let sut = coordinator(context, knowledge, concept, pending: pending, queue: queue, available: { available })
+        await sut.resume()
+        #expect(knowledge.backfills == 0 && concept.ingested.isEmpty)
+        #expect(pending.ids == [target.id] && queue.ids == [target.id])
+        available = true
+        await sut.resume()
+        #expect(pending.ids.isEmpty && queue.ids == [])
+    }
+
+    @Test func retryReportsUnfinishedWhenAIUnavailable() async throws {
+        let context = try makeContext()
+        let checker = MockAvailabilityChecker()
+        checker.isAvailable = false
+        let sut = DefaultKnowledgeExtractionService(
+            extractor: KnowledgeExtractor(session: MockLanguageModelSession()),
+            store: SwiftDataArticleKnowledgeStore(context: context), availabilityChecker: checker,
+            chunkProgressStore: SwiftDataChunkProgressStore(context: context)
+        )
+        let target = article(context, chars: 6000)
+        let old = ExtractedKnowledge(article: target, status: .partiallySucceeded, chunkProcessedCount: 2, chunkTotalCount: 9)
+        context.insert(old); target.extractedKnowledge = old
+        #expect(await sut.retryIncomplete(article: target) == false)
+        #expect(old.status == .partiallySucceeded)
+    }
+
+    @Test func retryDoesNotReplaceWithWorseResult() async throws {
+        let context = try makeContext()
+        let session = MockLanguageModelSession()
+        session.chunkResultQueue = [okChunk]
+        session.nextChunkResult = .failure(OtherError(description: "refusal(...)"))
+        let sut = service(context, session)
+        let target = article(context, chars: 6000)
+        let old = ExtractedKnowledge(article: target, status: .partiallySucceeded, essence: "前の一言",
+                                     chunkProcessedCount: 5, chunkTotalCount: 9)
+        context.insert(old); target.extractedKnowledge = old
+        #expect(await sut.retryIncomplete(article: target) == true)
+        #expect(old.essence == "前の一言")
+        #expect(old.chunkProgress?.isEmpty == true)
+    }
+
+    /// 記事 3 件以上のトピックは記事ごとの要約を経由する。そこで制限されても、良いまとめを残す。
+    @Test func limitedLayeredTopicKeepsGoodSummary() async throws {
+        let context = try makeContext()
+        let session = MockLanguageModelSession()
+        session.nextConceptSummaryChunkResult = .failure(DeviceRateLimitError())
+        session.nextConceptSynthesisResult = .success(ConceptSynthesisOutput(summary: "欠けた材料のまとめ。", crossSourceInsights: ["x"]))
+        let sut = FoundationModelsConceptSynthesisService(
+            session: session, availability: MockAvailabilityChecker(),
+            fallback: FallbackConceptSynthesisService(context: context),
+            context: context, pendingIngestStore: PendingConceptIngestStore(defaults: defaults())
+        )
+        let page = ConceptPage(name: "トピック", categoryRaw: "テクノロジー")
+        context.insert(page)
+        page.summary = "良いまとめ"
+        page.isStale = true
+        page.relatedArticles = (0..<4).map { article(context, chars: 270, url: "https://example.com/h\($0)") }
+        await sut.resynthesizeAllStale()
+        #expect(session.conceptSummaryChunkCallCount == 1)
+        #expect(session.conceptSynthesisCallCount == 0)
+        #expect(page.summary == "良いまとめ")
+        #expect(page.isStale)
+    }
+
+    /// 取り消し (前面/背面の切り替えなど) も、簡易版で上書きする理由にしない。
+    @Test func cancelledSynthesisKeepsGoodSummary() async throws {
+        let context = try makeContext()
+        let session = MockLanguageModelSession()
+        session.nextConceptSynthesisResult = .failure(CancellationError())
+        let sut = FoundationModelsConceptSynthesisService(
+            session: session, availability: MockAvailabilityChecker(),
+            fallback: FallbackConceptSynthesisService(context: context),
+            context: context, pendingIngestStore: PendingConceptIngestStore(defaults: defaults())
+        )
+        let page = ConceptPage(name: "トピック", categoryRaw: "テクノロジー")
+        context.insert(page)
+        page.summary = "良いまとめ"
+        page.relatedArticles = [article(context, chars: 270)]
+        await sut.resynthesize(page)
+        #expect(page.summary == "良いまとめ")
+        #expect(page.isStale)
     }
 }

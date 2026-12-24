@@ -114,8 +114,11 @@ final class DefaultAIRecoveryRunner: AIRecoveryRunnerProtocol {
                     logger.notice("ai recovery: availability lost mid-loop at iteration \(iteration), suspending (\(remaining) page(s) remain for next trigger)")
                     break
                 }
+                let limitsBefore = AIUsageLimit.noteCount
                 await conceptSynthesisService.resynthesizeAllStale()
                 iteration += 1
+                // spec 111: 利用制限に当たったら続けない (AIResumeCoordinator が後で再開する)。
+                if AIUsageLimit.noteCount != limitsBefore { return }
 
                 let nowRemaining = fetchDegradedStaleConceptPages().count
                 let nowRemainingAllStale = fetchAllStaleConceptPages().count

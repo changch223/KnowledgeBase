@@ -327,9 +327,9 @@ final class FoundationModelsConceptSynthesisService: ConceptSynthesisServiceProt
             } catch {
                 logger.error("concept hierarchy extraction failed: \(String(describing: error), privacy: .public)")
                 // spec 111: 利用制限なら簡易経路に落とさず、記事を控えておいて後でやり直す。
-                if AIUsageLimit.isRateLimited(error) {
+                if AIUsageLimit.isTransientStop(error) {
                     pendingIngestStore.add(article.id)
-                    AIUsageLimit.note()
+                    if AIUsageLimit.isRateLimited(error) { AIUsageLimit.note() }
                     return
                 }
                 await processNewArticle(article: article)
@@ -486,14 +486,14 @@ final class FoundationModelsConceptSynthesisService: ConceptSynthesisServiceProt
         } catch {
             logger.error("concept synthesis failed for \(conceptPage.name, privacy: .public): \(String(describing: error), privacy: .public)")
             // spec 111: 利用制限なら、今ある良いまとめを簡易版で上書きせず、要更新のまま後でやり直す。
-            if AIUsageLimit.isRateLimited(error) {
+            if AIUsageLimit.isTransientStop(error) {
                 hitUsageLimit = true
                 if conceptPage.summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     await fallback.resynthesize(conceptPage)
                 }
                 conceptPage.isStale = true
                 try? context.save()
-                AIUsageLimit.note()
+                if AIUsageLimit.isRateLimited(error) { AIUsageLimit.note() }
                 return
             }
             // safety net: Foundation 失敗 (context overflow / ANE error 等) → Fallback service に委譲
@@ -968,7 +968,9 @@ final class FoundationModelsConceptSynthesisService: ConceptSynthesisServiceProt
                 }
             } catch {
                 logger.error("concept chunk \(index + 1)/\(chunks.count) failed for \(conceptPage.name, privacy: .public): \(String(describing: error), privacy: .public)")
-                // chunk 失敗時は skip、他 chunk で続行
+                // spec 111: 利用制限・中断なら、欠けた材料でまとめを作らず止める。
+                if AIUsageLimit.isTransientStop(error) { throw error }
+                // それ以外の chunk 失敗は skip、他 chunk で続行
             }
         }
 

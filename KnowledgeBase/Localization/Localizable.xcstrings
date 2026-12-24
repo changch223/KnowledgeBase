@@ -27634,6 +27634,53 @@
         }
       }
     },
+    "settings.lintNow.result.paused" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das iPhone schränkt die KI-Nutzung vorübergehend ein. Das Ordnen wurde angehalten und läuft automatisch weiter, solange diese App geöffnet ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone is temporarily limiting AI use, so organizing paused partway. It continues automatically while this app is open."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El iPhone está limitando temporalmente el uso de la IA, así que la organización se ha pausado. Continuará automáticamente mientras esta app esté abierta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone が AI の利用を一時的に制限しているため、途中で止めました。続きは、このアプリを開いている間に自動で進みます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone이 AI 사용을 일시적으로 제한하여 정리를 중간에 멈췄습니다. 이 앱을 열어 두면 자동으로 이어집니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone 暂时限制了 AI 的使用，整理已中途暂停。打开本 App 期间会自动继续。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone 暫時限制了 AI 的使用，整理已中途暫停。開啟本 App 期間會自動繼續。"
+          }
+        }
+      }
+    },
     "settings.section.organize" : {
       "extractionState" : "manual",
       "localizations" : {

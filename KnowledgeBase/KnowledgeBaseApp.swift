@@ -541,10 +541,6 @@ struct KnowledgeBaseApp: App {
             processingMonitor: processingMonitor,
             refreshTrigger: refreshTrigger
         )
-        // unavailable → available 遷移を検知したら fire-and-forget で復旧を走らせる。
-        aiAvailabilityMonitor.onBecameAvailable = { [weak aiRecoveryRunner] in
-            Task { await aiRecoveryRunner?.runIfNeeded() }
-        }
 
         // spec 111: AI の利用制限で止まった整理を、前面に戻ったとき続きから再開する。
         let aiResumeCoordinator = AIResumeCoordinator(
@@ -552,9 +548,20 @@ struct KnowledgeBaseApp: App {
             knowledgeService: knowledgeService,
             conceptSynthesisService: conceptSynthesisService,
             recoveryRunner: aiRecoveryRunner,
+            isAIAvailable: { availability.isAvailable },
+            classifyRemainingTags: {
+                // 制限で未分類のまま残ったタグがあるときだけ、整理を 1 回ぶん進める。
+                let unclassified = FetchDescriptor<Tag>(predicate: #Predicate { $0.categoryRaw == nil })
+                guard ((try? context.fetchCount(unclassified)) ?? 0) > 0 else { return }
+                _ = await lintEngine.runBatch(maxTags: 15)
+            },
             isAppActive: { UIApplication.shared.applicationState == .active }
         )
         serviceContainer.aiResumeCoordinator = aiResumeCoordinator
+        // unavailable → available 遷移を検知したら、復旧 (aiRecoveryRunner) を含めて続きを進める。
+        aiAvailabilityMonitor.onBecameAvailable = { [weak aiResumeCoordinator] in
+            Task { await aiResumeCoordinator?.resume() }
+        }
         AIUsageLimit.onLimit = { [weak aiResumeCoordinator] in aiResumeCoordinator?.noteLimited() }
 
         // ServiceContainer に登録 (再抽出ボタン等で参照)

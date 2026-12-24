@@ -23,7 +23,7 @@ protocol KnowledgeExtractionServiceProtocol: Sendable {
     func cancelInFlight(article: Article) async
 
     /// spec 111: 読み残しのある完了済み記事を、今の内容を画面に残したまま読み直す。
-    /// 戻り値 false = AI の利用制限で中断した (読めた分は残っており、もう一度呼ぶと続きから)。
+    /// 戻り値 false = 最後まで進まなかった (利用制限・AI 不可・中断。もう一度呼ぶと続きから)。
     func retryIncomplete(article: Article) async -> Bool
 }
 
@@ -197,20 +197,25 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
 
     /// spec 111: 直近の抽出が AI の利用制限で中断したか (backfillAll が残りの記事へ進まないため)。
     private var limitedArticleIDs: Set<UUID> = []
+    /// spec 111: 直近の抽出が (成否はともかく) 最後まで進んだ記事。
+    private var finishedArticleIDs: Set<UUID> = []
     /// spec 111: 今の内容を残したまま読み直している記事。
     private var retryingArticleIDs: Set<UUID> = []
 
     func retryIncomplete(article: Article) async -> Bool {
         let articleID = article.id
+        // 本文が無い / 短すぎる記事は読み直しようがない。
+        guard (article.body?.extractedText?.count ?? 0) >= minimumTextLength else { return true }
         // 通常の抽出が走っていれば、それに任せる。
         if let existing = activeTasks[articleID] {
             await existing.value
-            return !limitedArticleIDs.contains(articleID)
+            return finishedArticleIDs.contains(articleID)
         }
         retryingArticleIDs.insert(articleID)
         defer { retryingArticleIDs.remove(articleID) }
+        finishedArticleIDs.remove(articleID)
         await extract(article: article)
-        return !limitedArticleIDs.contains(articleID)
+        return finishedArticleIDs.contains(articleID)
     }
 
     /// spec 111: 利用制限で中断。読めた chunk は chunkProgress に残し、`.pending` に戻して後で続きから。
@@ -261,12 +266,19 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
         }
 
         limitedArticleIDs.remove(articleID)
+        finishedArticleIDs.remove(articleID)
         let task = Task { [weak self] in
             guard let self else { return }
             // 記事レベル直列化: 1 記事のパイプラインが完全に終わるまで次を待たせる。
             await Self.articleExtractionGate.acquire()
             await self.performExtraction(article: article, text: text)
             await Self.articleExtractionGate.release()
+            if !Task.isCancelled, !self.limitedArticleIDs.contains(articleID) {
+                self.finishedArticleIDs.insert(articleID)
+            }
+            // spec 111: 完了を待つ側 (本文の訂正など) が続けて抽出を始めても「読み直し」と扱われないよう、
+            // 待ち手が動く前に印を外す。
+            self.retryingArticleIDs.remove(articleID)
             await self.removeTask(id: articleID)
         }
         activeTasks[articleID] = task
@@ -413,7 +425,10 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
         if !isRetry { try? store.upsertStatus(article: article, status: .extracting) }
         guard let knowledge = article.extractedKnowledge else { return }
 
-        let completed: [LoadedChunkProgress] = (try? chunkProgressStore.fetchAll(knowledge: knowledge)) ?? []
+        // spec 111: 止まっている間に生成言語が変わっていたら、前の言語で読んだ分は使わず読み直す。
+        let completed = ((try? chunkProgressStore.fetchAll(knowledge: knowledge)) ?? []).filter {
+            KnowledgeExtractor.outputLanguageMismatch(essence: $0.output.essence, pipeline: PipelineLanguage.current) == nil
+        }
         let completedIndices = Set(completed.map(\.chunkIndex))
 
         logger.notice("knowledge chunked start for \(article.url, privacy: .public): \(text.count) chars → \(chunks.count) chunks (alreadyCompleted: \(completedIndices.count), hierarchical: \(useHierarchical), skippedTail: \(skippedTail))")
@@ -526,6 +541,12 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
             try? chunkProgressStore.cleanup(knowledge: knowledge)
         case .succeeded, .partiallySucceeded:
             let processedCount = aggregated.successfulChunkCount + metaCallCount
+            // spec 111: 読み直しで前より読めなかったら、前の内容を残す。
+            if isRetry, knowledge.status != .failed, knowledge.chunkTotalCount > 1,
+               processedCount < knowledge.chunkProcessedCount {
+                try? chunkProgressStore.cleanup(knowledge: knowledge)
+                return
+            }
             try? store.upsertSucceeded(
                 article: article,
                 status: status,

@@ -86,6 +86,8 @@ final class AIResumeCoordinator {
     private let pendingIngest: PendingConceptIngestStore
     private let incompleteQueue: IncompleteArticleQueue
     private let isAppActive: @MainActor () -> Bool
+    private let isAIAvailable: @MainActor () -> Bool
+    private let classifyRemainingTags: @MainActor () async -> Void
     private let sleep: @MainActor (Double) async -> Void
 
     /// 前面にいるのに制限された場合の待ち時間 (秒)。使い切ったら次に前面へ戻るまで待つ。
@@ -98,7 +100,11 @@ final class AIResumeCoordinator {
     private(set) var isPaused = false
     private var isRunning = false
     private var retryIndex = 0
-    private var retryTask: Task<Void, Never>?
+    /// 時間待ちの予約だけを持つ。実行中の resume は決して cancel しない (途中の AI 呼び出しが
+    /// 中断扱いになり、良いまとめが簡易版に落ちるため)。
+    private var timerTask: Task<Void, Never>?
+    /// 実行中に前面へ戻った。止まったまま終わったら、待たずにもう一度進める。
+    private var wantsImmediateRerun = false
 
     init(
         context: ModelContext,
@@ -107,6 +113,8 @@ final class AIResumeCoordinator {
         recoveryRunner: AIRecoveryRunnerProtocol?,
         pendingIngest: PendingConceptIngestStore = PendingConceptIngestStore(),
         incompleteQueue: IncompleteArticleQueue = IncompleteArticleQueue(),
+        isAIAvailable: @escaping @MainActor () -> Bool = { true },
+        classifyRemainingTags: @escaping @MainActor () async -> Void = {},
         isAppActive: @escaping @MainActor () -> Bool,
         sleep: @escaping @MainActor (Double) async -> Void = { try? await Task.sleep(for: .seconds($0)) }
     ) {
@@ -116,6 +124,8 @@ final class AIResumeCoordinator {
         self.recoveryRunner = recoveryRunner
         self.pendingIngest = pendingIngest
         self.incompleteQueue = incompleteQueue
+        self.isAIAvailable = isAIAvailable
+        self.classifyRemainingTags = classifyRemainingTags
         self.isAppActive = isAppActive
         self.sleep = sleep
     }
@@ -131,27 +141,41 @@ final class AIResumeCoordinator {
     func appDidBecomeActive() {
         guard isPaused else { return }
         retryIndex = 0
-        retryTask?.cancel()
-        retryTask = Task { await resume() }
+        cancelTimer()
+        if isRunning {
+            wantsImmediateRerun = true
+        } else {
+            Task { await resume() }
+        }
     }
 
     /// 止まっている仕事を、記事 → トピック → 過去記事の読み直し の順で進める。
     /// 途中でまた制限されたら、そこで止まる。
     func resume() async {
         guard !isRunning else { return }
+        // AI が使えない間に進めると、控えや古いまとめを簡易版で消費してしまう。使えるようになってから進める。
+        guard isAIAvailable() else {
+            isPaused = true
+            return
+        }
+        cancelTimer()
         isRunning = true
         isPaused = false
+        wantsImmediateRerun = false
         logger.notice("ai resume: started")
 
         await knowledgeService.backfillAll()
         if !isPaused { await ingestPending() }
         if !isPaused { await refreshStaleConcepts() }
         if !isPaused { await recoveryRunner?.runIfNeeded() }
+        if !isPaused { await classifyRemainingTags() }
         if !isPaused { await repairIncompleteArticles() }
 
         isRunning = false
         logger.notice("ai resume: finished (paused again: \(self.isPaused))")
-        if isPaused {
+        if isPaused, wantsImmediateRerun {
+            Task { await resume() }
+        } else if isPaused {
             scheduleRetryIfActive()
         } else {
             retryIndex = 0
@@ -159,25 +183,33 @@ final class AIResumeCoordinator {
     }
 
     private func scheduleRetryIfActive() {
-        guard isAppActive(), retryIndex < Self.retryDelays.count else { return }
+        // 予約済みなら重ねない (1 回の停止で複数の処理が知らせてくるため)。
+        guard timerTask == nil, isAppActive(), retryIndex < Self.retryDelays.count else { return }
         let delay = Self.retryDelays[retryIndex]
         retryIndex += 1
-        retryTask?.cancel()
-        retryTask = Task { [weak self] in
+        timerTask = Task { [weak self] in
             await self?.sleep(delay)
-            guard !Task.isCancelled, let self, self.isPaused, self.isAppActive() else { return }
-            // resume 自身が次の予約でこの Task を cancel しないよう、別 Task で走らせる。
+            guard !Task.isCancelled, let self else { return }
+            self.timerTask = nil
+            guard self.isPaused, self.isAppActive() else { return }
             Task { await self.resume() }
         }
+    }
+
+    private func cancelTimer() {
+        timerTask?.cancel()
+        timerTask = nil
     }
 
     private func ingestPending() async {
         for id in pendingIngest.ids {
             if isPaused { return }
-            // 先に外す。また制限されたら ingestArticle が自分で控え直す。
+            if let article = fetchArticle(id) {
+                await conceptSynthesisService.ingestArticle(article)
+                // 途中で制限・終了しても失わないよう、終わってから外す。
+                if isPaused { return }
+            }
             pendingIngest.remove(id)
-            guard let article = fetchArticle(id) else { continue }
-            await conceptSynthesisService.ingestArticle(article)
         }
     }
 
@@ -209,9 +241,10 @@ final class AIResumeCoordinator {
                 incompleteQueue.remove(id)
                 continue
             }
-            // false = また制限された。控えに残し、次回は読めた所の続きから。
-            guard await knowledgeService.retryIncomplete(article: article) else { return }
-            incompleteQueue.remove(id)
+            // false = 最後まで読めていない (制限・AI 不可・中断)。控えに残し、次回は続きから。
+            if await knowledgeService.retryIncomplete(article: article) {
+                incompleteQueue.remove(id)
+            }
         }
     }
 

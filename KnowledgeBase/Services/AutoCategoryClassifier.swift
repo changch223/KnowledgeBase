@@ -150,11 +150,9 @@ final class FoundationModelsAutoCategoryClassifier: AutoCategoryClassifier {
             return CategoryClassification(category: candidate, confidence: confidence)
         } catch {
             logger.error("classify failed for '\(trimmed, privacy: .public)': \(String(describing: error), privacy: .public)")
-            return CategoryClassification(
-                category: other,
-                confidence: .low,
-                isDeferred: AIUsageLimit.isRateLimited(error)
-            )
+            let isLimited = AIUsageLimit.isRateLimited(error)
+            if isLimited { AIUsageLimit.note() }
+            return CategoryClassification(category: other, confidence: .low, isDeferred: isLimited)
         }
     }
 

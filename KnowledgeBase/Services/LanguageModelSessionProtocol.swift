@@ -352,7 +352,18 @@ enum AIUsageLimit {
     /// 制限が起きたことを知らせる相手 (再開役の AIResumeCoordinator)。未設定なら何もしない。
     @MainActor static var onLimit: (() -> Void)?
 
-    @MainActor static func note() { onLimit?() }
+    /// これまでに制限が起きた回数 (まとめて作り直す処理が、途中で制限されたか見分けるため)。
+    @MainActor private(set) static var noteCount = 0
+
+    @MainActor static func note() {
+        noteCount += 1
+        onLimit?()
+    }
+
+    /// 内容のせいではなく、時間を置けばやり直せる中断か (利用制限 / 処理の取り消し)。
+    nonisolated static func isTransientStop(_ error: Error) -> Bool {
+        error is CancellationError || isRateLimited(error)
+    }
 
     /// 型を先に見て、文言は予備。実機では `String(describing:)` が case 名ではなく
     /// "Request has been rate limited. Please try again later. ..." になる (2026-12-25 のログ)。

@@ -49,12 +49,18 @@ final class AdsManager: NSObject {
     #if canImport(GoogleMobileAds)
     @ObservationIgnored private(set) var homeBanner: BannerView?
     @ObservationIgnored private var loadedWidth: CGFloat = 0
+    @ObservationIgnored private var nextAttemptAt = Date.distantPast
+    /// 広告が無い・同意を確認できないとき、枠が画面に入り直すたびに要求しないための間隔。
+    private static let retryInterval: TimeInterval = 60
     @ObservationIgnored private var preparation: Task<Bool, Never>?
 
     /// 枠が画面に入ったときに呼ぶ。同じ幅なら読み直さない (スクロールで何度も呼ばれるため)。
     func loadHomeBanner(width: CGFloat) async {
-        guard isEnabled, width >= 200, abs(width - loadedWidth) > 1 else { return }
-        guard await prepare() else { return }
+        guard isEnabled, width >= 200, abs(width - loadedWidth) > 1, Date() >= nextAttemptAt else { return }
+        guard await prepare() else {
+            nextAttemptAt = Date().addingTimeInterval(Self.retryInterval)
+            return
+        }
         guard abs(width - loadedWidth) > 1, let root = Self.rootViewController else { return }
         loadedWidth = width
 
@@ -74,6 +80,14 @@ final class AdsManager: NSObject {
         extras.additionalParameters = ["npa": "1"]
         request.register(extras)
         return request
+    }
+
+    /// 設定を開いたときに呼ぶ。広告枠をまだ見ていなくても、同意を変える入口を出せるようにする
+    /// (同意の状態は起動ごとに問い合わせが必要)。ここではフォームも広告も出さない。
+    func refreshPrivacyOptions() async {
+        guard isEnabled else { return }
+        try? await ConsentInformation.shared.requestConsentInfoUpdate(with: RequestParameters())
+        needsPrivacyOptions = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
     }
 
     func presentPrivacyOptions() async {
@@ -125,6 +139,7 @@ final class AdsManager: NSObject {
     #else
     func loadHomeBanner(width: CGFloat) async {}
     func presentPrivacyOptions() async {}
+    func refreshPrivacyOptions() async {}
     #endif
 }
 
@@ -136,9 +151,11 @@ extension AdsManager: BannerViewDelegate {
     }
 
     func bannerView(_ bannerView: BannerView, didFailToReceiveAdWithError error: Error) {
-        // 広告が無ければ枠ごと消す。空白は残さない。
-        homeBannerHeight = 0
-        loadedWidth = 0
+        // 表示中の広告の自動更新だけが失敗したときは、今の広告を残す (一覧を跳ねさせない)。
+        if homeBannerHeight == 0 {
+            loadedWidth = 0
+            nextAttemptAt = Date().addingTimeInterval(Self.retryInterval)
+        }
         logger.notice("banner not available: \(error.localizedDescription, privacy: .public)")
     }
 }
