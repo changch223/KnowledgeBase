@@ -10,7 +10,8 @@ import SwiftUI
 
 struct CitationPreviewSheet: View {
     let article: Article
-    let onOpen: () -> Void
+    /// nil なら「記事を開く」を出さない。
+    let onOpen: (() -> Void)?
 
     private var title: String {
         let raw = article.title.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -52,15 +53,17 @@ struct CitationPreviewSheet: View {
                     .lineLimit(5)
             }
             Spacer(minLength: 0)
-            Button {
-                onOpen()
-            } label: {
-                Text("citation.preview.open")
-                    .font(.body.weight(.semibold))
-                    .frame(maxWidth: .infinity)
+            if let onOpen {
+                Button {
+                    onOpen()
+                } label: {
+                    Text("citation.preview.open")
+                        .font(.body.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("citation.preview.open")
             }
-            .buttonStyle(.borderedProminent)
-            .accessibilityIdentifier("citation.preview.open")
         }
         .padding(DS.Spacing.xxl)
         .frame(maxWidth: .infinity, alignment: .leading)

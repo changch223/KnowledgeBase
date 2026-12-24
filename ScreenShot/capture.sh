@@ -2,7 +2,7 @@
 # App Store スクリーンショット自動撮影 (DEBUG ビルドのデモデータ投入モード)。
 #
 # 使い方:
-#   ScreenShot/capture.sh                 # 7 ロケール × 5 画面 (35 枚)
+#   ScreenShot/capture.sh                 # 7 ロケール × 6 画面 (42 枚)
 #   ScreenShot/capture.sh en ja           # 指定ロケールのみ
 #   SCREENS="home chat" ScreenShot/capture.sh en   # 指定画面のみ
 #   SKIP_BUILD=1 ScreenShot/capture.sh    # ビルドを省略 (既存ビルドを再利用)
@@ -16,7 +16,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SIM_UDID="${SIM_UDID:-907EBA93-1FB8-4A0C-B320-33B52EC7D8B5}"   # iPhone 17 Pro (iOS 26.5)
 DERIVED_DATA="${DERIVED_DATA:-${TMPDIR:-/tmp}/kb-screenshot-dd}"
 WAIT="${WAIT:-6}"
-SCREENS="${SCREENS:-home topic chat article library}"
+SCREENS="${SCREENS:-home quiz topic chat article library}"
 
 # locale -> "AppleLanguages|AppleLocale"
 locale_args() {
@@ -36,6 +36,7 @@ locale_args() {
 file_for() {
   case "$1" in
     home)    echo "knowledge base.PNG" ;;
+    quiz)    echo "sansui quiz.PNG" ;;
     topic)   echo "wiki page.PNG" ;;
     chat)    echo "AI Chat.PNG" ;;
     article) echo "content page.PNG" ;;
@@ -72,8 +73,12 @@ for loc in "${LOCALES[@]}"; do
     xcrun simctl launch --terminate-running-process "$SIM_UDID" "$BUNDLE_ID" \
       -screenshotDemo YES -screenshotScreen "$screen" \
       -AppleLanguages "($lang)" -AppleLocale "$appleLocale" >/dev/null
-    sleep "$WAIT"
-    xcrun simctl io "$SIM_UDID" screenshot "$out" >/dev/null 2>&1
+    # 起動が遅いと真っ白な画面が撮れるので、描画されるまで撮り直す (真っ白な PNG は 200KB 未満)。
+    for _ in $(seq 20); do
+      sleep "$WAIT"
+      xcrun simctl io "$SIM_UDID" screenshot "$out" >/dev/null 2>&1
+      [ "$(stat -f %z "$out")" -gt 200000 ] && break
+    done
     echo "saved: $out"
   done
 done

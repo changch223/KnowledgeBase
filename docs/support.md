@@ -31,6 +31,9 @@ For questions, bug reports, or feature requests, please open a GitHub Issue at t
 **Q. 記事の保存方法は?**
 Safari / Chrome / X などの共有メニューから「まとメモ」(日本語以外では「Knowledge Base」) を選ぶだけで保存できます。アプリ右上の ＋ から、URL を貼り付けたり、写真・PDF・音声を添付したりもできます。
 
+**Q. 「わたしの山水」とは何ですか?**
+トピックが山になり、3 問のクイズで思い出せるほど墨が濃くなる機能です。問題は、保存した記事の要点と出典から端末内で作られます。間違えても、間が空いても、山は薄くなりません。続けて濃くなるのは、日をおいて思い出せたときです。最初に出ている見本の山は、カードの「…」メニューから消せます。
+
 **Q. AI が作る文章の言語を変えたい**
 設定 → 言語 → 生成言語 で、日本語・English・简体中文・繁體中文・한국어・Español・Deutsch から選べます。変更後はアプリを再起動してください。
 
@@ -46,5 +49,6 @@ Safari / Chrome / X などの共有メニューから「まとメモ」(日本�
 
 - **Where is my data stored?** On your device. With iCloud sync on, it syncs only to your own private iCloud database; the developer cannot access it.
 - **AI features don't work.** They require an iPhone that supports Apple Intelligence, with Apple Intelligence turned on (Settings → Apple Intelligence & Siri). The app shows a banner explaining why AI is unavailable and how to fix it, and resumes paused organizing automatically once AI is available. Saving, searching, browsing, and tag management work without it.
+- **What is "My Ink Landscape"?** Your topics become mountains, and recalling them in a three-question quiz deepens the ink. Questions are made on your device from key points and sources in your saved articles. Mountains never fade; after the first time, a mountain deepens when you recall it again on another day. Hide the sample mountains from the card's "…" menu.
 - **Change the language the AI writes in:** Settings → Language → Generation Language (Japanese, English, Simplified Chinese, Traditional Chinese, Korean, Spanish, German). Restart the app after changing it.
 - **Delete data:** Delete items in the app, or delete the app to erase on-device data. iCloud data can be removed from iOS iCloud settings.

@@ -93,7 +93,7 @@ struct OnboardingView: View {
     ) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Spacing.xxl) {
-                SansuiLandscape(mountains: SansuiSession.mountains(pages: [], progress: progress), namedIDs: [])
+                SansuiLandscape(mountains: SansuiSession.mountains(pages: [], progress: progress), namedIDs: [], moonY: 0.36)
                     .frame(height: 260)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: DS.Spacing.xxl) {

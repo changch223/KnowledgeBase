@@ -55,7 +55,7 @@
      "insight": "貯金は、残ったお金ではなく給料が入った日に先に分ける",
      "answer": "給料が入った日",
      "wrong": [
-      "月末",
+      "お金が余った日",
       "年末"
      ],
      "note": "先に分けておくと、残りで暮らす形が自然にできます。"
@@ -165,7 +165,7 @@
      "insight": "Set savings aside on payday, not from whatever is left over",
      "answer": "on payday",
      "wrong": [
-      "at month-end",
+      "once money is left over",
       "at year-end"
      ],
      "note": "Once it is set aside, living on the rest becomes the default."
@@ -275,7 +275,7 @@
      "insight": "存钱要在发工资当天先留出来，而不是等有剩余",
      "answer": "发工资当天",
      "wrong": [
-      "月底",
+      "花完之后",
       "年底"
      ],
      "note": "先留出来，自然就会用剩下的钱安排生活。"
@@ -385,7 +385,7 @@
      "insight": "存錢要在發薪日當天先留出來，而不是等有剩",
      "answer": "發薪日當天",
      "wrong": [
-      "月底",
+      "花完之後",
       "年底"
      ],
      "note": "先留出來，自然就會用剩下的錢安排生活。"
@@ -495,7 +495,7 @@
      "insight": "저축은 남은 돈이 아니라 월급날에 먼저 떼어 둔다",
      "answer": "월급날",
      "wrong": [
-      "월말",
+      "돈이 남은 날",
       "연말"
      ],
      "note": "먼저 떼어 두면 남은 돈으로 생활하는 습관이 자연스럽게 생깁니다."
@@ -518,7 +518,7 @@
    "items": [
     {
      "title": "예시 하나 더하기",
-     "insight": "AI에게 부탁할 때 예시를 하나 더하면 답의 형식이 일정해진다",
+     "insight": "AI에게 부탁할 때 예시 하나를 더하면 답의 형식이 일정해진다",
      "answer": "예시",
      "wrong": [
       "이모티콘",
@@ -605,7 +605,7 @@
      "insight": "Aparta el ahorro el día de cobro, no con lo que sobre",
      "answer": "el día de cobro",
      "wrong": [
-      "a fin de mes",
+      "cuando sobre dinero",
       "a fin de año"
      ],
      "note": "Si lo apartas antes, vivir con el resto se vuelve natural."
@@ -679,7 +679,7 @@
      "insight": "Eine feste Aufstehzeit hilft, den Schlafrhythmus stabil zu halten",
      "answer": "Aufstehzeit",
      "wrong": [
-      "Abendmahlzeit",
+      "Zimmerfarbe",
       "Kissenhöhe"
      ],
      "note": "Auch an freien Tagen möglichst wenig verschieben."
@@ -715,7 +715,7 @@
      "insight": "Lege Erspartes am Zahltag zurück, nicht erst vom Rest",
      "answer": "am Zahltag",
      "wrong": [
-      "am Monatsende",
+      "wenn Geld übrig ist",
       "am Jahresende"
      ],
      "note": "Was schon beiseiteliegt, fehlt im Alltag weniger."
@@ -761,7 +761,7 @@
      "insight": "Nennst du der KI zuerst dein Ziel, schweift die Antwort seltener ab",
      "answer": "Ziel",
      "wrong": [
-      "Uhrzeit",
+      "Alter",
       "Befinden"
      ],
      "note": "Wer weiß, wofür etwas ist, trennt Nötiges leichter von Unnötigem."

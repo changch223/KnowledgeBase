@@ -42,10 +42,14 @@ struct SansuiSession: Identifiable {
     @MainActor
     static func mountains(pages: [ConceptPage], progress: SansuiProgress, limit: Int = 5) -> [SansuiMountain] {
         let own = pages.filter(SansuiQuizSource.isPlayable)
+        // 子を束ねる大きなトピック (書架) は要点を持たず、子がそれぞれの山になる。
         var result = own
             .map { (page: $0, count: ($0.relatedArticles ?? []).count) }
             .sorted {
                 if $0.page.isFollowing != $1.page.isFollowing { return $0.page.isFollowing }
+                // 育てている途中の山を優先 (描き上がった山は枠を占有しない)
+                let a = (1..<5).contains($0.page.userUnderstanding), b = (1..<5).contains($1.page.userUnderstanding)
+                if a != b { return a }
                 if $0.count != $1.count { return $0.count > $1.count }
                 return $0.page.id.uuidString < $1.page.id.uuidString
             }
@@ -77,9 +81,13 @@ struct SansuiPlayView: View {
     @Environment(\.requestReview) private var requestReview
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.verticalSizeClass) private var verticalSize
+    @Environment(\.openURL) private var openURL
     @Environment(\.colorScheme) private var scheme
 
     @State private var mountains: [SansuiMountain] = []
+    /// 遊んでいる間の濃さ (絵から外れた山の分も覚えておく)。
+    @State private var levels: [String: Int] = [:]
     @State private var questions: [QuizQuestion] = []
     @State private var index = 0
     @State private var chosen: Int?
@@ -93,12 +101,15 @@ struct SansuiPlayView: View {
 
     private let progress = SansuiProgress()
 
+    /// 「どの山の話？」は、答えるまで山の名前を伏せる (絵が答えになってしまうため)。
+    private var hidesNames: Bool { question?.kind == .topic && chosen == nil }
+
     private var question: QuizQuestion? { index < questions.count ? questions[index] : nil }
 
     var body: some View {
         VStack(spacing: 0) {
-            SansuiLandscape(mountains: mountains)
-                .frame(height: typeSize.isAccessibilitySize ? 220 : 270)
+            SansuiLandscape(mountains: mountains, namedIDs: hidesNames ? [] : nil)
+                .frame(height: verticalSize == .compact ? 120 : (typeSize.isAccessibilitySize ? 220 : 270))
                 .background(SansuiPalette.color(SansuiPalette.of(scheme).skyTop), ignoresSafeAreaEdges: .top)
                 .overlay(alignment: .topTrailing) { closeButton }
 
@@ -116,10 +127,17 @@ struct SansuiPlayView: View {
             }
         }
         .background(DS.Color.washiBackground)
-        .onAppear { if !loaded { start(session.topics) } }
+        .onAppear {
+            guard !loaded else { return }
+            start(session.topics)
+            #if DEBUG
+            // ストア用の撮影: 正解して山が濃くなったところを見せる
+            if ScreenshotDemo.isEnabled, ScreenshotDemo.screen == .quiz, let q = question { answer(q, q.correctIndex) }
+            #endif
+        }
         .sheet(isPresented: $showShare) { SansuiShareSheet(mountains: mountains) }
         .sheet(item: $previewArticle) { article in
-            CitationPreviewSheet(article: article, onOpen: { previewArticle = nil })
+            CitationPreviewSheet(article: article, onOpen: webURL(of: article).map { url in { previewArticle = nil; openURL(url) } })
                 .presentationDetents([.medium, .large])
         }
     }
@@ -156,6 +174,7 @@ struct SansuiPlayView: View {
                 .foregroundStyle(DS.Color.sumiInk)
                 .lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(Text(q.prompt.replacingOccurrences(of: SansuiQuiz.blank, with: " " + String(localized: "sansui.a11y.blank") + " ")))
                 .accessibilityIdentifier("sansui.prompt")
 
             VStack(spacing: DS.Spacing.lg) {
@@ -206,27 +225,38 @@ struct SansuiPlayView: View {
         .padding(.top, DS.Spacing.sm)
     }
 
+    @ViewBuilder
     private func sourceView(_ q: QuizQuestion) -> some View {
-        Button {
-            guard let id = q.source.articleID else { return }
-            previewArticle = try? modelContext.fetch(FetchDescriptor<Article>(predicate: #Predicate { $0.id == id })).first
-        } label: {
-            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-                Text(String(format: String(localized: "ConceptPage.insight.source %@"), q.source.title))
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(q.source.articleID == nil ? DS.Color.sumiInk : DS.Color.actionBlue)
-                if !q.source.essence.isEmpty {
-                    Text(q.source.essence).font(.subheadline).foregroundStyle(DS.Color.sumiMid)
-                }
-            }
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
+        if let id = q.source.articleID {
+            Button {
+                previewArticle = try? modelContext.fetch(FetchDescriptor<Article>(predicate: #Predicate { $0.id == id })).first
+            } label: { sourceLabel(q, tint: DS.Color.actionBlue) }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("sansui.source")
+        } else {
+            sourceLabel(q, tint: DS.Color.sumiInk)   // 見本は開く先がない
         }
-        .buttonStyle(.plain)
-        .allowsHitTesting(q.source.articleID != nil)
-        .accessibilityIdentifier("sansui.source")
+    }
+
+    private func sourceLabel(_ q: QuizQuestion, tint: Color) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+            Text(String(format: String(localized: "ConceptPage.insight.source %@"), q.source.title))
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(tint)
+            if !q.source.essence.isEmpty {
+                Text(q.source.essence).font(.subheadline).foregroundStyle(DS.Color.sumiMid)
+            }
+        }
+        .multilineTextAlignment(.leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    }
+
+    private func webURL(of article: Article) -> URL? {
+        guard let url = URL(string: article.url), url.scheme == "https" || url.scheme == "http" else { return nil }
+        return url
     }
 
     // MARK: 終わり
@@ -246,7 +276,12 @@ struct SansuiPlayView: View {
                 secondaryButton("sansui.share.title", id: "sansui.share") { showShare = true }
             }
         }
-        .onAppear { if askReview { askReview = false; requestReview() } }
+        .onAppear {
+            guard askReview else { return }
+            askReview = false
+            progress.markReviewAsked()
+            requestReview()
+        }
     }
 
     private var emptyView: some View {
@@ -283,15 +318,18 @@ struct SansuiPlayView: View {
     // MARK: 動き
 
     private func start(_ topics: [QuizTopic]) {
-        if !loaded { mountains = session.mountains }
+        if !loaded {
+            mountains = session.mountains
+            levels = Dictionary(session.topics.map { ($0.id, $0.level) }, uniquingKeysWith: { a, _ in a })
+        }
         var rng = seed.map { SeededRandom($0) } ?? SeededRandom(UInt64.random(in: .min ... .max))
-        questions = SansuiQuiz.round(topics: topics, using: &rng)
+        questions = SansuiQuiz.round(topics: topics, focus: Set(session.mountains.map(\.id)), using: &rng)
         // 出題するトピックの山は必ず絵に入れる (答えたのに何も変わらない、を防ぐ)
         for q in questions where !mountains.contains(where: { $0.id == q.topicID }) {
             guard let t = topics.first(where: { $0.id == q.topicID }) else { continue }
             let asked = Set(questions.map(\.topicID))
             if mountains.count >= 5, let drop = mountains.lastIndex(where: { !asked.contains($0.id) }) { mountains.remove(at: drop) }
-            mountains.append(SansuiMountain(id: t.id, name: t.name, level: t.level, articleCount: max(t.articleIDs.count, 1), isSample: t.isSample))
+            mountains.append(SansuiMountain(id: t.id, name: t.name, level: levels[t.id] ?? t.level, articleCount: max(t.articleIDs.count, 1), isSample: t.isSample))
         }
         index = 0; chosen = nil; outcome = nil; correctCount = 0; loaded = true
     }
@@ -300,7 +338,7 @@ struct SansuiPlayView: View {
     private func currentTopics() -> [QuizTopic] {
         session.topics.map { t in
             var t = t
-            t.level = mountains.first { $0.id == t.id }?.level ?? t.level
+            t.level = levels[t.id] ?? t.level
             return t
         }
     }
@@ -311,6 +349,7 @@ struct SansuiPlayView: View {
         let result = progress.record(question: q, correct: correct, context: modelContext)
         withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { chosen = i; outcome = result }
         if correct { correctCount += 1 }
+        if case .rose(_, let to) = result { levels[q.topicID] = to }
         if case .rose(_, let to) = result, let m = mountains.firstIndex(where: { $0.id == q.topicID }) {
             let old = mountains[m]
             withAnimation(reduceMotion ? nil : .easeInOut(duration: 1.0)) {
@@ -319,7 +358,8 @@ struct SansuiPlayView: View {
         }
         if progress.shouldAskReview(after: result, topicID: q.topicID) { askReview = true }
         UINotificationFeedbackGenerator().notificationOccurred(correct ? .success : .warning)
-        resultFocused = true
+        // 結果が画面に現れてから読み上げ位置を移す
+        Task { try? await Task.sleep(for: .milliseconds(400)); resultFocused = true }
     }
 
     private func advance() {

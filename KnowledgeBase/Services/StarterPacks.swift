@@ -27,7 +27,7 @@ nonisolated struct StarterPack: Codable, Identifiable, Equatable, Sendable {
     var symbolName: String {
         switch id {
         case "sleep": return "moon"
-        case "money": return "yensign.circle"
+        case "money": return "banknote"
         default: return "sparkles"
         }
     }

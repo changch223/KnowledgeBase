@@ -17,7 +17,7 @@ struct SansuiCard: View {
     private var onlySamples: Bool { mountains.allSatisfy(\.isSample) }
     /// 表示に効く値だけを見張る (濃さ・記事数・要点の有無・固定)。
     private var signature: [String] {
-        pages.map { "\($0.id)\($0.userUnderstanding)\($0.crossSourceInsights.count)\($0.isFollowing)\($0.synthesizedWithoutAI)\($0.updatedAt.timeIntervalSince1970)" }
+        pages.map { "\($0.id)\($0.userUnderstanding)\($0.crossSourceInsights.count)\($0.isFollowing)\(($0.relatedArticles ?? []).count)\($0.synthesizedWithoutAI)\($0.updatedAt.timeIntervalSince1970)" }
     }
 
     var body: some View {
@@ -83,7 +83,7 @@ struct SansuiCard: View {
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
         }
-        .accessibilityLabel(Text("sansui.card.title"))
+        .accessibilityLabel(Text("sansui.menu.label"))
         .accessibilityIdentifier("sansui.card.menu")
     }
 

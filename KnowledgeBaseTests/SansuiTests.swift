@@ -32,21 +32,21 @@ struct SansuiTests {
 
     private func topic(
         _ id: String, _ name: String, _ category: String, insight: String, title: String, essence: String = "",
-        terms: Set<String> = [], related: Set<String> = [], articles: Set<UUID> = [], level: Int = 0
+        related: Set<String> = [], articles: Set<UUID> = [], level: Int = 0
     ) -> QuizTopic {
         QuizTopic(id: id, name: name, category: category,
                   insights: [QuizInsight(text: insight, source: QuizSource(articleID: articles.first ?? UUID(), title: title, essence: essence))],
-                  articleIDs: articles, relatedIDs: related, terms: terms, level: level)
+                  articleIDs: articles, relatedIDs: related, level: level)
     }
 
     private var world: [QuizTopic] {
         [
-            topic("a", "睡眠と休養", "健康", insight: "就寝前の入浴は体温の変化を通じて寝つきを助ける", title: "入浴と寝つきの関係",
-                  essence: "就寝前の入浴は体温の変化で寝つきを助ける", terms: ["入浴", "体温"], articles: [UUID()]),
+            topic("a", "睡眠と休養", "健康", insight: "就寝90分前の入浴は体温の変化を通じて寝つきを助ける", title: "入浴と寝つきの関係",
+                  essence: "就寝前の入浴は体温の変化で寝つきを助ける", articles: [UUID()]),
             topic("b", "家計と投資", "経済", insight: "通信費や保険などの固定費から見直すと続きやすい", title: "家計の見直し方",
-                  essence: "固定費から見直すと続きやすい", terms: ["固定費", "保険"], articles: [UUID()]),
+                  essence: "固定費から見直すと続きやすい", articles: [UUID()]),
             topic("c", "家ごはん", "生活", insight: "昆布やきのこのうま味で減塩でも満足感が出る", title: "減塩レシピのこつ",
-                  essence: "昆布やきのこのうま味で減塩でも満足", terms: ["昆布", "きのこ"], articles: [UUID()]),
+                  essence: "昆布やきのこのうま味で減塩でも満足", articles: [UUID()]),
         ]
     }
 
@@ -64,8 +64,7 @@ struct SansuiTests {
                 switch q.kind {
                 case .cloze:
                     #expect(q.prompt.contains(SansuiQuiz.blank))
-                    #expect(!q.prompt.contains(q.options[q.correctIndex]))
-                    #expect(t.terms.contains(q.options[q.correctIndex]))
+                    #expect(q.options[q.correctIndex] == "90")
                 case .article: #expect(q.options[q.correctIndex] == q.source.title)
                 case .topic: #expect(q.options[q.correctIndex] == t.name)
                 }
@@ -78,10 +77,10 @@ struct SansuiTests {
         let main = topic("a", "生成AI", "技術", insight: "例を一つ添えると回答の形式がそろいやすい", title: "例の添え方", related: ["child"], articles: [shared])
         let child = topic("child", "プロンプト", "技術", insight: "x", title: "x")
         let sharing = topic("s", "文章術", "学習", insight: "y", title: "y", articles: [shared])
-        let sibling = topic("sib", "画像生成", "技術", insight: "z", title: "z", related: ["child"])
+        let sibling = topic("sib", "画像生成", "技術", insight: "z", title: "z", related: ["a"])
         let ok = topic("ok", "睡眠", "健康", insight: "w", title: "w")
         let ids = SansuiQuiz.unrelated(to: main, in: [main, child, sharing, sibling, ok]).map(\.id)
-        #expect(ids == ["ok"])
+        #expect(Array(ids) == ["ok"])
         var sample = ok
         sample.isSample = true
         #expect(SansuiQuiz.unrelated(to: main, in: [main, sample]).isEmpty)
@@ -98,6 +97,49 @@ struct SansuiTests {
         let weak = topic("a", "睡眠と休養", "健康", insight: "就寝前の入浴は寝つきを助ける", title: "全く別の内容", essence: "株価と為替の話")
         var rng = SeededRandom(1)
         #expect(SansuiQuiz.question(.article, topic: weak, insight: weak.insights[0], world: [weak] + world.dropFirst(), using: &rng) == nil)
+    }
+
+    /// レビュー指摘: 言い換え・同じ分野の語が並んで正解が 2 つになる問題を出さない。
+    @Test func neverOffersSameCategoryTopicsOrWordSwaps() {
+        let ai = topic("a", "生成AI", "技術", insight: "文章の要約や下書きを短い時間で作れる", title: "x")
+        let ml = topic("b", "機械学習", "技術", insight: "データから規則を見つける方法である", title: "y")
+        let dl = topic("c", "深層学習", "技術", insight: "多層のネットワークで特徴をとらえる", title: "z")
+        var rng = SeededRandom(1)
+        #expect(SansuiQuiz.question(.topic, topic: ai, insight: ai.insights[0], world: [ai, ml, dl], using: &rng) == nil)
+        #expect(SansuiQuiz.question(.cloze, topic: ai, insight: ai.insights[0], world: [ai, ml, dl], using: &rng) == nil)
+    }
+
+    @Test func numberClozeSkipsAmbiguousNumbers() {
+        #expect(SansuiQuiz.numberCloze("就寝90分前の入浴がよい")?.wrong == ["45", "180"])
+        #expect(SansuiQuiz.numberCloze("正答率は80%に上がった")?.wrong == ["40", "20"])
+        for bad in ["2024年に始まった制度", "1.5倍に増えた", "GPT4が登場した", "7〜8時間眠る", "3つと12個ある", "数字のない文", "1日8000歩以上歩くとよい", "Walk at least 30 minutes a day", "締切は12月である", "予算は5千円とする"] {
+            #expect(SansuiQuiz.numberCloze(bad) == nil, "\(bad)")
+        }
+        #expect(SansuiQuiz.numberCloze("A bath 90 minutes before bed helps")?.answer == "90")
+    }
+
+    @Test func overlapSeparatesRelatedFromUnrelatedInEnglish() {
+        let insight = "A warm bath before bed helps you fall asleep faster"
+        #expect(SansuiQuiz.overlap(insight, "Why a bath helps you fall asleep. Warm water before bed lowers body temperature") >= 0.35)
+        #expect(SansuiQuiz.overlap(insight, "Start your budget review with fixed costs such as phone plans and insurance") < 0.175)
+    }
+
+    @Test func urlTitlesAreRecognised() {
+        for u in ["https://example.com/a", "example.com", "news.example.co.jp/x"] { #expect(SansuiQuiz.isURLLike(u)) }
+        for t in ["Swift 6.2 released", "睡眠の話", "Node.js入門", "iOS 26"] { #expect(!SansuiQuiz.isURLLike(t), "\(t)") }
+    }
+
+    @Test func largeLibraryBuildsQuickly() {
+        let many = (0..<500).map { i in
+            QuizTopic(id: "\(i)", name: "トピック\(i)", category: "分野\(i % 9)", insights: (0..<5).map { j in
+                QuizInsight(text: "話題\(i)の要点その\(j)は毎日の記録を続けて習慣を変えていくこと", source: QuizSource(
+                    articleID: UUID(), title: "記事\(i)-\(j)", essence: String(repeating: "毎日の記録を続けて習慣を変える。", count: 12)))
+            })
+        }
+        let start = ContinuousClock.now
+        var rng = SeededRandom(1)
+        _ = SansuiQuiz.round(topics: many, using: &rng)
+        #expect(ContinuousClock.now - start < .seconds(3))
     }
 
     @Test func maskKeepsLatinWordBoundaries() {
@@ -182,6 +224,8 @@ struct SansuiTests {
         #expect(!s.shouldAskReview(after: .rose(from: 3, to: 4), topicID: "x"))
         #expect(!s.shouldAskReview(after: .rose(from: 4, to: 5), topicID: "starter.ai"))
         #expect(s.shouldAskReview(after: .rose(from: 4, to: 5), topicID: "x"))
+        #expect(s.shouldAskReview(after: .rose(from: 4, to: 5), topicID: "y"))   // まだ依頼していない
+        s.markReviewAsked()
         #expect(!s.shouldAskReview(after: .rose(from: 4, to: 5), topicID: "y"))
     }
 

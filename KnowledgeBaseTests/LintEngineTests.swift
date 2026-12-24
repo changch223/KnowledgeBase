@@ -127,6 +127,11 @@ struct LintEngineTests {
         almostOrphan.updatedAt = Date.now.addingTimeInterval(-61 * 86400)
         context.insert(almostOrphan)
 
+        // spec 109: 山水クイズで濃くした山も保護
+        let played = ConceptPage(name: "Mountain Log", categoryRaw: "テクノロジー", userUnderstanding: 1, isFollowing: false, isStale: false)
+        played.updatedAt = Date.now.addingTimeInterval(-61 * 86400)
+        context.insert(played)
+
         // isFollowing=true なら保護
         let protected = ConceptPage(name: "Protected", categoryRaw: "テクノロジー", isFollowing: true, isStale: false)
         protected.updatedAt = Date.now.addingTimeInterval(-61 * 86400)
@@ -142,6 +147,7 @@ struct LintEngineTests {
         let remaining = (try? context.fetch(FetchDescriptor<ConceptPage>())) ?? []
         #expect(remaining.contains { $0.name == "Protected" })
         #expect(!remaining.contains { $0.name == "Old" })
+        #expect(remaining.contains { $0.name == "Mountain Log" })
     }
 
     // MARK: - 6. Step 3: Tag 孤立 cleanup

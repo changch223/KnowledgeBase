@@ -333,9 +333,11 @@ final class DefaultLintEngine: LintEngineProtocol {
 
         for page in pages {
             // 関連記事 ≤ 1 件 + 60 日参照ゼロ + isFollowing=false の AND
+            // spec 109: 山水クイズで一度でも濃くした山は消さない (クイズは updatedAt を変えない)。
             let relatedCount = (page.relatedArticles ?? []).count
             guard relatedCount <= 1,
                   page.updatedAt < cutoff,
+                  page.userUnderstanding == 0,
                   !page.isFollowing else { continue }
 
             logLintAction(

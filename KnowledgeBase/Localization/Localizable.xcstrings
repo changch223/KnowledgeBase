@@ -36641,43 +36641,43 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sichere noch ein paar Artikel, um mit deinem Wissen zu spielen"
+            "value" : "Sichere Artikel aus verschiedenen Bereichen, um mit deinem Wissen zu spielen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save a few more articles to play with your own knowledge"
+            "value" : "Save articles on a few different subjects to play with your own knowledge"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guarda algunos artículos más para jugar con tu conocimiento"
+            "value" : "Guarda artículos de varios temas distintos para jugar con tu conocimiento"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記事をもう少し保存すると、あなたの知識で遊べます"
+            "value" : "分野の違う記事をいくつか保存すると、あなたの知識で遊べます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기사를 조금 더 저장하면 내 지식으로 놀 수 있습니다"
+            "value" : "서로 다른 분야의 기사를 몇 개 저장하면 내 지식으로 놀 수 있습니다"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "再多保存几篇文章，就能用你的知识来玩"
+            "value" : "保存几篇不同领域的文章，就能用你的知识来玩"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "再多儲存幾篇文章，就能用你的知識來玩"
+            "value" : "儲存幾篇不同領域的文章，就能用你的知識來玩"
           }
         }
       }
@@ -37195,6 +37195,100 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "儲存感興趣的文章，AI會依主題整理要點，你自己的山就會出現。AI整理需要支援Apple Intelligence的iPhone。"
+          }
+        }
+      }
+    },
+    "sansui.menu.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optionen zur Landschaft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Landscape options"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opciones del paisaje"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "山水のメニュー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "산수화 메뉴"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "山水选项"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "山水選項"
+          }
+        }
+      }
+    },
+    "sansui.a11y.blank" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lücke"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "blank"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hueco"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空欄"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빈칸"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空白"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空白"
           }
         }
       }

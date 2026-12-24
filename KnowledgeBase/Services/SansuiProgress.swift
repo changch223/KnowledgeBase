@@ -85,10 +85,10 @@ final class SansuiProgress {
 
     /// 自分の山が初めて描き上がったとき、一度だけ評価をお願いする。
     func shouldAskReview(after outcome: Outcome, topicID: String) -> Bool {
-        guard case .rose(_, Self.maxLevel) = outcome,
-              !topicID.hasPrefix(StarterPack.topicIDPrefix),
-              !defaults.bool(forKey: Self.reviewKey) else { return false }
-        defaults.set(true, forKey: Self.reviewKey)
-        return true
+        guard case .rose(_, Self.maxLevel) = outcome else { return false }
+        return !topicID.hasPrefix(StarterPack.topicIDPrefix) && !defaults.bool(forKey: Self.reviewKey)
     }
+
+    /// 実際に依頼を出すときに呼ぶ (結果画面の前に閉じた場合は、次の機会に回す)。
+    func markReviewAsked() { defaults.set(true, forKey: Self.reviewKey) }
 }

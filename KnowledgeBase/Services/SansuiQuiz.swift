@@ -34,8 +34,6 @@ nonisolated struct QuizTopic: Identifiable, Equatable, Sendable {
     var articleIDs: Set<UUID> = []
     /// 親子・関連トピック。意味が近く「別の正解」になり得るので誤答に使わない。
     var relatedIDs: Set<String> = []
-    /// 人名・モノの名前・タグ。穴埋めの候補。
-    var terms: Set<String> = []
     var level: Int = 0
     var isSample: Bool = false
 
@@ -68,14 +66,20 @@ nonisolated enum SansuiQuiz {
     /// 要点と出典記事の要約が重なる割合の下限 (出典は推定なので、弱い対応は出題しない)。
     static let minSourceOverlap = 0.35
 
-    /// 1 回分 (最大 3 問)。
+    /// 1 回分 (最大 3 問)。`focus` = ホームの絵に出ている山。育てている山が描き上がるよう、3 問中 2 問はここから。
     static func round<R: RandomNumberGenerator>(
         topics: [QuizTopic],
+        focus: Set<String> = [],
         count: Int = questionsPerRound,
         using rng: inout R
     ) -> [QuizQuestion] {
-        // まだ濃くなりきっていない山を先に。同じ濃さの中は毎回混ぜる。
-        let ordered = topics.shuffled(using: &rng).sorted { ($0.level >= 5 ? 1 : 0) < ($1.level >= 5 ? 1 : 0) }
+        // まだ濃くなりきっていない山を先に。同じ条件の中は毎回混ぜる。
+        let mixed = topics.shuffled(using: &rng)
+        let growing = mixed.filter { $0.level < 5 }
+        let near = growing.filter { focus.contains($0.id) }
+        let far = growing.filter { !focus.contains($0.id) }
+        let ordered = near.prefix(2) + far.prefix(1) + near.dropFirst(2) + far.dropFirst(1)
+            + mixed.filter { $0.level >= 5 }
         var pools = ordered.map { t in (topic: t, insights: t.insights.shuffled(using: &rng)) }
         let world = topics
         var result: [QuizQuestion] = []
@@ -113,30 +117,47 @@ nonisolated enum SansuiQuiz {
 
         let prompt: String
         let answer: String
-        let wrong: [String]
+        let picked: [String]?
         switch kind {
         case .cloze:
             if let curated = insight.curatedAnswer {
                 guard let masked = mask(curated, in: text) else { return nil }
-                prompt = masked; answer = curated; wrong = insight.curatedWrong
+                prompt = masked; answer = curated
+                picked = distinct(insight.curatedWrong, excluding: curated)
             } else {
-                guard let c = cloze(topic: topic, text: text, world: world, using: &rng) else { return nil }
-                prompt = c.prompt; answer = c.answer; wrong = c.wrong
+                // 自分の記事からは数字だけを隠す。ことばを隠すと、誤答が言い換え (米国 / アメリカ) や
+                // 入れ替えても成り立つ語になり、正解が 2 つになり得るため。
+                guard let n = numberCloze(text) else { return nil }
+                prompt = n.prompt; answer = n.answer; picked = n.wrong
             }
         case .article:
-            guard let w = articleDistractors(topic: topic, insight: insight, text: text, world: world, using: &rng) else { return nil }
-            prompt = text; answer = insight.source.title; wrong = w
+            let title = insight.source.title
+            guard !isURLLike(title), !contains(text, title), !contains(title, text),
+                  overlap(text, title + " " + insight.source.essence) >= minSourceOverlap else { return nil }
+            prompt = text; answer = title
+            picked = distinct(
+                unrelated(to: topic, in: world.shuffled(using: &rng)).lazy.flatMap(\.insights).map(\.source)
+                    .filter { s in
+                        if let id = s.articleID, topic.articleIDs.contains(id) { return false }
+                        // 誤答の記事にも同じ話が載っていそうなら使わない (要約がなく確かめられない記事も)
+                        guard !s.essence.isEmpty else { return false }
+                        return !isURLLike(s.title) && overlap(text, s.title + " " + s.essence) < minSourceOverlap / 2
+                    }
+                    .map(\.title),
+                excluding: title)
         case .topic:
-            guard !topic.allNames.contains(where: { contains(text, $0) }) else { return nil }
-            let others = unrelated(to: topic, in: world)
-                .filter { o in !o.allNames.contains { contains(text, $0) || overlaps($0, topic.name) } }
-                // 分野が違うトピックを優先 (紛らわしさを減らす)
-                .shuffled(using: &rng)
-                .sorted { ($0.category != topic.category ? 0 : 1) < ($1.category != topic.category ? 0 : 1) }
-            prompt = text; answer = topic.name; wrong = others.map(\.name)
+            guard !topic.category.isEmpty, !topic.allNames.contains(where: { contains(text, $0) }) else { return nil }
+            prompt = text; answer = topic.name
+            // 同じ分野だと「生成AI」と「機械学習」のようにどちらでも正しい組が並ぶので、分野の違うトピックだけ。
+            picked = distinct(
+                unrelated(to: topic, in: world.shuffled(using: &rng))
+                    .filter { o in !o.category.isEmpty && o.category != topic.category
+                        && !o.allNames.contains { contains(text, $0) } }
+                    .map(\.name),
+                excluding: topic.name)
         }
 
-        guard let picked = distinct(wrong, excluding: answer) else { return nil }
+        guard let picked else { return nil }
         let options = ([answer] + picked).shuffled(using: &rng)
         guard let correct = options.firstIndex(of: answer) else { return nil }
         return QuizQuestion(
@@ -147,28 +168,37 @@ nonisolated enum SansuiQuiz {
 
     // MARK: 穴埋め
 
-    private static func cloze<R: RandomNumberGenerator>(
-        topic: QuizTopic, text: String, world: [QuizTopic], using rng: inout R
-    ) -> (prompt: String, answer: String, wrong: [String])? {
-        // トピック名そのものは手がかりが強すぎるので隠さない。長い語を優先。
-        let candidates = topic.terms
-            .filter { $0.count >= 2 && $0.count <= 24 && !overlaps($0, topic.name) }
-            .sorted { ($0.count, $0) > ($1.count, $1) }
-        for term in candidates {
-            guard let masked = mask(term, in: text) else { continue }
-            let pool = unrelated(to: topic, in: world)
-                .shuffled(using: &rng)
-                .sorted { ($0.category == topic.category ? 0 : 1) < ($1.category == topic.category ? 0 : 1) }
-                .flatMap { $0.terms.sorted() }
-                .filter { w in
-                    w.count >= 2 && w.count <= max(6, term.count * 5 / 2)
-                        && !contains(text, w)
-                        && !topic.terms.contains { overlaps($0, w) }
-                        && isLatin(w) == isLatin(term)
-                }
-            if let wrong = distinct(pool, excluding: term) { return (masked, term, wrong) }
+    /// 文中にただ 1 つだけある数を隠す。年号・小数・型番 (GPT4 など) は対象外。
+    /// 「以上・まで」などが付く文は、別の数でも成り立つので出題しない。
+    private static let boundWords = [
+        "以上", "以下", "以内", "未満", "超", "まで", "至少", "至多", "最多", "最少", "不到", "超过",
+        "이상", "이하", "이내", "미만", "까지", "최대", "최소",
+        "at least", "at most", "up to", "more than", "less than", "over ", "under ", "within", "no more", "minimum", "maximum",
+        "al menos", "como mínimo", "como máximo", "hasta", "más de", "menos de",
+        "mindestens", "höchstens", "maximal", "bis zu", "mehr als", "weniger als", "über ", "unter ",
+    ]
+
+    static func numberCloze(_ text: String) -> (prompt: String, answer: String, wrong: [String])? {
+        let lower = text.lowercased()
+        guard !boundWords.contains(where: { lower.contains($0) }) else { return nil }
+        let matches = text.matches(of: /[0-9]+/)
+        guard matches.count == 1, let m = matches.first, let value = Int(m.output),
+              value >= 4, value <= 100_000, !(1500...2100).contains(value) else { return nil }
+        let before = m.range.lowerBound > text.startIndex ? text[text.index(before: m.range.lowerBound)] : nil
+        let rest = text[m.range.upperBound...]
+        if let before, isWordLatin(before) || ".,:/-−–〜~第$".contains(before) { return nil }
+        if let after = rest.first {
+            if ".,:/-−–〜~×".contains(after) { // 文末のピリオドは可
+                let next = rest.dropFirst().first
+                guard after == "." || after == ",", next == nil || next == " " else { return nil }
+            } else if isWordLatin(after) { return nil }
         }
-        return nil
+        // 12月・7時・5千円 は、倍や半分にすると見ただけで外せる
+        if let u = rest.first, "月时時千百万萬億亿천만억".contains(u), !rest.hasPrefix("時間"), !rest.hasPrefix("时间") { return nil }
+        let percent = rest.first == "%" || rest.first == "％" || rest.hasPrefix(" %")
+        let wrong = percent && value * 2 > 100 ? [value / 2, value / 4] : [value / 2, value * 2]
+        guard wrong.allSatisfy({ $0 > 0 }) else { return nil }
+        return (text.replacingCharacters(in: m.range, with: blank), String(m.output), wrong.map(String.init))
     }
 
     /// 語を伏せる。見つからない・文のほとんどが消える場合は nil。欧文は単語の途中では一致させない。
@@ -202,41 +232,24 @@ nonisolated enum SansuiQuiz {
         return !blocks(term.first, before) && !blocks(term.last, after)
     }
 
-    // MARK: どの記事
-
-    private static func articleDistractors<R: RandomNumberGenerator>(
-        topic: QuizTopic, insight: QuizInsight, text: String, world: [QuizTopic], using rng: inout R
-    ) -> [String]? {
-        let title = insight.source.title
-        guard !contains(text, title), !contains(title, text),
-              overlap(text, insight.source.title + insight.source.essence) >= minSourceOverlap else { return nil }
-        let sources = unrelated(to: topic, in: world).flatMap(\.insights).map(\.source)
-            .filter { s in
-                if let id = s.articleID, topic.articleIDs.contains(id) { return false }
-                // 誤答の記事にも同じ話が載っていそうなら使わない
-                return overlap(text, s.title + s.essence) < minSourceOverlap / 2
-            }
-        return sources.map(\.title).shuffled(using: &rng)
-    }
-
     // MARK: 共通
 
-    /// 親子・関連・同じ記事を持つトピックを除いた、誤答に使ってよいトピック。
-    static func unrelated(to topic: QuizTopic, in world: [QuizTopic]) -> [QuizTopic] {
-        world.filter { o in
+    /// 親子・兄弟・関連・同じ記事を持つトピックを除いた、誤答に使ってよいトピック。
+    /// 2 つ見つかれば十分なので lazy (数百トピックでも全件は調べない)。
+    static func unrelated(to topic: QuizTopic, in world: [QuizTopic]) -> LazyFilterSequence<[QuizTopic]> {
+        world.lazy.filter { o in
             o.id != topic.id
                 // 見本 (「お金」など) は自分のトピック (「家計と投資」) と意味が重なり得る
                 && !o.isSample
                 && !topic.relatedIDs.contains(o.id)
                 && !o.relatedIDs.contains(topic.id)
-                && topic.relatedIDs.isDisjoint(with: o.relatedIDs)
                 && topic.articleIDs.isDisjoint(with: o.articleIDs)
                 && !topic.allNames.contains { a in o.allNames.contains { overlaps(a, $0) } }
         }
     }
 
     /// 互いにも答えとも重ならない誤答を 2 つ。足りなければ nil。
-    private static func distinct(_ raw: [String], excluding answer: String) -> [String]? {
+    private static func distinct(_ raw: some Sequence<String>, excluding answer: String) -> [String]? {
         var out: [String] = []
         for r in raw {
             let s = r.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -261,14 +274,30 @@ nonisolated enum SansuiQuiz {
         guard let u = c.unicodeScalars.first else { return false }
         return u.value < 0x250 && (c.isLetter || c.isNumber)
     }
-    private static func isLatin(_ s: String) -> Bool { s.contains(where: isWordLatin) }
 
-    /// a の文字 bigram のうち b にも現れる割合。
+    /// 題名の代わりに URL やホスト名が入っている記事は、選択肢に出さない。
+    static func isURLLike(_ s: String) -> Bool {
+        s.contains("://") || (!s.contains(where: \.isWhitespace) && s.wholeMatch(of: /[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)+(\/.*)?/) != nil)
+    }
+
+    /// a の内容のうち b にも現れる割合。日本語・中国語・韓国語は 2 文字ずつ、欧文は単語 (先頭 6 文字) で比べる
+    /// (欧文を 2 文字ずつ比べると、無関係な文でも 4 割ほど重なってしまう)。
     static func overlap(_ a: String, _ b: String) -> Double {
         func grams(_ s: String) -> Set<String> {
-            let c = Array(normalized(s).filter { $0.isLetter || $0.isNumber })
-            guard c.count >= 2 else { return [] }
-            return Set((0..<(c.count - 1)).map { String(c[$0...$0 + 1]) })
+            let folded = s.folding(options: [.caseInsensitive, .widthInsensitive, .diacriticInsensitive], locale: nil)
+            var out = Set<String>(), word: [Character] = [], run: [Character] = []
+            func endWord() { if word.count >= 4 { out.insert(String(word.prefix(6))) }; word = [] }
+            func endRun() {
+                if run.count >= 2 { for i in 0..<(run.count - 1) { out.insert(String(run[i...i + 1])) } }
+                run = []
+            }
+            for c in folded {
+                if isWordLatin(c) { endRun(); word.append(c) }
+                else if c.isLetter || c.isNumber { endWord(); run.append(c) }
+                else { endWord(); if !c.isWhitespace { endRun() } }
+            }
+            endWord(); endRun()
+            return out
         }
         let x = grams(a)
         guard !x.isEmpty else { return 0 }
@@ -282,6 +311,7 @@ nonisolated enum SansuiQuiz {
 enum SansuiQuizSource {
     /// 出題できるトピックだけを値に変換する。非表示・AI なしの代替生成・要点なしは除く。
     static func topics(from pages: [ConceptPage]) -> [QuizTopic] {
+        let other = CategorySeed.otherCategory.name   // 「その他」は何でも入るので分野とみなさない
         let visible = pages.filter { !$0.isHidden }
         let childrenOf = Dictionary(grouping: visible.filter { $0.parentConceptID != nil }) { $0.parentConceptID! }
         return visible.compactMap { page in
@@ -291,9 +321,8 @@ enum SansuiQuizSource {
             let insights: [QuizInsight] = page.crossSourceInsights.enumerated().compactMap { i, text in
                 guard i < page.insightSourceArticleIDs.count,
                       let article = byID[page.insightSourceArticleIDs[i]] else { return nil }
-                let title = TitleCleaner.clean(article.title, host: TitleCleaner.webHost(of: article.url))
                 return QuizInsight(text: text, source: QuizSource(
-                    articleID: article.id, title: title, essence: article.extractedKnowledge?.essence ?? ""))
+                    articleID: article.id, title: displayTitle(article), essence: article.extractedKnowledge?.essence ?? ""))
             }
             guard !insights.isEmpty else { return nil }
 
@@ -305,24 +334,29 @@ enum SansuiQuizSource {
             (childrenOf[page.id] ?? []).forEach { related.insert($0.id.uuidString) }
             related.remove(page.id.uuidString)
 
-            var terms = Set<String>()
-            for a in articles {
-                (a.extractedKnowledge?.entities ?? []).forEach { terms.insert($0.name) }
-                (a.tags ?? []).forEach { terms.insert($0.name) }
-            }
             return QuizTopic(
-                id: page.id.uuidString, name: page.name, aliases: page.nameAliases, category: page.categoryRaw,
+                id: page.id.uuidString, name: page.name, aliases: page.nameAliases, category: page.categoryRaw == other ? "" : page.categoryRaw,
                 insights: insights, articleIDs: Set(articles.map(\.id)), relatedIDs: related,
-                terms: terms, level: page.userUnderstanding
+                level: page.userUnderstanding
             )
         }
     }
 
-    /// 山として見せてよいトピック (要点があり、AI が作ったもの)。
+    /// 山として見せてよいトピック = 出題できるトピック (出典の記事が残っている要点が 1 つ以上ある)。
     static func isPlayable(_ page: ConceptPage) -> Bool {
-        !page.isHidden && !page.synthesizedWithoutAI
-            && page.crossSourceInsights.contains { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
-            && !(page.relatedArticles ?? []).isEmpty
+        guard !page.isHidden, !page.synthesizedWithoutAI, !page.crossSourceInsights.isEmpty else { return false }
+        let ids = Set((page.relatedArticles ?? []).map(\.id.uuidString))
+        return zip(page.crossSourceInsights, page.insightSourceArticleIDs).contains {
+            !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && ids.contains($1)
+        }
+    }
+
+    /// 一覧 (ArticleRow) と同じ決め方: 保存時の題名 → ページの題名。
+    static func displayTitle(_ article: Article) -> String {
+        var raw = article.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        if raw.isEmpty || SansuiQuiz.isURLLike(raw),
+           let canonical = article.enrichment?.canonicalTitle, !canonical.isEmpty { raw = canonical }
+        return TitleCleaner.clean(raw, host: TitleCleaner.webHost(of: article.url))
     }
 
     static func topics(from packs: [StarterPack], levels: (String) -> Int) -> [QuizTopic] {
@@ -335,7 +369,6 @@ enum SansuiQuizSource {
                         source: QuizSource(articleID: nil, title: $0.title, essence: $0.note),
                         curatedAnswer: $0.answer, curatedWrong: $0.wrong)
                 },
-                terms: Set(pack.items.map(\.answer)),
                 level: levels(pack.topicID), isSample: true
             )
         }

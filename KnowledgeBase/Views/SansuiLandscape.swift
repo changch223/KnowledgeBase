@@ -59,6 +59,8 @@ struct SansuiLandscape: View {
     let mountains: [SansuiMountain]
     /// 名前を出す山の ID。nil なら全部。
     var namedIDs: Set<String>? = nil
+    /// 月の高さ (0 = 上端)。ステータスバーの下まで描く画面では下げる。
+    var moonY: Double = 0.17
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -66,7 +68,7 @@ struct SansuiLandscape: View {
             let size = geo.size
             let slots = Self.slots(mountains)
             ZStack(alignment: .topLeading) {
-                SansuiBackdrop(palette: .of(scheme)).zIndex(-2)
+                SansuiBackdrop(palette: .of(scheme), moonY: moonY).zIndex(-2)
                 ForEach(slots, id: \.mountain.id) { slot in
                     SansuiPeak(slot: slot, level: Double(slot.mountain.level), palette: .of(scheme))
                         .zIndex(-slot.height)
@@ -131,6 +133,7 @@ struct SansuiLandscape: View {
 
 private struct SansuiBackdrop: View {
     let palette: SansuiPalette
+    let moonY: Double
     var body: some View {
         Canvas { ctx, size in
             let rect = CGRect(origin: .zero, size: size)
@@ -138,7 +141,7 @@ private struct SansuiBackdrop: View {
                 Gradient(colors: [SansuiPalette.color(palette.skyTop), SansuiPalette.color(palette.skyBottom)]),
                 startPoint: .zero, endPoint: CGPoint(x: 0, y: size.height * 0.9)))
             let r = min(size.width * 0.05, size.height * 0.1) + 4
-            ctx.fill(Path(ellipseIn: CGRect(x: size.width * 0.72 - r, y: size.height * 0.17 - r, width: r * 2, height: r * 2)),
+            ctx.fill(Path(ellipseIn: CGRect(x: size.width * 0.72 - r, y: size.height * moonY - r, width: r * 2, height: r * 2)),
                      with: .color(SansuiPalette.color(palette.moon)))
             let base = size.height * 0.86
             for (h, seed, opacity) in [(0.34, UInt64(41), 0.4), (0.24, UInt64(57), 0.7)] {
