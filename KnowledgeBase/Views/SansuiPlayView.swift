@@ -107,7 +107,7 @@ struct SansuiPlayView: View {
 
     private let progress = SansuiProgress()
 
-    @State private var maker = QuizFaceMaker()
+    private let maker = QuizFaceMaker.shared
     /// AI の問いを待つ上限 (3 問の合計)。過ぎたら「この続きは？」に切り替える。
     private static let patience: TimeInterval = 5
 
@@ -211,14 +211,16 @@ struct SansuiPlayView: View {
     private func answerCard(_ q: QuizItem, _ face: QuizFace) -> some View {
         VStack(alignment: .leading, spacing: DS.Spacing.lg) {
             Text(face.answer)
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(DS.Color.actionBlue)
+                .font(face.answer == q.insight.text ? .body.weight(.semibold) : .title3.weight(.semibold))
+                .foregroundStyle(face.answer == q.insight.text ? DS.Color.sumiInk : DS.Color.actionBlue)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityFocused($answerFocused)
                 .accessibilityIdentifier("sansui.answer")
-            Text(q.insight.text)
-                .foregroundStyle(DS.Color.sumiInk)
-                .fixedSize(horizontal: false, vertical: true)
+            if face.answer != q.insight.text {
+                Text(q.insight.text)
+                    .foregroundStyle(DS.Color.sumiInk)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             sourceView(q)
         }
         .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)

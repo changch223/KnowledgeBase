@@ -47,6 +47,7 @@ nonisolated struct QuizFace: Codable, Equatable, Sendable {
     }
     var style: Style = .ask
     let question: String
+    /// AI が作った問いでは、要点そのもの (AI の書いた答えは見せない)。
     let answer: String
 }
 
@@ -80,7 +81,8 @@ nonisolated enum SansuiQuiz {
         // まだ濃くなりきっていない山を先に。同じ条件の中は毎回混ぜる。
         let mixed = topics.shuffled(using: &rng)
         let growing = mixed.filter { $0.level < 5 }
-        let near = growing.filter { focus.contains($0.id) }
+        // 見本と混ざるうちは、自分のトピックを先に (自分の問いが 1 つも出ない回を作らない)
+        let near = growing.filter { focus.contains($0.id) && !$0.isSample } + growing.filter { focus.contains($0.id) && $0.isSample }
         let far = growing.filter { !focus.contains($0.id) }
         let ordered = near.prefix(2) + far.prefix(1) + near.dropFirst(2) + far.dropFirst(1)
             + mixed.filter { $0.level >= 5 }
@@ -129,22 +131,37 @@ nonisolated enum SansuiQuiz {
                 guard let prev = text[..<i].last(where: { !$0.isWhitespace }) else { return false }
                 return prev.isLetter || "、，,。".contains(prev)
             }
-        return nearest(words, within: 0.2...0.8) ?? text.index(text.startIndex, offsetBy: n / 2)
+        return nearest(words, within: 0.2...0.8) ?? nearest(words, within: 0.05...0.95) ?? text.index(text.startIndex, offsetBy: n / 2)
     }
 
     // MARK: AI が作った問いの点検
 
     /// 「Q: … / A: …」を読み取り、答えが漏れている問い・要点にない答えは捨てる。
-    /// 答えは要点からの抜き出しだけを認める (違う数字・否定の取りこぼしを「正しい答え」として見せないため)。
+    /// AI の答えは点検にだけ使う (要点からの抜き出しで、問いに漏れていないこと)。
+    /// 画面に出す答えは要点そのものなので、AI が答えを間違えて見せることはない。
     static func parse(_ raw: String, insight: String) -> QuizFace? {
-        // 見出しは言語によって訳されることがある
-        let pattern = /(?:^|\n)[\s*#\-]*(?:Question|Pregunta|Frage|問題|问题|問い|질문|문제|Q|P|F)\s*\d*[\s*]*[:：](.+?)[\s*]+(?:Answer|Respuesta|Antwort|答え|答案|回答|정답|답|答|A|R)\s*\d*[\s*]*[:：]\s*([^\n]+)/
-            .ignoresCase().dotMatchesNewlines()
-        guard let m = raw.firstMatch(of: pattern) else { return nil }
-        let q = unquoted(String(m.1)), a = unquoted(String(m.2))
-        guard (6...120).contains(q.count), !q.contains(where: \.isNewline), (1...80).contains(a.count),
+        // 見出しは言語によって訳されることがある。順番はどちらでもよい。
+        guard let rawQ = field(/(?:Question|Pregunta|Frage|問題|问题|問い|질문|문제|Q|P|F)/, in: raw),
+              let rawA = field(/(?:Answer|Respuesta|Antwort|答え|答案|回答|정답|답|答|A|R)/, in: raw) else { return nil }
+        let q = unquoted(rawQ), a = unquoted(rawA).trimmingCharacters(in: CharacterSet(charactersIn: "。．. "))
+        // 要点のほとんどを抜き出しただけの答えは、問いになっていない
+        guard (6...120).contains(q.count), (1...80).contains(a.count), a.count * 10 <= insight.count * 7,
               !contains(q, a), !contains(q, insight), isExcerpt(a, of: insight) else { return nil }
-        return QuizFace(question: q, answer: a)
+        return QuizFace(question: q, answer: insight)
+    }
+
+    /// 「見出し: 中身」の中身 (次の見出しか行末まで)。
+    private static func field(_ label: Regex<Substring>, in raw: String) -> String? {
+        // 「A:」だけの行は次の行とつなぎ、1 行に詰まった見出しは行を分ける (前置きの文とはつながない)
+        let text = raw.replacing(/(^|\n)([\s*#\-]*(?:Question|Pregunta|Frage|Answer|Respuesta|Antwort|問題|问题|問い|질문|문제|答え|答案|回答|정답|답|答|[QAPFR])\s*\d*[\s*]*[:：])[ *]*\n+\s*/.ignoresCase(), with: { "\($0.1)\($0.2) " })
+            .replacing(/[ *　]+([QAPFR]\s*\d*\s*\**\s*[:：])/.ignoresCase(), with: { "\n\($0.1)" })
+        for line in text.split(whereSeparator: \.isNewline) {
+            guard let i = line.firstIndex(where: { $0 == ":" || $0 == "：" }) else { continue }
+            let head = line[..<i].filter { !" *#-　".contains($0) && !$0.isNumber }
+            let value = line[line.index(after: i)...].trimmingCharacters(in: CharacterSet(charactersIn: " *　"))
+            if !value.isEmpty, (try? label.ignoresCase().wholeMatch(in: String(head))) != nil { return value }
+        }
+        return nil
     }
 
     /// 両端が対になっている引用符だけを外す。
@@ -218,6 +235,9 @@ nonisolated enum SansuiQuiz {
 /// 要点 1 つから問いを 1 つ作り、覚えておく。作れなければ nil (呼び出し側は completionFace に切り替える)。
 @MainActor
 final class QuizFaceMaker {
+    /// 画面を閉じても作り続けるので、保存が上書きし合わないよう 1 つを共有する。
+    static let shared = QuizFaceMaker()
+
     nonisolated static let maxStored = 200
     private static let key = "sansui.faces.v1"
 
@@ -230,6 +250,9 @@ final class QuizFaceMaker {
     private let language: PipelineLanguage
     private let defaults: UserDefaults
     private var entries: [Entry]
+    private var running: [String: Task<QuizFace?, Never>] = [:]
+    /// 見本 3 パックから 1 つずつ。
+    private lazy var examples = StarterPacks.packs(for: language.rawValue).compactMap(\.items.first)
 
     init(session: LanguageModelSessionProtocol? = nil,
          availability: AvailabilityChecker? = nil,
@@ -275,12 +298,29 @@ final class QuizFaceMaker {
     func make(_ item: QuizItem, now: Date = .now) async -> QuizFace? {
         if let f = ready(item.insight) { return f }
         guard canMake(item.insight, now: now) else { return nil }
-        await AIPriorityCoordinator.shared.waitWhileChatActive()
-        let prompt = Self.prompt(topic: item.topicName, insight: item.insight, language: language)
-        // 混雑などの一時的な失敗は覚えない
-        guard let raw = try? await session.generateTutorReply(prompt: prompt) else { return nil }
-        let face = SansuiQuiz.parse(raw, insight: item.insight.text)
+        // 同じ要点を重ねて作らない
         let k = key(item.insight)
+        if let task = running[k] { return await task.value }
+        let task = Task { await generate(item, key: k, now: now) }
+        running[k] = task
+        defer { running[k] = nil }
+        return await task.value
+    }
+
+    private func generate(_ item: QuizItem, key k: String, now: Date) async -> QuizFace? {
+        await AIPriorityCoordinator.shared.waitWhileChatActive()
+        let prompt = Self.prompt(topic: item.topicName, insight: item.insight, examples: examples, language: language)
+        var face: QuizFace?
+        for _ in 0..<2 where face == nil {   // 点検に落ちたら 1 回だけ作り直す
+            do {
+                face = SansuiQuiz.parse(try await session.generateTutorReply(prompt: prompt), insight: item.insight.text)
+            } catch {
+                // 混雑などの一時的な失敗は覚えない。内容や言語を理由に断られたものは覚える。
+                let reason = String(describing: error)
+                guard ["guardrailViolation", "unsupportedLanguage", "refusal"].contains(where: reason.hasPrefix) else { return nil }
+                break
+            }
+        }
         entries.removeAll { $0.key == k }
         entries.append(Entry(key: k, face: face, at: now))
         if entries.count > Self.maxStored { entries.removeFirst(entries.count - Self.maxStored) }
@@ -302,45 +342,37 @@ final class QuizFaceMaker {
         if let data = try? JSONEncoder().encode(entries) { defaults.set(data, forKey: Self.key) }
     }
 
-    static func prompt(topic: String, insight: QuizInsight, language: PipelineLanguage) -> String {
+    /// 先に答え (要点の抜き出し) を選ばせ、それを尋ねる問いを書かせる。
+    /// 小さいモデルは例に強く引かれるので、人が書いた見本 (生成言語と同じ言語) を例に使う。
+    static func prompt(topic: String, insight: QuizInsight, examples: [StarterPack.Item], language: PipelineLanguage) -> String {
+        let shots = examples.map { "K: \($0.insight)\nA: \($0.answer)\nQ: \($0.question)" }.joined(separator: "\n\n")
         if PromptLocalizer.usesJapaneseInstructions(language) {
             return """
-            次の「要点」を読んだ人が、内容を思い出すための問題を 1 つ作ってください。
+            K (要点) を読んだ人が、中身を思い出すための問題を作ります。
+            A: K のいちばん大事な語句を、K からそのまま短く抜き出す (2〜15 字くらい。文の全体は抜き出さない)。
+            Q: 答えがちょうど A になる、短い疑問文。K を見なくても意味が通じるように書き、A のことばは入れない。
+
+            \(shots)
 
             話題: \(topic)
-            要点: \(insight.text)
+            K: \(insight.text)
 
-            ルール:
-            - 要点のいちばん大事なところ (理由・方法・数・効果など) を問う。
-            - 要点を見なくても意味が通じる、短いふつうの疑問文にする。
-            - 答えは要点の一部をそのまま抜き出す。数字も変えない。30 字以内。
-            - 問題文に答えを入れない。「はい・いいえ」で答える問題にしない。
-            - どの記事か、どの話題かは問わない。
-
-            次の 2 行だけを出力:
-            Q: 問題
-            A: 答え
+            この K について、A: と Q: の 2 行だけを出力してください。
             """
         }
         return """
         \(PromptLocalizer.outputLanguageHeaderGeneral(language))
 
-        Write one question that helps someone recall the key point below after reading it.
+        You write a question that helps someone recall a key point (K) they read.
+        A: the most important phrase of K, copied word for word from K (1 to 6 words, never the whole sentence).
+        Q: a short question whose answer is exactly A. It must make sense without seeing K, and must not contain the words of A.
+
+        \(shots)
 
         Topic: \(topic)
-        Key point: \(insight.text)
+        K: \(insight.text)
 
-        Rules:
-        - Ask about the most important part (reason, method, number or effect).
-        - One short, natural question that makes sense without seeing the key point.
-        - The answer must be copied word for word from the key point, numbers included, at most 12 words.
-        - Do not put the answer in the question. No yes/no questions.
-        - Do not ask which article or topic it comes from.
-
-        Output only these two lines. Keep the labels "Q:" and "A:" as they are; do not translate them:
-        Q: question
-        A: answer
-
+        For this K, output only two lines, "A:" and "Q:". Do not translate the labels.
         \(PromptLocalizer.outputLanguageFooter(language))
         """
     }

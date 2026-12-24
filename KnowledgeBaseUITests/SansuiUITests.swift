@@ -17,6 +17,16 @@ final class SansuiUITests: XCTestCase {
         add(a)
     }
 
+    /// 高負荷のシミュレータはタップを取りこぼすことがあるので 1 回だけ押し直し、記録に残す。
+    @MainActor
+    private func tap(_ button: XCUIElement, until next: XCUIElement) {
+        button.tap()
+        if next.waitForExistence(timeout: 10) { return }
+        print("RETAP \(button)")
+        if button.exists { button.tap() }
+        XCTAssertTrue(next.waitForExistence(timeout: 20), "\(next) へ進まない")
+    }
+
     /// 1 問目は指で霧を払い、残りは「答えを見る」で進める。
     @MainActor
     private func playRound(_ app: XCUIApplication, shots: Bool = false) {
@@ -40,14 +50,12 @@ final class SansuiUITests: XCTestCase {
             XCTAssertTrue(ok.waitForExistence(timeout: 20), "霧が晴れない")
             if !ok.isHittable { app.swipeUp() }
             sleep(1)   // 開いた直後のタップは二度押しとして無視される
-            ok.tap()
-            XCTAssertTrue(app.descendants(matching: .any)["sansui.result"].waitForExistence(timeout: 20))
+            tap(ok, until: app.descendants(matching: .any)["sansui.result"])
             if shots, n == 0 { sleep(2); keep("answer") }
             let next = app.buttons["sansui.next"]
             if !next.isHittable { app.swipeUp() }
-            next.tap()
+            tap(next, until: n < 2 ? show : app.descendants(matching: .any)["sansui.done"])
         }
-        XCTAssertTrue(app.descendants(matching: .any)["sansui.done"].waitForExistence(timeout: 20))
     }
 
     @MainActor

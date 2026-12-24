@@ -57,6 +57,16 @@ struct SansuiTests {
         #expect(SansuiQuiz.round(topics: [one], using: &rng).count == 2)
     }
 
+    /// 見本と混ざるうちも、自分のトピックから必ず 1 問は出る。
+    @Test func ownTopicIsAlwaysAsked() {
+        let samples = world.map { QuizTopic(id: "s" + $0.id, name: $0.name, insights: $0.insights, isSample: true) }
+        let own = topic("me", "半導体", ["先端半導体の製造は台湾に集中している"])
+        for seed in 0..<50 as Range<UInt64> {
+            var rng = SeededRandom(seed)
+            #expect(SansuiQuiz.round(topics: samples + [own], focus: ["sa", "sb", "sc", "me"], using: &rng).contains { $0.topicID == "me" })
+        }
+    }
+
     @Test func preparedQuestionsComeFirst() {
         for seed in 0..<20 as Range<UInt64> {
             var rng = SeededRandom(seed)
@@ -68,11 +78,12 @@ struct SansuiTests {
     @Test func completionShowsPartAndHidesTheRest() {
         for t in ["就寝90分前の入浴は、体温の変化を通じて寝つきを助ける", "例を1つ添えるだけで出力の形式や口調が安定する",
                   "A bath 90 minutes before bed eases you into deeper sleep", "先从固定支出开始整理，效果更持久",
-                  "먼저 고정비부터 점검하면 효과가 오래간다", "ああああああああああああ", "It costs 1,000 yen a month in total"] {
+                  "먼저 고정비부터 점검하면 효과가 오래간다", "ああああああああああああ", "It costs 1,000 yen a month in total", "It costs $1,234,567.89 in total"] {
             let f = SansuiQuiz.completionFace(t)
             let q = f.question.replacingOccurrences(of: " …", with: ""), a = f.answer.replacingOccurrences(of: "… ", with: "")
             #expect(f.style == .complete && !q.isEmpty && !a.isEmpty)
             #expect((q + a).filter { !$0.isWhitespace } == t.filter { !$0.isWhitespace })
+            #expect(!t.contains("1,234") || a.contains("$1,234,567.89"))
             #expect(!t.contains("1,000") || q.contains("1,000") || a.contains("1,000"))
         }
         #expect(SansuiQuiz.completionFace("就寝90分前の入浴は、体温の変化を通じて寝つきを助ける").question == "就寝90分前の入浴は、 …")
@@ -82,20 +93,24 @@ struct SansuiTests {
 
     @Test func parsesGoodQuestionsAndRejectsBadOnes() {
         let i = "就寝90分前の入浴は体温の変化を通じて寝つきを助ける"
-        #expect(SansuiQuiz.parse("Q: 寝つきを助けるには、いつ入浴する？\nA: 就寝90分前", insight: i) == QuizFace(question: "寝つきを助けるには、いつ入浴する？", answer: "就寝90分前"))
-        #expect(SansuiQuiz.parse("**Q：** 入浴が寝つきを助けるのはなぜ？\n\n**A：** 体温の変化", insight: i)?.answer == "体温の変化")
+        #expect(SansuiQuiz.parse("Q: 寝つきを助けるには、いつ入浴する？\nA: 就寝90分前", insight: i) == QuizFace(question: "寝つきを助けるには、いつ入浴する？", answer: i))
+        #expect(SansuiQuiz.parse("**Q：** 入浴が寝つきを助けるのはなぜ？\n\n**A：** 体温の変化", insight: i)?.answer == i)
         #expect(SansuiQuiz.parse("Q: 就寝90分前の入浴は何を助ける？\nA: 就寝90分前", insight: i) == nil)   // 答えが漏れている
         #expect(SansuiQuiz.parse("Q: 日本の首都はどこですか？\nA: 東京", insight: i) == nil)              // 要点にない答え
         #expect(SansuiQuiz.parse("すみません、作れません", insight: i) == nil)
         #expect(SansuiQuiz.parse("Q: When should you take a bath?\nA: 90 minutes before bed",
-                                 insight: "A bath 90 minutes before bed helps you sleep")?.answer == "90 minutes before bed")
+                                 insight: "A bath 90 minutes before bed helps you sleep") != nil)
         // 見出しが訳されたり、改行の位置が違ったりしても読める
         for raw in ["問題: 寝つきを助けるには、いつ入浴する？\n答え: 就寝90分前", "q1: 寝つきを助けるには、いつ入浴する？ a1: 就寝90分前",
                     "Q:\n寝つきを助けるには、いつ入浴する？\n\nA:\n「就寝90分前」", "Frage: 寝つきを助けるには、いつ入浴する？\nAntwort: 就寝90分前",
+                    "Here is the question:\n\nQ: 寝つきを助けるには、いつ入浴する？\nA: 就寝90分前", "Sure! Here is one: \nA: 就寝90分前\nQ: 寝つきを助けるには、いつ入浴する？",
+                    "作りました：\n\nA:\n就寝90分前\nQ: 寝つきを助けるには、いつ入浴する？",
                     "P: 寝つきを助けるには、いつ入浴する？\nR: 就寝90分前"] {
-            #expect(SansuiQuiz.parse(raw, insight: i) == QuizFace(question: "寝つきを助けるには、いつ入浴する？", answer: "就寝90分前"), "\(raw)")
+            #expect(SansuiQuiz.parse(raw, insight: i) == QuizFace(question: "寝つきを助けるには、いつ入浴する？", answer: i), "\(raw)")
         }
-        #expect(SansuiQuiz.parse("Q: 最初にすることは何ですか？\nA: 「守」から始める", insight: "学びは「守」から始めるとよい")?.answer == "「守」から始める")
+        #expect(SansuiQuiz.parse("Q: 最初にすることは何ですか？\nA: 「守」から始める", insight: "学びは「守」から始めるとよく身につく") != nil)
+        #expect(SansuiQuiz.parse("A: 就寝90分前\nQ: 寝つきを助けるには、いつ入浴する？", insight: i) != nil)   // 順番は逆でもよい
+        #expect(SansuiQuiz.parse("Q: 入浴はなぜよいのですか？\nA: " + i, insight: i) == nil)            // 全文の丸写し
     }
 
     /// 要点と違う数・語の一部・否定の取りこぼしは、答えとして見せない。
@@ -123,10 +138,15 @@ struct SansuiTests {
         mock.nextTutorReplyResult = .success("Q: 寝つきを助けるには、いつ入浴する？\nA: 就寝90分前")
         let x = item("就寝90分前の入浴は寝つきを助ける")
         let m = QuizFaceMaker(session: mock, availability: Available(isAvailable: true), language: .ja, defaults: d)
-        #expect(await m.make(x)?.answer == "就寝90分前")
-        #expect(await m.make(x)?.answer == "就寝90分前")
+        #expect(await m.make(x)?.answer == x.insight.text)
+        #expect(await m.make(x)?.answer == x.insight.text)
         #expect(mock.tutorReplyCallCount == 1)
         #expect(QuizFaceMaker(session: mock, availability: Available(isAvailable: false), language: .ja, defaults: d).ready(x.insight) != nil)
+        // 同時に頼んでも 1 回だけ
+        let y = item("起きる時刻をそろえると、寝つきを助けるには十分なことがある")
+        async let a = m.make(y), b = m.make(y)
+        _ = await (a, b)
+        #expect(mock.tutorReplyCallCount <= 3)
         // 言語を変えたら使い回さない
         #expect(QuizFaceMaker(session: mock, availability: Available(isAvailable: false), language: .en, defaults: d).ready(x.insight) == nil)
     }
@@ -137,7 +157,7 @@ struct SansuiTests {
         let x = item("就寝90分前の入浴は寝つきを助ける")
         #expect(await QuizFaceMaker(session: mock, availability: Available(isAvailable: true), language: .ja, defaults: freshDefaults()).make(x) == nil)
         #expect(await QuizFaceMaker(session: mock, availability: Available(isAvailable: false), language: .ja, defaults: freshDefaults()).make(x) == nil)
-        #expect(mock.tutorReplyCallCount == 1)
+        #expect(mock.tutorReplyCallCount == 2)   // 1 回だけ作り直す
     }
 
     /// 作れなかった要点はしばらく試さない。消えた要点の問いは残さない。
@@ -146,7 +166,7 @@ struct SansuiTests {
         mock.nextTutorReplyResult = .success("わかりません")
         let m = QuizFaceMaker(session: mock, availability: Available(isAvailable: true), language: .ja, defaults: d)
         _ = await m.make(x); _ = await m.make(x)
-        #expect(mock.tutorReplyCallCount == 1 && !m.canMake(x.insight))
+        #expect(mock.tutorReplyCallCount == 2 && !m.canMake(x.insight))
         #expect(m.canMake(x.insight, now: .now.addingTimeInterval(8 * 86400)))
         m.keepOnly([])
         #expect(m.canMake(x.insight))
