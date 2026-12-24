@@ -73,12 +73,8 @@ struct ArticleShelfCard: View {
         }
     }
 
+    /// spec 109: 写真がない記事は、記事ごとに決まった小さな墨絵。
     private var fallback: some View {
-        ZStack {
-            DS.Color.sumiRule.opacity(0.5)
-            Image(systemName: "doc.text")
-                .font(.title2)
-                .foregroundStyle(DS.Color.sumiLight)
-        }
+        SansuiThumbnail(seed: article.id.uuidString)
     }
 }

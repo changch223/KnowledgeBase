@@ -21,6 +21,7 @@ final class SaveArticleUITests: XCTestCase {
     @MainActor
     func testAppLaunchesAndShowsEmptyOrList() throws {
         let app = XCUIApplication()
+        app.launchArguments += ["-iKnow_onboarding_v1_done", "YES"]  // 初回体験で覆われないようにする
         app.launch()
 
         let emptyState = app.otherElements["articleListEmpty"]

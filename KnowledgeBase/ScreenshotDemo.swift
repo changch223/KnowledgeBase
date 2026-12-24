@@ -17,7 +17,7 @@ import SwiftData
 
 enum ScreenshotDemo {
     enum Screen: String {
-        case home, topic, chat, article, library
+        case home, topic, chat, article, library, quiz
     }
 
     static var isEnabled: Bool { UserDefaults.standard.bool(forKey: "screenshotDemo") }
@@ -29,7 +29,7 @@ enum ScreenshotDemo {
     /// 撮影対象画面に対応する初期タブ。
     static var initialTab: AppTab {
         switch screen {
-        case .home, .topic, .article: return .knowledgeClip
+        case .home, .topic, .article, .quiz: return .knowledgeClip
         case .library: return .library
         case .chat: return .search
         }
@@ -42,6 +42,9 @@ enum ScreenshotDemo {
         defaults.set(lang.rawValue, forKey: PipelineLanguage.userDefaultsKey)
         PipelineLanguage._resetForTesting()
     }
+
+    /// クイズ画面の撮影で毎回同じ問題を出すための種。
+    static let quizSeed: UInt64 = 7
 
     // 決定的 ID (画面遷移で lookup せずに参照するため)
     static let topicID = UUID(uuidString: "D0000000-0000-4000-8000-000000000001")!
@@ -160,7 +163,7 @@ enum ScreenshotDemo {
         let topicCategories = [0, 0, 0, 2, 1, 2]
         let topicArticles: [[Int]] = [[0, 1, 2, 3], [0, 1], [2, 3], [4, 5], [6, 7], [8, 9]]
         let topicUpdatedMinutesAgo: [Double] = [60, 90, 200, 60 * 24 * 2, 60 * 24 * 5, 60 * 24 * 9]
-        let topicIDs: [UUID] = [topicID] + (1...5).map { _ in UUID() }
+        let topicIDs: [UUID] = [topicID] + (1...5).map { UUID(uuidString: "D0000000-0000-4000-8000-00000000000\($0 + 1)")! }
         for t in 0..<6 {
             let sourceIDs = topicArticles[t].map { articles[$0].id.uuidString }
             let page = ConceptPage(
@@ -171,6 +174,7 @@ enum ScreenshotDemo {
                 crossSourceInsights: text.topicInsights[t],
                 // 要点ごとの出典 (記事を順に割り当て)
                 insightSourceArticleIDs: text.topicInsights[t].indices.map { sourceIDs[$0 % sourceIDs.count] },
+                userUnderstanding: [4, 2, 1, 5, 3, 1][t],
                 isStale: false,
                 parentConceptID: (t == 1 || t == 2) ? topicID : nil,
                 conceptLevelRaw: t == 0 ? ConceptLevel.broad.rawValue : ConceptLevel.specific.rawValue,

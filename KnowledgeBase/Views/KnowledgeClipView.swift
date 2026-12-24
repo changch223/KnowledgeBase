@@ -90,6 +90,9 @@ struct KnowledgeClipView: View {
                     // spec 103: 処理中は先頭に 1 行だけ表示
                     ProcessingInlineStatus(monitor: monitor)
 
+                    // spec 109: わたしの山水 (3 問クイズの入口)
+                    SansuiCard(pages: feedWikiPages)
+
                     // spec 104: 「最近保存したもの」棚。
                     if !recentSavedArticles.isEmpty {
                         recentSavesShelf

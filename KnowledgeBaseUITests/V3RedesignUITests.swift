@@ -25,6 +25,7 @@ final class V3RedesignUITests: XCTestCase {
     @MainActor
     func testKnowledgeClipTabIsDefaultOnLaunch() throws {
         let app = XCUIApplication()
+        app.launchArguments += ["-iKnow_onboarding_v1_done", "YES"]  // 初回体験で覆われないようにする
         app.launch()
 
         // 3 タブが存在する
@@ -50,6 +51,7 @@ final class V3RedesignUITests: XCTestCase {
     @MainActor
     func testAddArticleSheetOpensFromToolbarPlus() throws {
         let app = XCUIApplication()
+        app.launchArguments += ["-iKnow_onboarding_v1_done", "YES"]  // 初回体験で覆われないようにする
         app.launch()
 
         let clipTab = app.tabBars.buttons["tab.knowledgeClip"]
@@ -74,6 +76,7 @@ final class V3RedesignUITests: XCTestCase {
     @MainActor
     func testLibraryTabShowsListOrEmptyState() throws {
         let app = XCUIApplication()
+        app.launchArguments += ["-iKnow_onboarding_v1_done", "YES"]  // 初回体験で覆われないようにする
         app.launch()
 
         let libraryTab = app.tabBars.buttons["tab.library"]
@@ -93,6 +96,7 @@ final class V3RedesignUITests: XCTestCase {
     @MainActor
     func testSearchTabOpensAndShowsContent() throws {
         let app = XCUIApplication()
+        app.launchArguments += ["-iKnow_onboarding_v1_done", "YES"]  // 初回体験で覆われないようにする
         app.launch()
 
         let searchTab = app.tabBars.buttons["tab.search"]
@@ -115,6 +119,7 @@ final class V3RedesignUITests: XCTestCase {
     @MainActor
     func testSettingsOpensFromAvatarMenu() throws {
         let app = XCUIApplication()
+        app.launchArguments += ["-iKnow_onboarding_v1_done", "YES"]  // 初回体験で覆われないようにする
         app.launch()
 
         // spec 087: AvatarMenu は Library タブの toolbar に移動 (Knowledge タブからは削除済)

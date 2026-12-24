@@ -64,6 +64,7 @@ extension UnderstandingInteraction {
         case openedChat      // カードタップで deep dive chat 起動
         case dismissed       // ✗ 違う
         case propagated      // 1-hop graph 波及 (内部のみ、UI 露出なし)
+        case recalled        // spec 109: 山水クイズで思い出せて濃くなった
     }
 
     var kindEnum: Kind? { Kind(rawValue: targetKind) }
