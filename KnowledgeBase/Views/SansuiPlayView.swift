@@ -2,7 +2,7 @@
 //  SansuiPlayView.swift
 //  KnowledgeBase
 //
-//  spec 109 — 山水 + 3 問クイズ。答えると山が濃くなり、必ず出典を見せる。間違えても減らない。
+//  spec 109 — 山水 + 3 問。頭の中で答え、霧を払って確かめる。思い出せると山が濃くなり、忘れていても減らない。
 //
 
 import SwiftUI
@@ -14,6 +14,8 @@ struct SansuiSession: Identifiable {
     let id = UUID()
     var mountains: [SansuiMountain]
     let topics: [QuizTopic]
+    /// 自分のトピックがこの数になるまで、見本も一緒に出す。
+    private static let ownTopicsWithoutSamples = 3
 
     /// 自分のトピックから組み立てる。少ないうちは見本も一緒に出す。
     @MainActor
@@ -21,10 +23,8 @@ struct SansuiSession: Identifiable {
         let samples = SansuiQuizSource.topics(
             from: StarterPacks.packs(for: PipelineLanguage.current.rawValue), levels: progress.sampleLevel)
         let own = SansuiQuizSource.topics(from: pages)
-        // 自分のトピックだけで 3 問作れるようになるまで、見本も一緒に出す。
-        var probe = SeededRandom(1)
-        let showSamples = !progress.samplesHidden
-            && SansuiQuiz.round(topics: own, using: &probe).count < SansuiQuiz.questionsPerRound
+        // 絵に見本の山が出ている間は、見本からも出題する。
+        let showSamples = own.count < ownTopicsWithoutSamples && !progress.samplesHidden
         return SansuiSession(
             mountains: mountains(pages: pages, progress: progress, limit: maxMountains),
             topics: own + (showSamples ? samples : []))
@@ -55,7 +55,7 @@ struct SansuiSession: Identifiable {
             }
             .prefix(limit)
             .map { SansuiMountain(id: $0.page.id.uuidString, name: $0.page.name, level: $0.page.userUnderstanding, articleCount: $0.count) }
-        if own.count < 3, !progress.samplesHidden {
+        if own.count < ownTopicsWithoutSamples, !progress.samplesHidden {
             result += StarterPacks.packs(for: PipelineLanguage.current.rawValue)
                 .prefix(limit - result.count).map { sampleMountain($0, progress) }
         }
@@ -88,27 +88,34 @@ struct SansuiPlayView: View {
     @State private var mountains: [SansuiMountain] = []
     /// 遊んでいる間の濃さ (絵から外れた山の分も覚えておく)。
     @State private var levels: [String: Int] = [:]
-    @State private var questions: [QuizQuestion] = []
+    @State private var questions: [QuizItem] = []
+    /// 用意できた問い。AI で作る分は遊びながら順に入る。
+    @State private var faces: [UUID: QuizFace] = [:]
     @State private var index = 0
-    @State private var chosen: Int?
+    @State private var revealed = false
     @State private var outcome: SansuiProgress.Outcome?
     @State private var correctCount = 0
     @State private var askReview = false
     @State private var showShare = false
     @State private var previewArticle: Article?
     @State private var loaded = false
+    @State private var revealedAt = Date.distantPast
+    @State private var deadline = Date.distantPast
+    @AccessibilityFocusState private var promptFocused: Bool
+    @AccessibilityFocusState private var answerFocused: Bool
     @AccessibilityFocusState private var resultFocused: Bool
 
     private let progress = SansuiProgress()
 
-    /// 「どの山の話？」は、答えるまで山の名前を伏せる (絵が答えになってしまうため)。
-    private var hidesNames: Bool { question?.kind == .topic && chosen == nil }
+    private let maker = QuizFaceMaker.shared
+    /// AI の問いを待つ上限 (3 問の合計)。過ぎたら「この続きは？」に切り替える。
+    private static let patience: TimeInterval = 5
 
-    private var question: QuizQuestion? { index < questions.count ? questions[index] : nil }
+    private var question: QuizItem? { index < questions.count ? questions[index] : nil }
 
     var body: some View {
         VStack(spacing: 0) {
-            SansuiLandscape(mountains: mountains, namedIDs: hidesNames ? [] : nil)
+            SansuiLandscape(mountains: mountains)
                 .frame(height: verticalSize == .compact ? 120 : (typeSize.isAccessibilitySize ? 220 : 270))
                 .background(SansuiPalette.color(SansuiPalette.of(scheme).skyTop), ignoresSafeAreaEdges: .top)
                 .overlay(alignment: .topTrailing) { closeButton }
@@ -130,11 +137,8 @@ struct SansuiPlayView: View {
         .onAppear {
             guard !loaded else { return }
             start(session.topics)
-            #if DEBUG
-            // ストア用の撮影: 正解して山が濃くなったところを見せる
-            if ScreenshotDemo.isEnabled, ScreenshotDemo.screen == .quiz, let q = question { answer(q, q.correctIndex) }
-            #endif
         }
+        .task(id: question?.id) { await settle() }
         .sheet(isPresented: $showShare) { SansuiShareSheet(mountains: mountains) }
         .sheet(item: $previewArticle) { article in
             CitationPreviewSheet(article: article, onOpen: webURL(of: article).map { url in { previewArticle = nil; openURL(url) } })
@@ -158,60 +162,79 @@ struct SansuiPlayView: View {
 
     // MARK: 問題
 
-    private func questionView(_ q: QuizQuestion) -> some View {
+    private func questionView(_ q: QuizItem) -> some View {
         VStack(alignment: .leading, spacing: DS.Spacing.xl) {
             HStack {
-                Text(kindKey(q.kind))
+                Text(faces[q.id]?.style == .complete ? "sansui.complete.label" : "sansui.ask.label")
                 Spacer()
                 Text(verbatim: "\(index + 1) / \(questions.count)").monospacedDigit()
             }
             .font(.subheadline)
             .foregroundStyle(DS.Color.sumiMid)
 
-            Text(q.prompt)
-                .font(.title3.weight(.semibold))
-                .fontDesign(.serif)
-                .foregroundStyle(DS.Color.sumiInk)
-                .lineSpacing(4)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityLabel(Text(q.prompt.replacingOccurrences(of: SansuiQuiz.blank, with: " " + String(localized: "sansui.a11y.blank") + " ")))
-                .accessibilityIdentifier("sansui.prompt")
-
-            VStack(spacing: DS.Spacing.lg) {
-                ForEach(q.options.indices, id: \.self) { i in optionButton(q, i) }
+            if let face = faces[q.id] {
+                Text(face.question)
+                    .font(.title3.weight(.semibold))
+                    .fontDesign(.serif)
+                    .foregroundStyle(DS.Color.sumiInk)
+                    .lineSpacing(4)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityFocused($promptFocused)
+                    .accessibilityIdentifier("sansui.prompt")
+                    .task { try? await Task.sleep(for: .milliseconds(400)); promptFocused = true }
+                answerCard(q, face)
+                if let outcome {
+                    resultView(q, outcome)
+                } else if revealed {
+                    let layout = typeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(spacing: DS.Spacing.lg)) : AnyLayout(HStackLayout(spacing: DS.Spacing.lg))
+                    layout {
+                        secondaryButton("sansui.notYet", id: "sansui.notYet") { record(q, recalled: false) }
+                        primaryButton("sansui.recalled", id: "sansui.recalled") { record(q, recalled: true) }
+                    }
+                } else {
+                    secondaryButton("sansui.reveal", id: "sansui.reveal", action: reveal)
+                }
+            } else {
+                HStack(spacing: DS.Spacing.lg) {
+                    ProgressView()
+                    Text("sansui.thinking").foregroundStyle(DS.Color.sumiMid)
+                }
+                .frame(maxWidth: .infinity, minHeight: 160)
+                .accessibilityElement(children: .combine)
             }
-            if let outcome { resultView(q, outcome) }
         }
         .id(q.id)
     }
 
-    private func optionButton(_ q: QuizQuestion, _ i: Int) -> some View {
-        let isAnswer = chosen != nil && i == q.correctIndex
-        let isMiss = chosen == i && i != q.correctIndex
-        return Button { answer(q, i) } label: {
-            HStack(spacing: DS.Spacing.lg) {
-                Text(q.options[i])
-                    .strikethrough(isMiss)
-                    .multilineTextAlignment(.leading)
+    /// 答え・もとの要点・出典。霧が晴れるまでは見えず、読み上げもされない。
+    private func answerCard(_ q: QuizItem, _ face: QuizFace) -> some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+            Text(face.answer)
+                .font(face.answer == q.insight.text ? .body.weight(.semibold) : .title3.weight(.semibold))
+                .foregroundStyle(face.answer == q.insight.text ? DS.Color.sumiInk : DS.Color.actionBlue)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityFocused($answerFocused)
+                .accessibilityIdentifier("sansui.answer")
+            if face.answer != q.insight.text {
+                Text(q.insight.text)
+                    .foregroundStyle(DS.Color.sumiInk)
                     .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-                if isAnswer { Image(systemName: "checkmark").accessibilityLabel(Text("sansui.a11y.correct")) }
-                if isMiss { Image(systemName: "xmark").accessibilityLabel(Text("sansui.a11y.wrong")) }
             }
-            .font(.body.weight(isAnswer ? .semibold : .regular))
-            .foregroundStyle(isAnswer ? DS.Color.washiCard : (isMiss ? DS.Color.sumiMid : DS.Color.sumiInk))
-            .padding(.horizontal, DS.Spacing.xxl)
-            .padding(.vertical, DS.Spacing.xl)
-            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-            .background(isAnswer ? DS.Color.actionBlue : DS.Color.washiCard, in: RoundedRectangle(cornerRadius: DS.Radius.chip, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: DS.Radius.chip, style: .continuous).stroke(DS.Color.sumiRule, lineWidth: isAnswer ? 0 : 1))
+            sourceView(q)
         }
-        .buttonStyle(.plain)
-        .allowsHitTesting(chosen == nil)
-        .accessibilityIdentifier("sansui.option.\(i)")
+        .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
+        .padding(DS.Spacing.xxl)
+        .background(DS.Color.washiCard)
+        .accessibilityHidden(!revealed)
+        .overlay {
+            if !revealed { MistCover(onClear: reveal).transition(.opacity) }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous).stroke(DS.Color.sumiRule, lineWidth: 1))
     }
 
-    private func resultView(_ q: QuizQuestion, _ outcome: SansuiProgress.Outcome) -> some View {
+    private func resultView(_ q: QuizItem, _ outcome: SansuiProgress.Outcome) -> some View {
         VStack(alignment: .leading, spacing: DS.Spacing.xl) {
             Text(resultText(q, outcome))
                 .font(.body.weight(.medium))
@@ -219,15 +242,13 @@ struct SansuiPlayView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityFocused($resultFocused)
                 .accessibilityIdentifier("sansui.result")
-            sourceView(q)
             primaryButton(index + 1 < questions.count ? "sansui.next" : "sansui.seeResult", id: "sansui.next", action: advance)
         }
-        .padding(.top, DS.Spacing.sm)
     }
 
     @ViewBuilder
-    private func sourceView(_ q: QuizQuestion) -> some View {
-        if let id = q.source.articleID {
+    private func sourceView(_ q: QuizItem) -> some View {
+        if let id = q.insight.source.articleID {
             Button {
                 previewArticle = try? modelContext.fetch(FetchDescriptor<Article>(predicate: #Predicate { $0.id == id })).first
             } label: { sourceLabel(q, tint: DS.Color.actionBlue) }
@@ -238,13 +259,13 @@ struct SansuiPlayView: View {
         }
     }
 
-    private func sourceLabel(_ q: QuizQuestion, tint: Color) -> some View {
+    private func sourceLabel(_ q: QuizItem, tint: Color) -> some View {
         VStack(alignment: .leading, spacing: DS.Spacing.xs) {
-            Text(String(format: String(localized: "ConceptPage.insight.source %@"), q.source.title))
+            Text(String(format: String(localized: "ConceptPage.insight.source %@"), q.insight.source.title))
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(tint)
-            if !q.source.essence.isEmpty {
-                Text(q.source.essence).font(.subheadline).foregroundStyle(DS.Color.sumiMid)
+            if q.insight.source.articleID == nil, !q.insight.source.essence.isEmpty {
+                Text(q.insight.source.essence).font(.subheadline).foregroundStyle(DS.Color.sumiMid)
             }
         }
         .multilineTextAlignment(.leading)
@@ -307,7 +328,8 @@ struct SansuiPlayView: View {
         Button(action: action) {
             Text(key).font(.body.weight(.medium))
                 .foregroundStyle(DS.Color.sumiInk)
-                .frame(maxWidth: .infinity, minHeight: 48)
+                .padding(.vertical, DS.Spacing.lg)
+                .frame(maxWidth: .infinity, minHeight: 52)
                 .overlay(Capsule().stroke(DS.Color.sumiRule, lineWidth: 1))
                 .contentShape(Capsule())
         }
@@ -322,16 +344,23 @@ struct SansuiPlayView: View {
             mountains = session.mountains
             levels = Dictionary(session.topics.map { ($0.id, $0.level) }, uniquingKeysWith: { a, _ in a })
         }
+        // ホームから遊ぶときは自分の全トピックがそろっている (初回体験は見本 1 つだけなので片づけない)
+        if allowsShare { maker.keepOnly(topics.flatMap(\.insights)) }
         var rng = seed.map { SeededRandom($0) } ?? SeededRandom(UInt64.random(in: .min ... .max))
-        questions = SansuiQuiz.round(topics: topics, focus: Set(session.mountains.map(\.id)), using: &rng)
+        questions = SansuiQuiz.round(topics: topics, focus: Set(session.mountains.map(\.id)),
+                                     isReady: { maker.ready($0) != nil }, using: &rng)
+        faces = [:]
+        for q in questions { faces[q.id] = maker.ready(q.insight) ?? (maker.canMake(q.insight) ? nil : SansuiQuiz.completionFace(q.insight.text)) }
         // 出題するトピックの山は必ず絵に入れる (答えたのに何も変わらない、を防ぐ)
         for q in questions where !mountains.contains(where: { $0.id == q.topicID }) {
             guard let t = topics.first(where: { $0.id == q.topicID }) else { continue }
             let asked = Set(questions.map(\.topicID))
             if mountains.count >= 5, let drop = mountains.lastIndex(where: { !asked.contains($0.id) }) { mountains.remove(at: drop) }
-            mountains.append(SansuiMountain(id: t.id, name: t.name, level: levels[t.id] ?? t.level, articleCount: max(t.articleIDs.count, 1), isSample: t.isSample))
+            mountains.append(SansuiMountain(id: t.id, name: t.name, level: levels[t.id] ?? t.level, articleCount: t.articleCount, isSample: t.isSample))
         }
-        index = 0; chosen = nil; outcome = nil; correctCount = 0; loaded = true
+        index = 0; revealed = false; outcome = nil; correctCount = 0; loaded = true
+        deadline = .now.addingTimeInterval(Self.patience)
+        prepare()
     }
 
     /// 遊んだ分の濃さを反映した出題元 (もう 3 問)。
@@ -343,12 +372,41 @@ struct SansuiPlayView: View {
         }
     }
 
-    private func answer(_ q: QuizQuestion, _ i: Int) {
-        guard chosen == nil else { return }
-        let correct = i == q.correctIndex
-        let result = progress.record(question: q, correct: correct, context: modelContext)
-        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { chosen = i; outcome = result }
-        if correct { correctCount += 1 }
+    /// まだない問いを順に作る。閉じても最後まで作り、次に遊ぶときのために覚えておく (最大 3 回)。
+    private func prepare() {
+        let pending = questions.filter { faces[$0.id] == nil }
+        guard !pending.isEmpty else { return }
+        Task {
+            for q in pending {
+                let made = await maker.make(q)
+                // もう見せている問いは差し替えない
+                if faces[q.id] == nil { faces[q.id] = made ?? SansuiQuiz.completionFace(q.insight.text) }
+            }
+        }
+    }
+
+    /// 待つのは 1 回の遊びで合計 5 秒まで。できていなければ AI なしの問いで進める。
+    private func settle() async {
+        guard let q = question, faces[q.id] == nil else { return }
+        try? await Task.sleep(for: .seconds(max(0, deadline.timeIntervalSinceNow)))
+        guard !Task.isCancelled, faces[q.id] == nil else { return }
+        faces[q.id] = SansuiQuiz.completionFace(q.insight.text)
+    }
+
+    private func reveal() {
+        guard !revealed else { return }
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.45)) { revealed = true }
+        revealedAt = .now
+        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+        Task { try? await Task.sleep(for: .milliseconds(500)); answerFocused = true }
+    }
+
+    private func record(_ q: QuizItem, recalled: Bool) {
+        // 「答えを見る」の二度押しで記録しない (同じ位置にボタンが出る)
+        guard outcome == nil, Date.now.timeIntervalSince(revealedAt) > 0.6 else { return }
+        let result = progress.record(question: q, recalled: recalled, context: modelContext)
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { outcome = result }
+        if recalled { correctCount += 1 }
         if case .rose(_, let to) = result { levels[q.topicID] = to }
         if case .rose(_, let to) = result, let m = mountains.firstIndex(where: { $0.id == q.topicID }) {
             let old = mountains[m]
@@ -357,24 +415,16 @@ struct SansuiPlayView: View {
             }
         }
         if progress.shouldAskReview(after: result, topicID: q.topicID) { askReview = true }
-        UINotificationFeedbackGenerator().notificationOccurred(correct ? .success : .warning)
+        if recalled { UINotificationFeedbackGenerator().notificationOccurred(.success) }
         // 結果が画面に現れてから読み上げ位置を移す
         Task { try? await Task.sleep(for: .milliseconds(400)); resultFocused = true }
     }
 
     private func advance() {
-        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { index += 1; chosen = nil; outcome = nil }
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { index += 1; revealed = false; outcome = nil }
     }
 
-    private func kindKey(_ k: QuizQuestion.Kind) -> LocalizedStringKey {
-        switch k {
-        case .cloze: return "sansui.type.cloze"
-        case .article: return "sansui.type.article"
-        case .topic: return "sansui.type.topic"
-        }
-    }
-
-    private func resultText(_ q: QuizQuestion, _ o: SansuiProgress.Outcome) -> String {
+    private func resultText(_ q: QuizItem, _ o: SansuiProgress.Outcome) -> String {
         switch o {
         case .rose: return String(format: String(localized: "sansui.result.rose"), q.topicName)
         case .kept: return String(format: String(localized: "sansui.result.kept"), q.topicName)

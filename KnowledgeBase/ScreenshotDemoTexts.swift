@@ -24,6 +24,20 @@ struct DemoText {
 }
 
 enum DemoTexts {
+    /// クイズ画面の撮影用: 会議メモの要点につける問い (本番では端末内 AI が作る)。
+    static func quizFace(for insight: String, language: PipelineLanguage) -> QuizFace? {
+        guard insight == text(for: language).topicInsights[2][0] else { return nil }
+        switch language {
+        case .ja: return QuizFace(question: "会議メモは、どの3つに分けて要約させる？", answer: insight)
+        case .en: return QuizFace(question: "Which three parts should meeting notes be summarized into?", answer: insight)
+        case .zhHans: return QuizFace(question: "让AI总结会议记录时，要分成哪三部分？", answer: insight)
+        case .zhHant: return QuizFace(question: "讓AI整理會議記錄時，要分成哪三部分？", answer: insight)
+        case .ko: return QuizFace(question: "회의 메모는 어떤 세 가지로 나눠 요약시킬까요?", answer: insight)
+        case .es: return QuizFace(question: "¿En qué tres partes conviene resumir las notas de reunión?", answer: insight)
+        case .de: return QuizFace(question: "In welche drei Teile lässt du Besprechungsnotizen zusammenfassen?", answer: insight)
+        }
+    }
+
     static func text(for language: PipelineLanguage) -> DemoText {
         switch language {
         case .ja: return ja

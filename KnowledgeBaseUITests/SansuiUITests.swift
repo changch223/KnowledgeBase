@@ -17,20 +17,45 @@ final class SansuiUITests: XCTestCase {
         add(a)
     }
 
-    /// 1 番目の選択肢で 3 問答える (正誤は問わない)。
+    /// 高負荷のシミュレータはタップを取りこぼすことがあるので 1 回だけ押し直し、記録に残す。
+    @MainActor
+    private func tap(_ button: XCUIElement, until next: XCUIElement) {
+        button.tap()
+        if next.waitForExistence(timeout: 10) { return }
+        print("RETAP \(button)")
+        if button.exists { button.tap() }
+        XCTAssertTrue(next.waitForExistence(timeout: 20), "\(next) へ進まない")
+    }
+
+    /// 1 問目は指で霧を払い、残りは「答えを見る」で進める。
     @MainActor
     private func playRound(_ app: XCUIApplication, shots: Bool = false) {
         for n in 0..<3 {
-            let option = app.buttons["sansui.option.0"]
-            XCTAssertTrue(option.waitForExistence(timeout: 20), "\(n + 1) 問目が出ない")
-            option.tap()
-            XCTAssertTrue(app.descendants(matching: .any)["sansui.result"].waitForExistence(timeout: 20))
+            let show = app.buttons["sansui.reveal"]
+            XCTAssertTrue(show.waitForExistence(timeout: 20), "\(n + 1) 問目が出ない")
+            if shots, n == 0 { keep("mist") }
+            if n == 0 {
+                // 霧は「答えを見る」のすぐ上にある
+                for dy in [-150.0, -100, -55] {
+                    let a = show.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0)).withOffset(CGVector(dx: 0, dy: dy))
+                    let b = show.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0)).withOffset(CGVector(dx: 0, dy: dy))
+                    a.press(forDuration: 0.05, thenDragTo: b)
+                    if shots, dy == -150 { keep("wiping") }
+                    if !show.exists { break }
+                }
+            } else {
+                show.tap()
+            }
+            let ok = app.buttons["sansui.recalled"]
+            XCTAssertTrue(ok.waitForExistence(timeout: 20), "霧が晴れない")
+            if !ok.isHittable { app.swipeUp() }
+            sleep(1)   // 開いた直後のタップは二度押しとして無視される
+            tap(ok, until: app.descendants(matching: .any)["sansui.result"])
             if shots, n == 0 { sleep(2); keep("answer") }
             let next = app.buttons["sansui.next"]
             if !next.isHittable { app.swipeUp() }
-            next.tap()
+            tap(next, until: n < 2 ? show : app.descendants(matching: .any)["sansui.done"])
         }
-        XCTAssertTrue(app.descendants(matching: .any)["sansui.done"].waitForExistence(timeout: 20))
     }
 
     @MainActor
@@ -40,6 +65,7 @@ final class SansuiUITests: XCTestCase {
         app.launch()
         let pack = app.buttons["onboarding.pack.sleep"]
         XCTAssertTrue(pack.waitForExistence(timeout: 30))
+        sleep(2)   // 全画面表示の途中のタップは iOS に無視される
         keep("onboarding")
         pack.tap()
         playRound(app, shots: true)
@@ -49,7 +75,7 @@ final class SansuiUITests: XCTestCase {
         XCTAssertTrue(start.waitForExistence(timeout: 20))
         keep("save")
         start.tap()
-        XCTAssertTrue(app.tabBars.buttons["tab.knowledgeClip"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.tabBars.buttons.firstMatch.waitForExistence(timeout: 20))   // 全画面表示の裏で作られたタブには identifier が付かないことがある
         XCTAssertTrue(app.buttons["sansui.card.play"].waitForExistence(timeout: 20))
         keep("firstHome")
     }

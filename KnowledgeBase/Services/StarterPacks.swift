@@ -12,8 +12,8 @@ nonisolated struct StarterPack: Codable, Identifiable, Equatable, Sendable {
     struct Item: Codable, Equatable, Sendable {
         let title: String
         let insight: String
+        let question: String
         let answer: String
-        let wrong: [String]
         let note: String
     }
     let id: String
