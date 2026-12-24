@@ -346,6 +346,33 @@ actor AsyncSemaphore {
     }
 }
 
+/// spec 111: iOS による AI の利用制限 (アプリが裏に回った後などに起きる rate limit) の検出。
+/// 少し待ってもその場では解けないので、再試行せず「続きは後で」として扱う。
+enum AIUsageLimit {
+    /// 制限が起きたことを知らせる相手 (再開役の AIResumeCoordinator)。未設定なら何もしない。
+    @MainActor static var onLimit: (() -> Void)?
+
+    @MainActor static func note() { onLimit?() }
+
+    /// 型を先に見て、文言は予備。実機では `String(describing:)` が case 名ではなく
+    /// "Request has been rate limited. Please try again later. ..." になる (2026-12-25 のログ)。
+    nonisolated static func isRateLimited(_ error: Error) -> Bool {
+        if let generation = error as? LanguageModelSession.GenerationError,
+           case .rateLimited = generation { return true }
+        // decodingFailure などは説明文にモデルの生成文が入るため、先頭一致でだけ見る。
+        let candidates = [String(describing: error), (error as NSError).localizedDescription]
+        let prefixes = ["ratelimited", "request has been rate limited", "client rate limit exceeded"]
+        if candidates.contains(where: { text in
+            let lower = text.lowercased()
+            return prefixes.contains { lower.hasPrefix($0) }
+        }) { return true }
+        if let underlying = (error as NSError).userInfo[NSUnderlyingErrorKey] as? Error {
+            return isRateLimited(underlying)
+        }
+        return false
+    }
+}
+
 /// 全 Foundation Models `respond` 呼び出しの同時実行を制限するゲート。
 /// 実機ログで「多数の LanguageModelSession を同時実行 → ANE 競合 → 偽の
 /// exceededContextWindowSize (4091 tokens) / inference 失敗 / translationd crash」が判明したため、
@@ -386,6 +413,8 @@ enum FoundationModelGate {
     /// 判定は既存の overflow 検出と同じく `String(describing:)` ベース (GenerationError の case 名)。
     nonisolated static func isRetryable(_ error: Error) -> Bool {
         if error is CancellationError { return false }
+        // spec 111: 利用制限は続けて呼ぶほど悪化する。すぐ返して、アプリが前面に戻ってから再開する。
+        if AIUsageLimit.isRateLimited(error) { return false }
         let desc = String(describing: error)
         let deterministic = [
             "refusal",

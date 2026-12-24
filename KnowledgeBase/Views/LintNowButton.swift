@@ -73,6 +73,7 @@ struct LintNowButton: View {
             accumulated.refreshedSavedAnswerCount += batch.refreshedSavedAnswerCount
             remainingTags = batch.remainingTags
             complete = batch.loopComplete
+            if batch.pausedByUsageLimit { break }  // spec 111: 次回は続きから
         }
 
         if complete {

@@ -306,13 +306,21 @@ struct KnowledgeExtractor {
     /// spec 006: 全 chunk の essence を統合して 1 つの essence + summary を生成。
     /// 入力空 / 失敗時は nil を返す (Aggregator で fallback 処理)。
     func extractMetaSummary(chunkEssences: [String], guidance: String? = nil) async -> ExtractedKnowledgeOutput? {
+        await metaSummary(chunkEssences: chunkEssences, guidance: guidance).output
+    }
+
+    /// spec 111: 失敗理由も返す版。利用制限なら呼び出し側が途中保存して止まる。
+    func metaSummary(
+        chunkEssences: [String],
+        guidance: String? = nil
+    ) async -> (output: ExtractedKnowledgeOutput?, error: Error?) {
         let nonEmpty = chunkEssences.filter { !$0.isEmpty }
-        guard !nonEmpty.isEmpty else { return nil }
+        guard !nonEmpty.isEmpty else { return (nil, nil) }
         let prompt = Self.buildMetaSummaryPrompt(chunkEssences: nonEmpty, guidance: guidance)
         do {
-            return try await session.generateKnowledge(prompt: prompt)
+            return (try await session.generateKnowledge(prompt: prompt), nil)
         } catch {
-            return nil
+            return (nil, error)
         }
     }
 

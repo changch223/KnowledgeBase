@@ -226,6 +226,10 @@ final class FoundationModelsConceptSynthesisService: ConceptSynthesisServiceProt
     private let context: ModelContext
     private let refreshTrigger: RefreshTrigger?
     private let logger = Logger(subsystem: "app.KnowledgeTree", category: "concept")
+    /// spec 111: 利用制限でトピック作りができなかった記事の控え。
+    private let pendingIngestStore: PendingConceptIngestStore
+    /// spec 111: 直近の合成が利用制限に当たったか (残りのページへ進まないため)。
+    private var hitUsageLimit = false
 
     /// hierarchical パスに切り替える関連記事数閾値 (3+ 件で chunked パス)。
     /// 実機ログ (2026-05-23) で 4 件 article + 長い essence/KeyFact が 4090 token に達して
@@ -261,8 +265,10 @@ final class FoundationModelsConceptSynthesisService: ConceptSynthesisServiceProt
         fallback: ConceptSynthesisServiceProtocol,
         embeddingService: EmbeddingService? = nil,
         context: ModelContext,
-        refreshTrigger: RefreshTrigger? = nil
+        refreshTrigger: RefreshTrigger? = nil,
+        pendingIngestStore: PendingConceptIngestStore = PendingConceptIngestStore()
     ) {
+        self.pendingIngestStore = pendingIngestStore
         self.session = session
         self.availability = availability
         self.fallback = fallback
@@ -320,6 +326,12 @@ final class FoundationModelsConceptSynthesisService: ConceptSynthesisServiceProt
                 await processConceptHierarchy(article: article, hierarchy: hierarchy)
             } catch {
                 logger.error("concept hierarchy extraction failed: \(String(describing: error), privacy: .public)")
+                // spec 111: 利用制限なら簡易経路に落とさず、記事を控えておいて後でやり直す。
+                if AIUsageLimit.isRateLimited(error) {
+                    pendingIngestStore.add(article.id)
+                    AIUsageLimit.note()
+                    return
+                }
                 await processNewArticle(article: article)
             }
         }
@@ -473,6 +485,17 @@ final class FoundationModelsConceptSynthesisService: ConceptSynthesisServiceProt
             logger.notice("concept synthesis succeeded for \(conceptPage.name, privacy: .public) [\(conceptPage.categoryRaw, privacy: .public)]: articles=\(articles.count) summaryChars=\(conceptPage.summary.count) insights=\(conceptPage.crossSourceInsights.count) preserved=\(preserveExisting)")
         } catch {
             logger.error("concept synthesis failed for \(conceptPage.name, privacy: .public): \(String(describing: error), privacy: .public)")
+            // spec 111: 利用制限なら、今ある良いまとめを簡易版で上書きせず、要更新のまま後でやり直す。
+            if AIUsageLimit.isRateLimited(error) {
+                hitUsageLimit = true
+                if conceptPage.summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    await fallback.resynthesize(conceptPage)
+                }
+                conceptPage.isStale = true
+                try? context.save()
+                AIUsageLimit.note()
+                return
+            }
             // safety net: Foundation 失敗 (context overflow / ANE error 等) → Fallback service に委譲
             // これで isStale が永遠に true のまま残るループを防ぐ。Fallback は essence 並べた簡易 summary を生成し isStale=false にする
             logger.notice("concept synthesis falling back to essence-list for \(conceptPage.name, privacy: .public)")
@@ -575,6 +598,12 @@ final class FoundationModelsConceptSynthesisService: ConceptSynthesisServiceProt
             }
         } catch {
             logger.error("wiki body generation failed for \(conceptPage.name, privacy: .public): \(String(describing: error), privacy: .public)")
+            // spec 111: 利用制限はあとで解けるので、作り直しの対象として印を付ける。
+            if AIUsageLimit.isRateLimited(error) {
+                hitUsageLimit = true
+                conceptPage.synthesizedWithoutAI = true
+                AIUsageLimit.note()
+            }
             if conceptPage.bodyMarkdown.isEmpty && !conceptPage.summary.isEmpty {
                 conceptPage.bodyMarkdown = conceptPage.summary
             }
@@ -695,10 +724,12 @@ final class FoundationModelsConceptSynthesisService: ConceptSynthesisServiceProt
                 let rhsLatest = (rhs.relatedArticles ?? []).map(\.savedAt).max() ?? .distantPast
                 return lhsLatest > rhsLatest
             }
+            hitUsageLimit = false
             for page in sorted.prefix(5) {
                 // spec 082: チャット応答中は次の概念合成を開始せず待機 (ANE をチャットに最優先で譲る)
                 await AIPriorityCoordinator.shared.waitWhileChatActive()
                 await _resynthesize(page)
+                if hitUsageLimit { return }  // spec 111
             }
         }
     }

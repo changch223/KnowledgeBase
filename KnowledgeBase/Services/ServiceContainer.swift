@@ -85,6 +85,8 @@ final class ServiceContainer {
     var correctionStore: CategoryCorrectionStore?
     /// AI 復旧機能: Apple Intelligence 復活検知で skip/劣化生成された知識・まとめを自動再生成する runner。
     var aiRecoveryRunner: AIRecoveryRunnerProtocol?
+    /// spec 111: AI の利用制限で止まった整理の再開役。
+    var aiResumeCoordinator: AIResumeCoordinator?
 }
 
 /// spec 045: 「再生成」trigger payload。

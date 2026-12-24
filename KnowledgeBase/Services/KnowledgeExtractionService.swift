@@ -21,6 +21,14 @@ protocol KnowledgeExtractionServiceProtocol: Sendable {
     /// cancel + await で保留中の save を残さないため、直後に ExtractedKnowledge を
     /// delete しても "This store went missing" crash が起きない。
     func cancelInFlight(article: Article) async
+
+    /// spec 111: 読み残しのある完了済み記事を、今の内容を画面に残したまま読み直す。
+    /// 戻り値 false = AI の利用制限で中断した (読めた分は残っており、もう一度呼ぶと続きから)。
+    func retryIncomplete(article: Article) async -> Bool
+}
+
+extension KnowledgeExtractionServiceProtocol {
+    func retryIncomplete(article: Article) async -> Bool { true }
 }
 
 @MainActor
@@ -187,6 +195,34 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
     /// (実機高負荷時の spurious な exceededContextWindowSize / translationd crash) を防ぐ。
     private static let articleExtractionGate = AsyncSemaphore(1)
 
+    /// spec 111: 直近の抽出が AI の利用制限で中断したか (backfillAll が残りの記事へ進まないため)。
+    private var limitedArticleIDs: Set<UUID> = []
+    /// spec 111: 今の内容を残したまま読み直している記事。
+    private var retryingArticleIDs: Set<UUID> = []
+
+    func retryIncomplete(article: Article) async -> Bool {
+        let articleID = article.id
+        // 通常の抽出が走っていれば、それに任せる。
+        if let existing = activeTasks[articleID] {
+            await existing.value
+            return !limitedArticleIDs.contains(articleID)
+        }
+        retryingArticleIDs.insert(articleID)
+        defer { retryingArticleIDs.remove(articleID) }
+        await extract(article: article)
+        return !limitedArticleIDs.contains(articleID)
+    }
+
+    /// spec 111: 利用制限で中断。読めた chunk は chunkProgress に残し、`.pending` に戻して後で続きから。
+    private func pauseForUsageLimit(article: Article, error: Error) {
+        limitedArticleIDs.insert(article.id)
+        logger.notice("knowledge paused by usage limit for \(article.url, privacy: .public) (error type: \(String(describing: type(of: error)), privacy: .public)) — will resume")
+        if !retryingArticleIDs.contains(article.id) {
+            try? store.upsertStatus(article: article, status: .pending)
+        }
+        AIUsageLimit.note()
+    }
+
     func extract(article: Article) async {
         let articleID = article.id
 
@@ -202,7 +238,8 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
         if let existing = article.extractedKnowledge {
             switch existing.status {
             case .succeeded, .partiallySucceeded:
-                return
+                // spec 111: 読み残しの読み直しだけは完了済みでも続行する。
+                guard retryingArticleIDs.contains(articleID) else { return }
             case .pending, .failed, .skipped, .extracting:
                 break  // 続行 (extracting は stale state として再開可能)
             }
@@ -217,10 +254,13 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
         // Apple Intelligence availability チェック (FR-003 / Principle IV)
         guard availabilityChecker.isAvailable else {
             logger.notice("knowledge skipped: Apple Intelligence unavailable")
-            try? store.upsertStatus(article: article, status: .skipped)
+            if !retryingArticleIDs.contains(articleID) {
+                try? store.upsertStatus(article: article, status: .skipped)
+            }
             return
         }
 
+        limitedArticleIDs.remove(articleID)
         let task = Task { [weak self] in
             guard let self else { return }
             // 記事レベル直列化: 1 記事のパイプラインが完全に終わるまで次を待たせる。
@@ -258,8 +298,9 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
         let articleID = article.id
         let articleTitle = article.title
         let guidance = extractionGuidance(of: article)
+        let isRetry = retryingArticleIDs.contains(articleID)
 
-        try? store.upsertStatus(article: article, status: .extracting)
+        if !isRetry { try? store.upsertStatus(article: article, status: .extracting) }
 
         // spec 006: 本文長で chunked / 単発を切り替え (案A: 単発は full schema なので閾値小さめ)
         if text.count <= singleShotMaxChars {
@@ -284,7 +325,7 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
                 let status = Self.determineStatus(output: output)
                 logger.notice("knowledge result for \(article.url, privacy: .public): status=\(String(describing: status), privacy: .public) durationMs=\(durationMs) facts=\((output.keyFacts ?? []).count) entities=\((output.entities ?? []).count)")
                 if status == .failed {
-                    try? store.upsertFailure(article: article, reason: "AI が記事から知識を抽出できませんでした")
+                    if !isRetry { try? store.upsertFailure(article: article, reason: "AI が記事から知識を抽出できませんでした") }
                 } else {
                     try? store.upsertSucceeded(
                         article: article,
@@ -308,10 +349,12 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
                     // spec 043: SavedAnswer isStale 連鎖 hook (fire-and-forget、WikiLint 仕込み)
                     markSavedAnswersStaleIfPossible(article: article)
                 }
+            case .failure(let error) where AIUsageLimit.isRateLimited(error):
+                pauseForUsageLimit(article: article, error: error)
             case .failure(let error):
                 let reason = String(describing: error)
                 logger.error("knowledge generation failed for \(article.url, privacy: .public): \(reason, privacy: .public)")
-                try? store.upsertFailure(article: article, reason: reason)
+                if !isRetry { try? store.upsertFailure(article: article, reason: reason) }
             }
         } else {
             // === Chunked パス (spec 006) ===
@@ -366,7 +409,8 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
         defer { processingMonitor?.finish(articleID: articleID) }
 
         // === lvl1 chunks の incremental resume (spec 009) ===
-        try? store.upsertStatus(article: article, status: .extracting)
+        let isRetry = retryingArticleIDs.contains(articleID)
+        if !isRetry { try? store.upsertStatus(article: article, status: .extracting) }
         guard let knowledge = article.extractedKnowledge else { return }
 
         let completed: [LoadedChunkProgress] = (try? chunkProgressStore.fetchAll(knowledge: knowledge)) ?? []
@@ -398,6 +442,11 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
             processingMonitor?.updateProgress(articleID: articleID, index: results.count)
             if let error = result.error {
                 logger.error("knowledge chunk \(chunk.index + 1)/\(chunks.count) failed for \(article.url, privacy: .public): \(String(describing: error), privacy: .public)")
+                // spec 111: 利用制限なら残りも必ず失敗する。読めた分を残して止める。
+                if AIUsageLimit.isRateLimited(error) {
+                    pauseForUsageLimit(article: article, error: error)
+                    return
+                }
             }
         }
 
@@ -426,12 +475,20 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
             }
 
             if Task.isCancelled { return }
+            if let error = intermediates.compactMap(\.error).first(where: AIUsageLimit.isRateLimited) {
+                pauseForUsageLimit(article: article, error: error)
+                return
+            }
 
-            let lvl3 = await HierarchicalChunkedSummarizer.runFinalMetaSummary(
+            let (lvl3, lvl3Error) = await HierarchicalChunkedSummarizer.finalMetaSummary(
                 intermediateResults: intermediates,
                 extractor: extractor,
                 guidance: guidance
             )
+            if let lvl3Error, AIUsageLimit.isRateLimited(lvl3Error) {
+                pauseForUsageLimit(article: article, error: lvl3Error)
+                return
+            }
             processingMonitor?.updateProgress(articleID: articleID, index: totalSteps)
 
             aggregated = ChunkedKnowledgeAggregator.mergeHierarchical(
@@ -443,7 +500,11 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
         } else {
             // spec 006 既存パス (単一 meta-summary)
             let chunkEssences = results.compactMap { $0.output?.essence }
-            let metaSummary = await extractor.extractMetaSummary(chunkEssences: chunkEssences, guidance: guidance)
+            let (metaSummary, metaError) = await extractor.metaSummary(chunkEssences: chunkEssences, guidance: guidance)
+            if let metaError, AIUsageLimit.isRateLimited(metaError) {
+                pauseForUsageLimit(article: article, error: metaError)
+                return
+            }
             processingMonitor?.updateProgress(articleID: articleID, index: totalSteps)
             aggregated = ChunkedKnowledgeAggregator.merge(results: results, metaSummary: metaSummary)
             metaCallCount = aggregated.metaSummarySucceeded ? 1 : 0
@@ -456,10 +517,12 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
 
         switch status {
         case .failed:
-            try? store.upsertFailure(
-                article: article,
-                reason: "全 \(chunks.count) chunk 失敗"
-            )
+            if !isRetry {
+                try? store.upsertFailure(
+                    article: article,
+                    reason: "全 \(chunks.count) chunk 失敗"
+                )
+            }
             try? chunkProgressStore.cleanup(knowledge: knowledge)
         case .succeeded, .partiallySucceeded:
             let processedCount = aggregated.successfulChunkCount + metaCallCount
@@ -514,6 +577,8 @@ final class DefaultKnowledgeExtractionService: KnowledgeExtractionServiceProtoco
             for article in pending {
                 if Task.isCancelled { return }
                 await extract(article: article)
+                // spec 111: 利用制限中は次の記事も必ず失敗するので、続きは再開時に任せる。
+                if limitedArticleIDs.contains(article.id) { return }
             }
         } catch {
             // log only — UI には何も出さない (Principle V)
