@@ -26,7 +26,13 @@ For questions, bug reports, or feature requests, please open a GitHub Issue at t
 トピックの自動生成・AI への質問・要約・翻訳・自動タグには、Apple Intelligence に対応した iPhone で、Apple Intelligence を ON にしておく必要があります (iPhone の設定 → Apple Intelligence と Siri)。使えないときは、理由と対処法をアプリ内のバナーでお知らせします。AI が使えるようになると、止まっていた整理は自動で再開します。AI が使えなくても、記事の保存・検索・閲覧・タグ整理はできます。
 
 **Q. インターネット接続は必要ですか?**
-記事を保存する際、本文・メタデータ取得のための通信を行います。要約・分類・質問への回答・翻訳・文字起こし・文字認識は、すべて端末内で処理されます。
+記事を保存する際、本文・メタデータ取得のための通信を行います。バージョン 2.2 以降は、広告の表示にも通信します。要約・分類・質問への回答・翻訳・文字起こし・文字認識は、すべて端末内で処理されます。
+
+**Q. 長い記事の整理が途中で止まります**
+整理中にほかのアプリへ移ると、iOS が AI の利用を一時的に止めることがあります。バージョン 2.2 以降は、まとメモに戻ると続きから自動で再開します。
+
+**Q. 広告は出ますか?**
+バージョン 2.2 以降、ホームに 1 枠だけ出ます。クイズ・記事の画面・AI への質問の画面には出ません。保存した記事やトピック、質問の内容が広告に使われることはありません。
 
 **Q. 記事の保存方法は?**
 Safari / Chrome / X などの共有メニューから「まとメモ」(日本語以外では「Knowledge Base」) を選ぶだけで保存できます。アプリ右上の ＋ から、URL を貼り付けたり、写真・PDF・音声を添付したりもできます。
@@ -49,6 +55,8 @@ Safari / Chrome / X などの共有メニューから「まとメモ」(日本�
 
 - **Where is my data stored?** On your device. With iCloud sync on, it syncs only to your own private iCloud database; the developer cannot access it.
 - **AI features don't work.** They require an iPhone that supports Apple Intelligence, with Apple Intelligence turned on (Settings → Apple Intelligence & Siri). The app shows a banner explaining why AI is unavailable and how to fix it, and resumes paused organizing automatically once AI is available. Saving, searching, browsing, and tag management work without it.
+- **Organizing a long article stops partway.** iOS may pause AI while you are in another app. In version 2.2 and later, organizing resumes from where it stopped when you return.
+- **Are there ads?** From version 2.2, one ad appears on the home screen, never in the quiz, articles, or AI answers. Your saved articles, topics, and questions are never used for ads.
 - **What is "My Ink Landscape"?** Your topics become mountains, and recalling them in a three-question quiz deepens the ink. Answer in your head, swipe the mist away to check, then choose whether you remembered. Questions are made on your device from the key points in your saved articles. Mountains never fade; after the first time, a mountain deepens when you recall it again on another day. Hide the sample mountains from the card's "…" menu.
 - **Change the language the AI writes in:** Settings → Language → Generation Language (Japanese, English, Simplified Chinese, Traditional Chinese, Korean, Spanish, German). Restart the app after changing it.
 - **Delete data:** Delete items in the app, or delete the app to erase on-device data. iCloud data can be removed from iOS iCloud settings.

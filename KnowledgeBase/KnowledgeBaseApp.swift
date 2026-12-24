@@ -17,6 +17,7 @@
 
 import SwiftUI
 import SwiftData
+import UIKit
 
 /// spec 035: TabView selection 識別子。
 /// spec 056: V3.0 redesign で 3 タブに削減 (知識 Clip / ライブラリ / AI チャット)。
@@ -205,6 +206,8 @@ struct KnowledgeBaseApp: App {
             .onChange(of: scenePhase) { _, newPhase in
                 if newPhase == .active {
                     aiAvailabilityMonitor.refresh()
+                    // spec 111: 利用制限で止まった整理があれば続きから再開。
+                    serviceContainer.aiResumeCoordinator?.appDidBecomeActive()
                 }
             }
             // spec 049: 初回起動 onboarding (fullScreenCover)
@@ -538,10 +541,23 @@ struct KnowledgeBaseApp: App {
             processingMonitor: processingMonitor,
             refreshTrigger: refreshTrigger
         )
-        // unavailable → available 遷移を検知したら fire-and-forget で復旧を走らせる。
-        aiAvailabilityMonitor.onBecameAvailable = { [weak aiRecoveryRunner] in
-            Task { await aiRecoveryRunner?.runIfNeeded() }
+
+        // spec 111: AI の利用制限で止まった整理を、前面に戻ったとき続きから再開する。
+        let aiResumeCoordinator = AIResumeCoordinator(
+            context: context,
+            knowledgeService: knowledgeService,
+            conceptSynthesisService: conceptSynthesisService,
+            recoveryRunner: aiRecoveryRunner,
+            isAIAvailable: { availability.isAvailable },
+            classifyRemainingTags: { await lintEngine.classifyUnclassifiedTags(max: 15) },
+            isAppActive: { UIApplication.shared.applicationState == .active }
+        )
+        serviceContainer.aiResumeCoordinator = aiResumeCoordinator
+        // unavailable → available 遷移を検知したら、復旧 (aiRecoveryRunner) を含めて続きを進める。
+        aiAvailabilityMonitor.onBecameAvailable = { [weak aiResumeCoordinator] in
+            Task { await aiResumeCoordinator?.resume() }
         }
+        AIUsageLimit.onLimit = { [weak aiResumeCoordinator] in aiResumeCoordinator?.noteLimited() }
 
         // ServiceContainer に登録 (再抽出ボタン等で参照)
         serviceContainer.enrichmentService = enrichmentService
@@ -645,7 +661,8 @@ struct KnowledgeBaseApp: App {
         // AI 復旧機能: 起動時に既に available なら一度だけ復旧を走らせる (起動をまたいだ復旧)。
         // fire-and-forget で起動をブロックしない。
         if availability.isAvailable {
-            Task { await aiRecoveryRunner.runIfNeeded() }
+            // spec 111: 復旧 + 前回の続き (控えた記事・要更新トピック・読み残しの読み直し) をまとめて進める。
+            Task { await aiResumeCoordinator.resume() }
         }
 
         // spec 071 (token 実測、DEBUG 専用): 各 @Generable スキーマの実トークンをログ出力。

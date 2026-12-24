@@ -44,6 +44,8 @@ enum ClassificationConfidence: String, Sendable {
 struct CategoryClassification: Sendable {
     let category: String
     let confidence: ClassificationConfidence
+    /// spec 111: AI の利用制限で分類できなかった。保存せず未分類のまま残し、後でやり直す。
+    var isDeferred: Bool = false
 }
 
 /// spec 097 Phase 2: 学習用の few-shot 例 (ユーザー修正の正解)。@Model を classifier に持ち込まない値型。
@@ -148,7 +150,9 @@ final class FoundationModelsAutoCategoryClassifier: AutoCategoryClassifier {
             return CategoryClassification(category: candidate, confidence: confidence)
         } catch {
             logger.error("classify failed for '\(trimmed, privacy: .public)': \(String(describing: error), privacy: .public)")
-            return CategoryClassification(category: other, confidence: .low)
+            let isLimited = AIUsageLimit.isRateLimited(error)
+            if isLimited { AIUsageLimit.note() }
+            return CategoryClassification(category: other, confidence: .low, isDeferred: isLimited)
         }
     }
 

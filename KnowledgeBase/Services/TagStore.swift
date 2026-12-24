@@ -82,6 +82,8 @@ final class TagStore {
                 let result = await classifier.classifyDetailed(tagName: normalized, context: contextText)
                 await MainActor.run {
                     guard let self else { return }
+                    // spec 111: 利用制限で分類できなかったら未分類のまま (整理ループが後で分類する)。
+                    guard !result.isDeferred else { return }
                     tag.categoryRaw = result.category
                     tag.categoryConfidence = result.confidence.rawValue
                     try? self.context.save()

@@ -87,6 +87,12 @@ final class AutoCategoryBackfillRunner {
                 .filter { !$0.isEmpty }
                 .joined(separator: " / ")
             let result = await classifier.classifyDetailed(tagName: tag.name, context: contextText)
+            // spec 111: 利用制限中はここで止める (完了の印を付けないので次の起動で続きから)。
+            if result.isDeferred {
+                processingMonitor?.finish(articleID: backfillID)
+                logger.notice("auto-category backfill paused by usage limit at \(processedIndex)/\(candidates.count)")
+                return
+            }
             tag.categoryRaw = result.category
             tag.categoryConfidence = result.confidence.rawValue
             try? context.save()

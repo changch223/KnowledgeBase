@@ -50,13 +50,15 @@ enum HierarchicalChunkedSummarizer {
             let firstIndex = group.first?.chunkIndex ?? 0
             let lastIndex = group.last?.chunkIndex ?? firstIndex
             let essences = group.compactMap { $0.output?.essence }.filter { !$0.isEmpty }
-            let output = await extractor.extractMetaSummary(chunkEssences: essences, guidance: guidance)
+            let (output, metaError) = await extractor.metaSummary(chunkEssences: essences, guidance: guidance)
             results.append(IntermediateMetaResult(
                 groupIndex: i,
                 chunkIndices: firstIndex...lastIndex,
                 output: output,
-                error: output == nil ? IntermediateError.failed : nil
+                error: output == nil ? (metaError ?? IntermediateError.failed) : nil
             ))
+            // spec 111: 利用制限なら残りも必ず失敗するので止める。
+            if let metaError, AIUsageLimit.isRateLimited(metaError) { break }
             await progressCallback?(i + 1)
         }
         return results
@@ -70,9 +72,18 @@ enum HierarchicalChunkedSummarizer {
         extractor: KnowledgeExtractor,
         guidance: String? = nil
     ) async -> ExtractedKnowledgeOutput? {
+        await finalMetaSummary(intermediateResults: intermediateResults, extractor: extractor, guidance: guidance).output
+    }
+
+    /// spec 111: 失敗理由も返す版。
+    @MainActor
+    static func finalMetaSummary(
+        intermediateResults: [IntermediateMetaResult],
+        extractor: KnowledgeExtractor,
+        guidance: String? = nil
+    ) async -> (output: ExtractedKnowledgeOutput?, error: Error?) {
         let essences = intermediateResults.compactMap { $0.output?.essence }.filter { !$0.isEmpty }
-        guard !essences.isEmpty else { return nil }
-        return await extractor.extractMetaSummary(chunkEssences: essences, guidance: guidance)
+        return await extractor.metaSummary(chunkEssences: essences, guidance: guidance)
     }
 
     private enum IntermediateError: Error {

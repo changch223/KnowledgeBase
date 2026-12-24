@@ -27,6 +27,8 @@ protocol LintEngineProtocol: AnyObject {
     /// spec 076: 1 バッチだけ進める (起動時の軽い整理 / ボタンの逐次反映用)。
     /// 新周回なら速い step1-4 を 1 回実行 + 周回マーカー設定。step5 は lastLintedAt 古い順 maxTags 件。
     func runBatch(maxTags: Int) async -> LintLoopResult
+    /// spec 111: 利用制限で未分類のまま残ったタグだけを分類する (整理の周回は進めない)。
+    func classifyUnclassifiedTags(max: Int) async
 }
 
 /// LintEngine 1 回実行の結果サマリ。
@@ -42,6 +44,8 @@ struct LintLoopResult {
     var loopComplete: Bool = false
     /// spec 076: 今周回でまだ整理していないタグ数 (進捗表示用、batch 後の残り)。
     var remainingTags: Int = 0
+    /// spec 111: AI の利用制限で止まった。呼び出し側は batch を続けて回さない。
+    var pausedByUsageLimit: Bool = false
 
     var totalOperations: Int {
         mergedCount + deletedConceptPageCount + deletedTagCount + linkedCount + reclassifiedCount + refreshedSavedAnswerCount
@@ -159,6 +163,7 @@ final class DefaultLintEngine: LintEngineProtocol {
             total.refreshedSavedAnswerCount += batch.refreshedSavedAnswerCount
             total.remainingTags = batch.remainingTags
             guardCount += 1
+            if batch.pausedByUsageLimit { total.pausedByUsageLimit = true; break }
             if batch.loopComplete { total.loopComplete = true; break }
             if guardCount > 1000 { break }  // 暴走 backstop
         }
@@ -192,9 +197,10 @@ final class DefaultLintEngine: LintEngineProtocol {
         let loopStart = loopMarker.loopStartedAt ?? .now
 
         // Step 5 (batched): lastLintedAt が nil or < loopStart のタグを古い順 maxTags 件
-        let (reclassified, remaining) = await reclassifyTagBatch(maxTags: maxTags, loopStart: loopStart)
+        let (reclassified, remaining, paused) = await reclassifyTagBatch(maxTags: maxTags, loopStart: loopStart)
         result.reclassifiedCount = reclassified
         result.remainingTags = remaining
+        result.pausedByUsageLimit = paused
 
         // Step 6: SavedAnswer auto-refresh (周回中に少しずつ、既存 cap)
         result.refreshedSavedAnswerCount = await stepRefreshStaleSavedAnswers()
@@ -471,10 +477,33 @@ final class DefaultLintEngine: LintEngineProtocol {
 
     // MARK: - Step 5: Tag/Category 再分類
 
+    func classifyUnclassifiedTags(max: Int) async {
+        guard let classifier = categoryClassifier else { return }
+        var descriptor = FetchDescriptor<Tag>(predicate: #Predicate { $0.categoryRaw == nil })
+        descriptor.fetchLimit = max
+        for tag in (try? context.fetch(descriptor)) ?? [] {
+            let contextText = (tag.articles ?? []).prefix(2)
+                .flatMap { [$0.title, $0.extractedKnowledge?.essence] }
+                .compactMap { $0 }
+                .filter { !$0.isEmpty }
+                .joined(separator: " / ")
+            let result = await classifier.classifyDetailed(
+                tagName: tag.name, context: contextText, examples: correctionStore?.fewShot(for: tag.name) ?? []
+            )
+            if result.isDeferred { break }
+            // 「その他」も結果として保存する (未分類のまま残すと、再開のたびに分類し直すため)。
+            tag.categoryRaw = result.category
+            tag.categoryConfidence = result.confidence.rawValue
+            try? context.save()
+            ConceptSynthesisCommon.healConcepts(forTag: tag, context: context, refreshTrigger: refreshTrigger)
+        }
+        refreshTrigger?.bump()
+    }
+
     /// spec 076: 今周回の未処理タグ (lastLintedAt が nil or < loopStart) を古い順 maxTags 件だけ再分類。
     /// 戻り値: (今回再分類で変化した件数, この batch 後に残っている未処理タグ数)。
-    private func reclassifyTagBatch(maxTags: Int, loopStart: Date) async -> (reclassified: Int, remaining: Int) {
-        guard let classifier = categoryClassifier else { return (0, 0) }
+    private func reclassifyTagBatch(maxTags: Int, loopStart: Date) async -> (reclassified: Int, remaining: Int, paused: Bool) {
+        guard let classifier = categoryClassifier else { return (0, 0, false) }
         let allTags = (try? context.fetch(FetchDescriptor<Tag>())) ?? []
 
         // 今周回の未処理 = lastLintedAt が nil または loopStart より前
@@ -496,6 +525,8 @@ final class DefaultLintEngine: LintEngineProtocol {
             }
         let batch = Array(pending.prefix(maxTags))
         var reclassifyCount = 0
+        var processed = 0
+        var paused = false
 
         for tag in batch {
             // spec 072: Tag が付く記事の文脈を渡して再分類精度を上げる。
@@ -507,6 +538,9 @@ final class DefaultLintEngine: LintEngineProtocol {
             // spec 097 Phase 2: 学習例 (ユーザー修正) を few-shot として渡し、第2段の再分類精度を上げる。
             let examples = correctionStore?.fewShot(for: tag.name) ?? []
             let result = await classifier.classifyDetailed(tagName: tag.name, context: contextText, examples: examples)
+            // spec 111: 利用制限中は確定も「処理済」の印も付けず、ここで止める。
+            if result.isDeferred { paused = true; break }
+            processed += 1
             let predicted = result.category
             let predictedNonEmpty = !predicted.isEmpty && predicted != "その他"
             let currentRaw = tag.categoryRaw ?? ""
@@ -536,8 +570,8 @@ final class DefaultLintEngine: LintEngineProtocol {
             ConceptSynthesisCommon.healConcepts(forTag: tag, context: context, refreshTrigger: refreshTrigger)
         }
 
-        let remaining = max(0, pending.count - batch.count)
-        return (reclassifyCount, remaining)
+        let remaining = max(0, pending.count - processed)
+        return (reclassifyCount, remaining, paused)
     }
 
     // MARK: - Step 6: SavedAnswer auto-refresh (spec 058 Phase C)

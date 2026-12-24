@@ -51,7 +51,11 @@ struct LintNowButton: View {
         .alert("settings.lintNow.result.title", isPresented: $showResultAlert, presenting: lastResult) { _ in
             Button("common.ok", role: .cancel) {}
         } message: { result in
-            Text("settings.lintNow.result.summary \(result.totalOperations)")
+            if result.pausedByUsageLimit {
+                Text("settings.lintNow.result.paused")
+            } else {
+                Text("settings.lintNow.result.summary \(result.totalOperations)")
+            }
         }
     }
 
@@ -73,6 +77,13 @@ struct LintNowButton: View {
             accumulated.refreshedSavedAnswerCount += batch.refreshedSavedAnswerCount
             remainingTags = batch.remainingTags
             complete = batch.loopComplete
+            // spec 111: 次回は続きから。止まったことを知らせる。
+            if batch.pausedByUsageLimit {
+                accumulated.pausedByUsageLimit = true
+                lastResult = accumulated
+                showResultAlert = true
+                break
+            }
         }
 
         if complete {

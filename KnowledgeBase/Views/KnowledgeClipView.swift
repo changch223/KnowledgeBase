@@ -115,15 +115,25 @@ struct KnowledgeClipView: View {
 
                         // spec 075: 縦フィードの主役 = 概念「超まとめ」カード。
                         // spec 080拡張: snapshot 順で表示 + 見たら既読化 (onSeen)。
-                        ForEach(displayedConceptEntries) { entry in
-                            if entry.isShelf {
-                                ConceptShelfSection(
-                                    entry: entry,
-                                    onSeen: { markConceptSeen($0) },
-                                    onShelfSeen: { markConceptSeen(entry.page) }
-                                )
-                            } else {
-                                ConceptSummaryCard(entry: entry, onSeen: { markConceptSeen(entry.page) })
+                        let entries = displayedConceptEntries
+                        // spec 111: 広告は 3 つ目のトピックの後ろ (足りなければ最後) に 1 枠だけ。
+                        let adAnchorID = entries.indices
+                            .first { AdConfiguration.showsHomeSlot(afterTopicAt: $0, topicCount: entries.count) }
+                            .map { entries[$0].id }
+                        ForEach(entries) { entry in
+                            VStack(spacing: 0) {
+                                if entry.isShelf {
+                                    ConceptShelfSection(
+                                        entry: entry,
+                                        onSeen: { markConceptSeen($0) },
+                                        onShelfSeen: { markConceptSeen(entry.page) }
+                                    )
+                                } else {
+                                    ConceptSummaryCard(entry: entry, onSeen: { markConceptSeen(entry.page) })
+                                }
+                                if entry.id == adAnchorID {
+                                    HomeAdSlot(topSpacing: 26)
+                                }
                             }
                         }
                     }

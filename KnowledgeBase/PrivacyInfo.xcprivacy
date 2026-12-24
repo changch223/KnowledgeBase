@@ -2,14 +2,15 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- iKnow はトラッキングを行わない -->
+	<!-- アプリ本体のコードはトラッキングを行わない。広告 SDK のぶんは SDK 同梱の申告にあり、追跡の許可 (ATT) を求める -->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 	<!--
-	  データ収集なし: 保存した記事・知識・チャットは全て端末内 (SwiftData) + ユーザーの
-	  iCloud プライベートDB のみ。開発者へのデータ送信・第三者共有・トラッキングは行わない。
+	  アプリ本体はデータを収集しない: 記事・知識・質問履歴は端末内 (SwiftData) とユーザーの
+	  iCloud プライベート DB のみ。2.2 から載せた広告 (Google Mobile Ads) が扱うデータは、
+	  SDK に同梱された PrivacyInfo.xcprivacy が申告する (Xcode のプライバシーレポートで合算される)。
 	-->
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array/>

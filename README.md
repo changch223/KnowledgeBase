@@ -27,10 +27,10 @@ Built on Apple Intelligence: **free**, **on-device privacy**, and **gets smarter
 
 ---
 
-Knowledge Base is a **fully on-device, privacy-first knowledge app** for iPhone and iPad. Save an article — or a PDF, photo, voice memo, or any shared text — and Apple's on-device Foundation Models automatically extract its essence, key facts, and entities, then weave everything into a living **Wiki of concepts** you can browse, search, and chat with. Nothing leaves your device except the optional sync to *your own* iCloud private database. No accounts, no servers, no tracking.
+Knowledge Base is a **fully on-device, privacy-first knowledge app** for iPhone and iPad. Save an article — or a PDF, photo, voice memo, or any shared text — and Apple's on-device Foundation Models automatically extract its essence, key facts, and entities, then weave everything into a living **Wiki of concepts** you can browse, search, and chat with. What you save never leaves your device except for the optional sync to *your own* iCloud private database. No accounts, no servers.
 
 > [!NOTE]
-> Knowledge Base runs Apple Intelligence **entirely on-device**. All summarization, classification, translation, concept synthesis, and chat happen locally — the app never sends your data to the developer or any third party.
+> Knowledge Base runs Apple Intelligence **entirely on-device**. All summarization, classification, translation, concept synthesis, and chat happen locally — the app never sends what you save to the developer or any third party.
 
 > **One sentence:** *Read articles, and AI quietly edits them into your own personal encyclopedia in the background — open it and watch your knowledge grow.*
 
@@ -86,7 +86,7 @@ Mid-development, the data model for "people / things / concepts" split into **7 
 | 🏷️ **Self-improving categorization** | Every article is auto-tagged and sorted into one of 10 domains **with a confidence level**. Low-confidence calls fall back to "Other"; a background lint loop re-visits the uncertain ones first. When **you correct a category, the AI learns from it** (few-shot) and stops repeating the mistake. |
 | ✍️ **Review & customize the AI** | Re-review an article's wording against your knowledge base (fix misheard names like *gloadcode → Claude Code*), give natural-language correction instructions, or **customize what the AI generates** (e.g. "emphasize technical detail," "keep summaries short"). |
 | 🔄 **iCloud sync (opt-in)** | Sync across your devices through your **private** CloudKit database. Off by default; your data, your iCloud. |
-| 🛡️ **Privacy by design** | 100% on-device AI. No data collection, no analytics SDKs, no ads, no tracking. |
+| 🛡️ **Privacy by design** | 100% on-device AI. What you save is never collected. From version 2.2, one ad (Google AdMob) appears on the home screen and never uses your content; personalization only if you allow tracking. |
 
 ---
 
@@ -155,8 +155,8 @@ The classifier carries tie-breaker rules for major domains (so it isn't IT-biase
 
 Knowledge Base is built privacy-first and ships with an Apple [Privacy Manifest](KnowledgeTree/PrivacyInfo.xcprivacy):
 
-- **No data collection.** Saved content, extracted knowledge, chat history, and concept pages live only in on-device SwiftData (and, if you enable sync, *your* iCloud private database).
-- **No tracking, no analytics, no ads.**
+- **Your content is never collected.** Saved content, extracted knowledge, chat history, and concept pages live only in on-device SwiftData (and, if you enable sync, *your* iCloud private database).
+- **Ads (version 2.2 and later):** one banner on the home screen via Google AdMob, personalized only if you allow tracking. Your content is never used for ads. Versions up to 2.1 have no ads.
 - **On-device AI.** Summaries, classification, translation, concept synthesis, and chat use Apple Foundation Models locally — never sent to external servers.
 - **Encryption export compliance** is declared exempt (standard HTTPS only).
 

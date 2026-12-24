@@ -271,7 +271,7 @@ struct SettingsView: View {
 
             // spec 050: プライバシー + サポート
             Section {
-                if let url = URL(string: "https://github.com/changch223/KnowledgeTree/blob/main/PRIVACY.md") {
+                if let url = URL(string: "https://github.com/changch223/KnowledgeBase/blob/main/docs/privacy-policy.md") {
                     Link(destination: url) {
                         HStack(spacing: DS.Spacing.lg) {
                             Image(systemName: "lock.shield")
@@ -286,7 +286,7 @@ struct SettingsView: View {
                     }
                     .accessibilityIdentifier("settings.privacy")
                 }
-                if let url = URL(string: "https://github.com/changch223/KnowledgeTree/issues") {
+                if let url = URL(string: "https://github.com/changch223/KnowledgeBase/issues") {
                     Link(destination: url) {
                         HStack(spacing: DS.Spacing.lg) {
                             Image(systemName: "questionmark.bubble")
@@ -301,8 +301,26 @@ struct SettingsView: View {
                     }
                     .accessibilityIdentifier("settings.support")
                 }
+                // spec 111: 同意が必要な地域では、広告の同意内容をいつでも変えられるようにする。
+                if AdsManager.shared.needsPrivacyOptions {
+                    Button {
+                        Task { await AdsManager.shared.presentPrivacyOptions() }
+                    } label: {
+                        HStack(spacing: DS.Spacing.lg) {
+                            Image(systemName: "hand.raised")
+                                .foregroundStyle(DS.Color.sumiInk)
+                                .frame(width: 24)
+                            Text("settings.ads.privacyOptions")
+                        }
+                    }
+                    .accessibilityIdentifier("settings.adsPrivacy")
+                }
             } header: {
                 Text("情報")
+            } footer: {
+                if AdsManager.shared.isEnabled {
+                    Text("settings.ads.footer")
+                }
             }
 
             // spec 050: バージョン情報 (App Store 表示用)
@@ -345,6 +363,7 @@ struct SettingsView: View {
         .scrollContentBackground(.hidden)
         .background(DS.Color.washiBackground)
         .navigationTitle("settings.title")
+        .task { await AdsManager.shared.refreshPrivacyOptions() }  // spec 111
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(DS.Color.washiBackground, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)

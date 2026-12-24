@@ -141,6 +141,53 @@
           }
         }
       }
+    },
+    "NSUserTrackingUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn Sie dies erlauben, können Anzeigen Ihren Interessen entsprechen. Ihre Artikel und Fragen werden nie für Werbung verwendet. Alle Funktionen bleiben auch ohne Erlaubnis verfügbar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you allow this, ads may match your interests. Your saved articles and questions are never used for ads. Every feature works even if you decline."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si lo permites, los anuncios pueden ajustarse a tus intereses. Tus artículos y preguntas nunca se usan para la publicidad. Todas las funciones siguen disponibles aunque no lo permitas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可すると、あなたの興味に合った広告が表示されることがあります。保存した記事や質問の内容は広告に使いません。許可しなくても、すべての機能を使えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "허용하면 관심사에 맞는 광고가 표시될 수 있습니다. 저장한 기사와 질문 내용은 광고에 사용되지 않습니다. 허용하지 않아도 모든 기능을 사용할 수 있습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果允许，可能会显示更符合您兴趣的广告。您保存的文章和提问内容绝不会用于广告。不允许也可以使用所有功能。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果允許，可能會顯示更符合您興趣的廣告。您儲存的文章與提問內容絕不會用於廣告。不允許也可以使用所有功能。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
