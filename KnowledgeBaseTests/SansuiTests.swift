@@ -30,122 +30,156 @@ struct SansuiTests {
         UserDefaults(suiteName: "sansui.test.\(UUID().uuidString)")!
     }
 
-    private func topic(
-        _ id: String, _ name: String, _ category: String, insight: String, title: String, essence: String = "",
-        related: Set<String> = [], articles: Set<UUID> = [], level: Int = 0
-    ) -> QuizTopic {
-        QuizTopic(id: id, name: name, category: category,
-                  insights: [QuizInsight(text: insight, source: QuizSource(articleID: articles.first ?? UUID(), title: title, essence: essence))],
-                  articleIDs: articles, relatedIDs: related, level: level)
+    private func topic(_ id: String, _ name: String, _ insights: [String], level: Int = 0) -> QuizTopic {
+        QuizTopic(id: id, name: name, insights: insights.map {
+            QuizInsight(text: $0, source: QuizSource(articleID: UUID(), title: name, essence: "")) }, level: level)
     }
 
     private var world: [QuizTopic] {
-        [
-            topic("a", "睡眠と休養", "健康", insight: "就寝90分前の入浴は体温の変化を通じて寝つきを助ける", title: "入浴と寝つきの関係",
-                  essence: "就寝前の入浴は体温の変化で寝つきを助ける", articles: [UUID()]),
-            topic("b", "家計と投資", "経済", insight: "通信費や保険などの固定費から見直すと続きやすい", title: "家計の見直し方",
-                  essence: "固定費から見直すと続きやすい", articles: [UUID()]),
-            topic("c", "家ごはん", "生活", insight: "昆布やきのこのうま味で減塩でも満足感が出る", title: "減塩レシピのこつ",
-                  essence: "昆布やきのこのうま味で減塩でも満足", articles: [UUID()]),
-        ]
+        [topic("a", "睡眠と休養", ["就寝90分前の入浴は体温の変化を通じて寝つきを助ける"]),
+         topic("b", "家計と投資", ["通信費や保険などの固定費から見直すと続きやすい"]),
+         topic("c", "家ごはん", ["昆布やきのこのうま味で減塩でも満足感が出る"])]
     }
 
-    // MARK: 作問
+    // MARK: 出題
 
-    @Test func roundProducesThreeValidQuestionsForManySeeds() {
-        for seed in 0..<300 as Range<UInt64> {
+    @Test func roundTakesOneFromEachMountain() {
+        for seed in 0..<50 as Range<UInt64> {
             var rng = SeededRandom(seed)
-            let qs = SansuiQuiz.round(topics: world, using: &rng)
-            #expect(qs.count == 3)
-            for q in qs {
-                #expect(q.options.count == 3)
-                #expect(Set(q.options).count == 3)
-                let t = world.first { $0.id == q.topicID }!
-                switch q.kind {
-                case .cloze:
-                    #expect(q.prompt.contains(SansuiQuiz.blank))
-                    #expect(q.options[q.correctIndex] == "90")
-                case .article: #expect(q.options[q.correctIndex] == q.source.title)
-                case .topic: #expect(q.options[q.correctIndex] == t.name)
-                }
-            }
+            #expect(Set(SansuiQuiz.round(topics: world, using: &rng).map(\.topicID)) == ["a", "b", "c"])
         }
     }
 
-    @Test func relatedOrArticleSharingTopicsAreNeverDistractors() {
-        let shared = UUID()
-        let main = topic("a", "生成AI", "技術", insight: "例を一つ添えると回答の形式がそろいやすい", title: "例の添え方", related: ["child"], articles: [shared])
-        let child = topic("child", "プロンプト", "技術", insight: "x", title: "x")
-        let sharing = topic("s", "文章術", "学習", insight: "y", title: "y", articles: [shared])
-        let sibling = topic("sib", "画像生成", "技術", insight: "z", title: "z", related: ["a"])
-        let ok = topic("ok", "睡眠", "健康", insight: "w", title: "w")
-        let ids = SansuiQuiz.unrelated(to: main, in: [main, child, sharing, sibling, ok]).map(\.id)
-        #expect(Array(ids) == ["ok"])
-        var sample = ok
-        sample.isSample = true
-        #expect(SansuiQuiz.unrelated(to: main, in: [main, sample]).isEmpty)
-    }
-
-    @Test func topicQuestionIsSkippedWhenInsightContainsItsName() {
-        var w = world
-        w[0] = topic("a", "睡眠", "健康", insight: "睡眠の質は就寝前の入浴で上がりやすい", title: "入浴")
+    /// 以前は出題できなかった「1 分野・1 トピックだけ」でも遊べる。
+    @Test func oneTopicIsEnoughAndDuplicatesAreSkipped() {
         var rng = SeededRandom(1)
-        #expect(SansuiQuiz.question(.topic, topic: w[0], insight: w[0].insights[0], world: w, using: &rng) == nil)
+        let one = topic("a", "睡眠", ["就寝前の入浴は寝つきを助ける", "就寝前の入浴は寝つきを助ける", "起きる時刻をそろえると眠りが整う", "短い"])
+        #expect(SansuiQuiz.round(topics: [one], using: &rng).count == 2)
     }
 
-    @Test func articleQuestionNeedsStrongSourceMatch() {
-        let weak = topic("a", "睡眠と休養", "健康", insight: "就寝前の入浴は寝つきを助ける", title: "全く別の内容", essence: "株価と為替の話")
-        var rng = SeededRandom(1)
-        #expect(SansuiQuiz.question(.article, topic: weak, insight: weak.insights[0], world: [weak] + world.dropFirst(), using: &rng) == nil)
-    }
-
-    /// レビュー指摘: 言い換え・同じ分野の語が並んで正解が 2 つになる問題を出さない。
-    @Test func neverOffersSameCategoryTopicsOrWordSwaps() {
-        let ai = topic("a", "生成AI", "技術", insight: "文章の要約や下書きを短い時間で作れる", title: "x")
-        let ml = topic("b", "機械学習", "技術", insight: "データから規則を見つける方法である", title: "y")
-        let dl = topic("c", "深層学習", "技術", insight: "多層のネットワークで特徴をとらえる", title: "z")
-        var rng = SeededRandom(1)
-        #expect(SansuiQuiz.question(.topic, topic: ai, insight: ai.insights[0], world: [ai, ml, dl], using: &rng) == nil)
-        #expect(SansuiQuiz.question(.cloze, topic: ai, insight: ai.insights[0], world: [ai, ml, dl], using: &rng) == nil)
-    }
-
-    @Test func numberClozeSkipsAmbiguousNumbers() {
-        #expect(SansuiQuiz.numberCloze("就寝90分前の入浴がよい")?.wrong == ["45", "180"])
-        #expect(SansuiQuiz.numberCloze("正答率は80%に上がった")?.wrong == ["40", "20"])
-        for bad in ["2024年に始まった制度", "1.5倍に増えた", "GPT4が登場した", "7〜8時間眠る", "3つと12個ある", "数字のない文", "1日8000歩以上歩くとよい", "Walk at least 30 minutes a day", "締切は12月である", "予算は5千円とする"] {
-            #expect(SansuiQuiz.numberCloze(bad) == nil, "\(bad)")
+    @Test func preparedQuestionsComeFirst() {
+        for seed in 0..<20 as Range<UInt64> {
+            var rng = SeededRandom(seed)
+            let r = SansuiQuiz.round(topics: world, isReady: { $0.text.contains("昆布") }, using: &rng)
+            #expect(r.first?.topicID == "c")
         }
-        #expect(SansuiQuiz.numberCloze("A bath 90 minutes before bed helps")?.answer == "90")
     }
 
-    @Test func overlapSeparatesRelatedFromUnrelatedInEnglish() {
-        let insight = "A warm bath before bed helps you fall asleep faster"
-        #expect(SansuiQuiz.overlap(insight, "Why a bath helps you fall asleep. Warm water before bed lowers body temperature") >= 0.35)
-        #expect(SansuiQuiz.overlap(insight, "Start your budget review with fixed costs such as phone plans and insurance") < 0.175)
+    @Test func completionShowsPartAndHidesTheRest() {
+        for t in ["就寝90分前の入浴は、体温の変化を通じて寝つきを助ける", "例を1つ添えるだけで出力の形式や口調が安定する",
+                  "A bath 90 minutes before bed eases you into deeper sleep", "先从固定支出开始整理，效果更持久",
+                  "먼저 고정비부터 점검하면 효과가 오래간다", "ああああああああああああ", "It costs 1,000 yen a month in total"] {
+            let f = SansuiQuiz.completionFace(t)
+            let q = f.question.replacingOccurrences(of: " …", with: ""), a = f.answer.replacingOccurrences(of: "… ", with: "")
+            #expect(f.style == .complete && !q.isEmpty && !a.isEmpty)
+            #expect((q + a).filter { !$0.isWhitespace } == t.filter { !$0.isWhitespace })
+            #expect(!t.contains("1,000") || q.contains("1,000") || a.contains("1,000"))
+        }
+        #expect(SansuiQuiz.completionFace("就寝90分前の入浴は、体温の変化を通じて寝つきを助ける").question == "就寝90分前の入浴は、 …")
+    }
+
+    // MARK: AI の問いの点検
+
+    @Test func parsesGoodQuestionsAndRejectsBadOnes() {
+        let i = "就寝90分前の入浴は体温の変化を通じて寝つきを助ける"
+        #expect(SansuiQuiz.parse("Q: 寝つきを助けるには、いつ入浴する？\nA: 就寝90分前", insight: i) == QuizFace(question: "寝つきを助けるには、いつ入浴する？", answer: "就寝90分前"))
+        #expect(SansuiQuiz.parse("**Q：** 入浴が寝つきを助けるのはなぜ？\n\n**A：** 体温の変化", insight: i)?.answer == "体温の変化")
+        #expect(SansuiQuiz.parse("Q: 就寝90分前の入浴は何を助ける？\nA: 就寝90分前", insight: i) == nil)   // 答えが漏れている
+        #expect(SansuiQuiz.parse("Q: 日本の首都はどこですか？\nA: 東京", insight: i) == nil)              // 要点にない答え
+        #expect(SansuiQuiz.parse("すみません、作れません", insight: i) == nil)
+        #expect(SansuiQuiz.parse("Q: When should you take a bath?\nA: 90 minutes before bed",
+                                 insight: "A bath 90 minutes before bed helps you sleep")?.answer == "90 minutes before bed")
+        // 見出しが訳されたり、改行の位置が違ったりしても読める
+        for raw in ["問題: 寝つきを助けるには、いつ入浴する？\n答え: 就寝90分前", "q1: 寝つきを助けるには、いつ入浴する？ a1: 就寝90分前",
+                    "Q:\n寝つきを助けるには、いつ入浴する？\n\nA:\n「就寝90分前」", "Frage: 寝つきを助けるには、いつ入浴する？\nAntwort: 就寝90分前",
+                    "P: 寝つきを助けるには、いつ入浴する？\nR: 就寝90分前"] {
+            #expect(SansuiQuiz.parse(raw, insight: i) == QuizFace(question: "寝つきを助けるには、いつ入浴する？", answer: "就寝90分前"), "\(raw)")
+        }
+        #expect(SansuiQuiz.parse("Q: 最初にすることは何ですか？\nA: 「守」から始める", insight: "学びは「守」から始めるとよい")?.answer == "「守」から始める")
+    }
+
+    /// 要点と違う数・語の一部・否定の取りこぼしは、答えとして見せない。
+    @Test func answersMustBeExactExcerpts() {
+        for (i, a) in [("A bath 90 minutes before bed helps you sleep", "30 minutes before bed"), ("就寝90分前の入浴は寝つきを助ける", "就寝30分前の入浴"),
+                       ("寝る1〜2時間前に入浴する", "12時間前"), ("寝る1〜2時間前に入浴する", "2時間前"), ("It grew by 1.5% last year", "15%"),
+                       ("It changed by -5% this year", "5%"), ("A bath 90 minutes before bed", "9"), ("Rationale Planung hilft", "rat"),
+                       ("Coffee does not help sleep", "coffee helps sleep"), ("It costs 1,000 yen", "1")] {
+            #expect(!SansuiQuiz.isExcerpt(a, of: i), "\(i) / \(a)")
+        }
+        for (i, a) in [("会議メモは「要点・決定事項・宿題」に分けて要約させる", "要点、決定事項、宿題"), ("寝る1〜2時間前に入浴する", "1~2 時間前"),
+                       ("It grew by 1.5% last year", "1.5 %"), ("저축은 월급날에 먼저 떼어 둔다", "월급날"), ("It costs 1,000 yen", "1,000 yen"),
+                       ("AI に例を1つ添える", "例を 1 つ"), ("Summarize as key points, decisions and to-dos", "Key points, decisions and to-dos.")] {
+            #expect(SansuiQuiz.isExcerpt(a, of: i), "\(i) / \(a)")
+        }
+    }
+
+    private struct Available: AvailabilityChecker { let isAvailable: Bool }
+    private func item(_ text: String) -> QuizItem {
+        QuizItem(id: UUID(), topicID: "a", topicName: "睡眠", insight: QuizInsight(text: text, source: QuizSource(articleID: nil, title: "t", essence: "")))
+    }
+
+    @Test func makerAsksAIOnceThenRemembers() async {
+        let d = freshDefaults(), mock = MockLanguageModelSession()
+        mock.nextTutorReplyResult = .success("Q: 寝つきを助けるには、いつ入浴する？\nA: 就寝90分前")
+        let x = item("就寝90分前の入浴は寝つきを助ける")
+        let m = QuizFaceMaker(session: mock, availability: Available(isAvailable: true), language: .ja, defaults: d)
+        #expect(await m.make(x)?.answer == "就寝90分前")
+        #expect(await m.make(x)?.answer == "就寝90分前")
+        #expect(mock.tutorReplyCallCount == 1)
+        #expect(QuizFaceMaker(session: mock, availability: Available(isAvailable: false), language: .ja, defaults: d).ready(x.insight) != nil)
+        // 言語を変えたら使い回さない
+        #expect(QuizFaceMaker(session: mock, availability: Available(isAvailable: false), language: .en, defaults: d).ready(x.insight) == nil)
+    }
+
+    @Test func makerGivesUpQuietly() async {
+        let mock = MockLanguageModelSession()
+        mock.nextTutorReplyResult = .success("わかりません")
+        let x = item("就寝90分前の入浴は寝つきを助ける")
+        #expect(await QuizFaceMaker(session: mock, availability: Available(isAvailable: true), language: .ja, defaults: freshDefaults()).make(x) == nil)
+        #expect(await QuizFaceMaker(session: mock, availability: Available(isAvailable: false), language: .ja, defaults: freshDefaults()).make(x) == nil)
+        #expect(mock.tutorReplyCallCount == 1)
+    }
+
+    /// 作れなかった要点はしばらく試さない。消えた要点の問いは残さない。
+    @Test func makerRemembersFailuresAndPrunes() async {
+        let d = freshDefaults(), mock = MockLanguageModelSession(), x = item("就寝90分前の入浴は寝つきを助ける")
+        mock.nextTutorReplyResult = .success("わかりません")
+        let m = QuizFaceMaker(session: mock, availability: Available(isAvailable: true), language: .ja, defaults: d)
+        _ = await m.make(x); _ = await m.make(x)
+        #expect(mock.tutorReplyCallCount == 1 && !m.canMake(x.insight))
+        #expect(m.canMake(x.insight, now: .now.addingTimeInterval(8 * 86400)))
+        m.keepOnly([])
+        #expect(m.canMake(x.insight))
+        // 一時的な失敗は覚えない
+        struct Busy: Error {}
+        mock.nextTutorReplyResult = .failure(Busy())
+        _ = await m.make(x)
+        #expect(m.canMake(x.insight))
+    }
+
+    // MARK: 霧
+
+    @Test func everyStrokeCountsOnTallCards() {
+        let size = CGSize(width: 340, height: 900)
+        for y in stride(from: 5.0, to: 895, by: 5) {
+            var g = MistGrid()
+            for x in stride(from: 0.0, through: 340, by: 10) { g.wipe(at: CGPoint(x: x, y: y), radius: 29, in: size) }
+            #expect(!g.wiped.isEmpty, "\(y)")
+        }
+    }
+
+    @Test func mistClearsAfterEnoughWiping() {
+        var g = MistGrid()
+        let size = CGSize(width: 340, height: 180)
+        g.wipe(at: CGPoint(x: 170, y: 90), radius: 29, in: size)
+        #expect(!g.isClear && g.ratio > 0)
+        for y in [50.0, 130.0] { for x in stride(from: 0.0, through: 340, by: 10) { g.wipe(at: CGPoint(x: x, y: y), radius: 29, in: size) } }
+        #expect(g.isClear)
     }
 
     @Test func urlTitlesAreRecognised() {
         for u in ["https://example.com/a", "example.com", "news.example.co.jp/x"] { #expect(SansuiQuiz.isURLLike(u)) }
         for t in ["Swift 6.2 released", "睡眠の話", "Node.js入門", "iOS 26"] { #expect(!SansuiQuiz.isURLLike(t), "\(t)") }
-    }
-
-    @Test func largeLibraryBuildsQuickly() {
-        let many = (0..<500).map { i in
-            QuizTopic(id: "\(i)", name: "トピック\(i)", category: "分野\(i % 9)", insights: (0..<5).map { j in
-                QuizInsight(text: "話題\(i)の要点その\(j)は毎日の記録を続けて習慣を変えていくこと", source: QuizSource(
-                    articleID: UUID(), title: "記事\(i)-\(j)", essence: String(repeating: "毎日の記録を続けて習慣を変える。", count: 12)))
-            })
-        }
-        let start = ContinuousClock.now
-        var rng = SeededRandom(1)
-        _ = SansuiQuiz.round(topics: many, using: &rng)
-        #expect(ContinuousClock.now - start < .seconds(3))
-    }
-
-    @Test func maskKeepsLatinWordBoundaries() {
-        #expect(SansuiQuiz.mask("AI", in: "They said AI helps teams") == "They said ◯◯◯ helps teams")
-        #expect(SansuiQuiz.mask("AI", in: "They maintain the garden") == nil)
-        #expect(SansuiQuiz.mask("AI", in: "生成AIは文章を作る道具です") == "生成◯◯◯は文章を作る道具です")
     }
 
     @Test func fullyPaintedMountainsComeLast() {
@@ -183,9 +217,8 @@ struct SansuiTests {
 
     // MARK: 濃さ
 
-    private func q(_ id: String) -> QuizQuestion {
-        QuizQuestion(id: UUID(), kind: .topic, topicID: id, topicName: "t", insight: "i", prompt: "i",
-                     options: ["a", "b", "c"], correctIndex: 0, source: QuizSource(articleID: nil, title: "s", essence: ""))
+    private func q(_ id: String) -> QuizItem {
+        QuizItem(id: UUID(), topicID: id, topicName: "t", insight: QuizInsight(text: "i", source: QuizSource(articleID: nil, title: "s", essence: "")))
     }
 
     @Test func risesOnceThenNeedsRestAndNeverTouchesOrderingOrNeighbours() throws {
@@ -197,24 +230,24 @@ struct SansuiTests {
         let s = SansuiProgress(defaults: freshDefaults())
         let t0 = Date(timeIntervalSince1970: 2_000_000)
         let question = q(p.id.uuidString)
-        #expect(s.record(question: question, correct: false, context: c, now: t0) == .missed)
+        #expect(s.record(question: question, recalled: false, context: c, now: t0) == .missed)
         #expect(p.userUnderstanding == 0)
-        #expect(s.record(question: question, correct: true, context: c, now: t0) == .rose(from: 0, to: 1))
-        #expect(s.record(question: question, correct: true, context: c, now: t0 + 3600) == .kept)
-        #expect(s.record(question: question, correct: true, context: c, now: t0 + 21 * 3600) == .rose(from: 1, to: 2))
+        #expect(s.record(question: question, recalled: true, context: c, now: t0) == .rose(from: 0, to: 1))
+        #expect(s.record(question: question, recalled: true, context: c, now: t0 + 3600) == .kept)
+        #expect(s.record(question: question, recalled: true, context: c, now: t0 + 21 * 3600) == .rose(from: 1, to: 2))
         #expect(p.updatedAt == old)
         #expect(neighbour.userUnderstanding == 0)
         #expect(neighbour.updatedAt == old)
         p.userUnderstanding = 5
-        #expect(s.record(question: question, correct: true, context: c, now: t0 + 99 * 3600) == .maxed)
+        #expect(s.record(question: question, recalled: true, context: c, now: t0 + 99 * 3600) == .maxed)
     }
 
     @Test func sampleRisesFreelyAtFirstAndIsNotStoredInSwiftData() throws {
         let c = try cleanContext()
         let s = SansuiProgress(defaults: freshDefaults())
         let now = Date(timeIntervalSince1970: 2_000_000)
-        for i in 0..<3 { #expect(s.record(question: q("starter.sleep"), correct: true, context: c, now: now) == .rose(from: i, to: i + 1)) }
-        #expect(s.record(question: q("starter.sleep"), correct: true, context: c, now: now) == .kept)
+        for i in 0..<3 { #expect(s.record(question: q("starter.sleep"), recalled: true, context: c, now: now) == .rose(from: i, to: i + 1)) }
+        #expect(s.record(question: q("starter.sleep"), recalled: true, context: c, now: now) == .kept)
         #expect(try c.fetchCount(FetchDescriptor<UnderstandingInteraction>()) == 0)
         #expect(try c.fetchCount(FetchDescriptor<ConceptPage>()) == 0)
     }
@@ -231,7 +264,7 @@ struct SansuiTests {
 
     // MARK: 見本
 
-    @Test func starterPacksArePlayableInEveryLanguage() {
+    @Test func starterPacksArePlayableInEveryLanguage() throws {
         for lang in PipelineLanguage.allCases {
             let packs = StarterPacks.packs(for: lang.rawValue)
             #expect(packs.map(\.id) == ["sleep", "money", "ai"])
@@ -240,7 +273,10 @@ struct SansuiTests {
                 var rng = SeededRandom(3)
                 let qs = SansuiQuiz.round(topics: topics, using: &rng)
                 #expect(qs.count == 3, "\(lang.rawValue) \(pack.id)")
-                #expect(qs.allSatisfy { $0.kind == .cloze && !$0.source.essence.isEmpty })
+                for x in qs {
+                    let f = try #require(x.insight.curated)
+                    #expect(!f.question.localizedCaseInsensitiveContains(f.answer) && !x.insight.source.essence.isEmpty)
+                }
             }
         }
     }

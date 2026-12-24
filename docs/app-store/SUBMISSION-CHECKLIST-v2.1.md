@@ -73,7 +73,7 @@ cd ScreenShot/appstore && python3 build.py && ./render.sh   # 枠・見出しを
 This app requires Apple Intelligence for its AI features (topic generation, answering questions, summaries, translation, auto-tagging). Please review on an iPhone that supports Apple Intelligence, with Apple Intelligence turned on. All AI processing runs on-device; no account or server is involved.
 
 How to try the new quiz (no Apple Intelligence or saved articles needed):
-1. On first launch, pick a sample topic and answer three questions.
+1. On first launch, pick a sample topic. Answer each question in your head, swipe the mist away (or tap "Show answer"), then tap "I remembered" or "Not yet".
 2. Later, tap "Play 3 questions" at the top of the Knowledge tab.
 
 How to try the AI features:

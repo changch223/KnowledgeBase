@@ -29,8 +29,8 @@ final class SansuiProgress {
     private let defaults: UserDefaults
     init(defaults: UserDefaults = .standard) { self.defaults = defaults }
 
-    func record(question: QuizQuestion, correct: Bool, context: ModelContext, now: Date = .now) -> Outcome {
-        guard correct else { return .missed }
+    func record(question: QuizItem, recalled: Bool, context: ModelContext, now: Date = .now) -> Outcome {
+        guard recalled else { return .missed }
         if question.topicID.hasPrefix(StarterPack.topicIDPrefix) {
             return recordSample(question.topicID, now: now)
         }
