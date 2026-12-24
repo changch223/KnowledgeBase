@@ -12,13 +12,13 @@
 - 過去分の読み直し: 一度だけ対象を選び（`IncompleteArticleQueue.isIncomplete`）、1 回に 3 本まで。終わるまで今の内容を表示し続ける。
 
 ## B. 広告
-- Google Mobile Ads 13.13.0（SPM、アプリ本体のみ）+ UMP。ホームの 3 つ目のトピックの後ろに 1 枠。高さ上限 120。届かなければ高さ 0。
-- トピックが 3 つ未満の人・初回体験・クイズ・記事・AI への質問・検索には出さない。
+- Google Mobile Ads 13.13.0（SPM、アプリ本体のみ）+ UMP。ホームの 3 つ目のトピックの後ろ（足りなければ最後のトピックの後ろ）に 1 枠。高さ上限 120。届かなければ高さ 0。
+- トピックがまだ無い人・初回体験・クイズ・記事・AI への質問・検索には出さない。
 - 記事・URL・タグ・トピック・質問を広告の要求に渡さない（`AdsManager.makeRequest`、テストで固定）。
-- パーソナライズなし、広告用の独自 ID オフ、位置情報オフ、内容は G 指定、音なし。ATT は求めない。
-- 本番 ID が入るまで、配信版では SDK を起動しない（`AdConfiguration.canServe`）。Debug は Google のテスト ID。
-- 撮影デモで確認: `-screenshotDemo YES -showTestAds YES`。
+- 同意 (UMP) → 追跡の許可 (ATT) → SDK 起動。許可されたときだけ興味に合わせた広告、それ以外はパーソナライズなし。広告用の独自 ID と位置情報は常にオフ、内容は G 指定、音なし。
+- Release は本番 ID、Debug は Google のテスト ID。テスト ID のままの配信版では SDK を起動しない（`AdConfiguration.canServe`）。
+- 撮影デモで確認: `-screenshotDemo YES -showTestAds YES`（許可画面も見るなら `-askTracking YES`）。
 
 ## 残り
 - 実機: 整理中に裏へ → 戻って続きから。
-- 開発者本人: AdMob の ID、欧州向けメッセージ、デバイス ID の申告の決定（`docs/app-store/SUBMISSION-CHECKLIST-v2.2.md`）。
+- 2.2 の公開後、AdMob で「アプリを確認」。

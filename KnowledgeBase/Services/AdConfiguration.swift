@@ -34,10 +34,11 @@ struct AdConfiguration: Equatable, Sendable {
         return AdConfiguration(appID: value("GADApplicationIdentifier"), homeBannerID: value("AdMobHomeBannerID"))
     }
 
-    /// 山 (トピック) がこの数だけ育ってから、その後ろに 1 枠だけ出す。初めて使う人には出さない。
+    /// 3 つ目のトピックの後ろ (足りなければ最後のトピックの後ろ) に 1 枠だけ出す。
+    /// トピックがまだ無い、初めて使う人には出さない。
     static let homeSlotAfterTopicCount = 3
 
     static func showsHomeSlot(afterTopicAt index: Int, topicCount: Int) -> Bool {
-        topicCount >= homeSlotAfterTopicCount && index == homeSlotAfterTopicCount - 1
+        topicCount > 0 && index == min(topicCount, homeSlotAfterTopicCount) - 1
     }
 }

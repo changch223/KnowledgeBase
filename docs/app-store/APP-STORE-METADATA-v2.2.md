@@ -13,7 +13,7 @@
 | バージョン | `2.2` |
 | 著作権 | `© 2026 Chia-Wei Chang` |
 | サポート URL | `https://github.com/changch223/KnowledgeBase/blob/main/docs/support.md` |
-| マーケティング URL | `https://note.com/wayne_chang/n/n8a47122ebe63` |
+| マーケティング URL | `https://changch223.github.io/` |
 | プライバシーポリシー URL | `https://github.com/changch223/KnowledgeBase/blob/main/docs/privacy-policy.md` |
 | ユーザプライバシー選択 URL | 空欄（任意。同意の変更はアプリの設定から行える） |
 | App のプライバシー（データの収集） | **変更あり**。広告（Google AdMob）のぶんを申告する。`SUBMISSION-CHECKLIST-v2.2.md` の 3 |

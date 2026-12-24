@@ -25,6 +25,8 @@
 	<string>$(ADMOB_HOME_BANNER_ID)</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>音声ファイルを文字に書き起こすために音声認識を使用します。処理は端末内で行われ、外部に送信されません。</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>許可すると、あなたの興味に合った広告が表示されることがあります。保存した記事や質問の内容は広告に使いません。許可しなくても、すべての機能を使えます。</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

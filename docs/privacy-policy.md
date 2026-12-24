@@ -20,7 +20,7 @@ _Last updated: 2026-12-25_
 - 広告の配信に **Google AdMob (Google Mobile Ads SDK)** を使用します。
 - 広告を表示するとき、Google が次の情報を取得することがあります: IP アドレスとそこから推定されるおおまかな地域、端末の識別子、広告の表示・タップなどの操作、動作速度やクラッシュなどの診断情報。広告の配信・効果の測定・不正防止・SDK の改善に使われます。
 - **保存した記事、URL、トピック、タグ、質問の内容は、広告のために使うことも、Google に渡すこともありません。**
-- 本アプリは、興味や関心に基づかない広告 (パーソナライズされない広告) を要求します。端末の広告識別子 (IDFA) を使うための許可は求めず、取得しません。
+- 初めて広告を表示する前に、iPhone の標準の画面で**追跡の許可**を確認します。許可した場合だけ、端末の広告識別子 (IDFA) を使い、興味や関心に合わせた広告を表示することがあります。許可しない場合は、広告識別子を取得せず、興味や関心に基づかない広告だけを要求します。どちらでもアプリの機能は変わりません。許可は iPhone の 設定 → プライバシーとセキュリティ → トラッキング でいつでも変更できます。
 - 欧州経済領域・英国・スイスなど同意が必要な地域では、広告を表示する前に同意を確認します。同意の内容は、設定の「広告のプライバシー設定」からいつでも変更できます。
 - Google によるデータの扱い: https://policies.google.com/technologies/partner-sites
 
@@ -54,7 +54,7 @@ https://github.com/changch223/KnowledgeBase/issues
 - Ads are delivered by **Google AdMob (Google Mobile Ads SDK)**.
 - When an ad is shown, Google may receive: your IP address and the approximate location derived from it, device identifiers, ad interactions such as views and taps, and diagnostics such as performance and crash data. These are used to deliver and measure ads, prevent fraud, and improve the SDK.
 - **Your saved articles, URLs, topics, tags, and questions are never used for ads and never passed to Google.**
-- The App requests non-personalized ads. It does not ask for permission to use the advertising identifier (IDFA) and does not access it.
+- Before the first ad, the App asks for **permission to track** using the standard iPhone prompt. Only if you allow it may the advertising identifier (IDFA) be used to show ads based on your interests. If you decline, the App does not access the identifier and requests only non-personalized ads. The App works the same either way. You can change this at any time in Settings → Privacy & Security → Tracking.
 - Where consent is required (such as the EEA, the UK, and Switzerland), the App asks before showing ads. You can change your choice at any time in Settings → Ad privacy settings.
 - How Google uses data: https://policies.google.com/technologies/partner-sites
 

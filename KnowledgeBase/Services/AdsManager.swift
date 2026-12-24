@@ -6,8 +6,8 @@
 //
 //  守ること:
 //  - 記事・URL・タグ・トピック・質問は、広告の要求に一切渡さない (request に keywords / contentURL を付けない)。
-//  - パーソナライズしない。追跡の許可 (ATT) も求めない。広告用の独自 ID と位置情報の収集は切る。
-//  - 同意が必要な地域では、同意の確認 (UMP) が済むまで SDK を起動しない。
+//  - 追跡の許可 (ATT) を求め、許可されたときだけ興味に合わせた広告を要求する。広告用の独自 ID と位置情報の収集は常に切る。
+//  - 同意が必要な地域での同意 (UMP) → 追跡の許可 (ATT) → SDK の起動、の順。どちらも済むまで SDK を起動しない。
 //
 
 import Foundation
@@ -17,6 +17,7 @@ import os
 #if canImport(GoogleMobileAds)
 import GoogleMobileAds
 import UserMessagingPlatform
+import AppTrackingTransparency
 import UIKit
 #endif
 
@@ -70,12 +71,13 @@ final class AdsManager: NSObject {
         banner.rootViewController = root
         banner.delegate = self
         homeBanner = banner
-        banner.load(Self.makeRequest())
+        banner.load(Self.makeRequest(trackingAllowed: Self.isTrackingAllowed))
     }
 
     /// 広告の要求。利用者の内容は何も載せない。
-    static func makeRequest() -> Request {
+    static func makeRequest(trackingAllowed: Bool) -> Request {
         let request = Request()
+        guard !trackingAllowed else { return request }
         let extras = Extras()
         extras.additionalParameters = ["npa": "1"]
         request.register(extras)
@@ -88,6 +90,18 @@ final class AdsManager: NSObject {
         guard isEnabled else { return }
         try? await ConsentInformation.shared.requestConsentInfoUpdate(with: RequestParameters())
         needsPrivacyOptions = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
+    }
+
+    static var isTrackingAllowed: Bool {
+        ATTrackingManager.trackingAuthorizationStatus == .authorized
+    }
+
+    /// 追跡の許可を 1 回だけ求める (回答済みなら画面は出ない)。画面テストでは出さない。
+    private func requestTrackingPermission() async {
+        #if DEBUG
+        if ScreenshotDemo.isEnabled, !UserDefaults.standard.bool(forKey: "askTracking") { return }
+        #endif
+        _ = await ATTrackingManager.requestTrackingAuthorization()
     }
 
     func presentPrivacyOptions() async {
@@ -110,6 +124,25 @@ final class AdsManager: NSObject {
     }
 
     private func gatherConsentAndStart() async -> Bool {
+        guard await gatherConsent() else { return false }
+        await requestTrackingPermission()
+
+        let request = MobileAds.shared.requestConfiguration
+        request.maxAdContentRating = .general
+        request.publisherPrivacyPersonalizationState = Self.isTrackingAllowed ? .default : .disabled
+        request.setPublisherFirstPartyIDEnabled(false)
+        request.coarseLocationCollectionEnabled = false
+        MobileAds.shared.isApplicationMuted = true
+        await MobileAds.shared.start()
+        return true
+    }
+
+    /// 同意が必要な地域では確認画面を出し、広告を要求してよいかを返す。
+    private func gatherConsent() async -> Bool {
+        #if DEBUG
+        // テスト用アプリ ID には Google の見本メッセージが付いてくる。撮影・画面テストでは同意の確認ごと省く。
+        if ScreenshotDemo.isEnabled { return true }
+        #endif
         do {
             try await ConsentInformation.shared.requestConsentInfoUpdate(with: RequestParameters())
             try await ConsentForm.loadAndPresentIfRequired(from: nil)
@@ -118,16 +151,7 @@ final class AdsManager: NSObject {
             logger.notice("consent update failed: \(error.localizedDescription, privacy: .public)")
         }
         needsPrivacyOptions = ConsentInformation.shared.privacyOptionsRequirementStatus == .required
-        guard ConsentInformation.shared.canRequestAds else { return false }
-
-        let request = MobileAds.shared.requestConfiguration
-        request.maxAdContentRating = .general
-        request.publisherPrivacyPersonalizationState = .disabled
-        request.setPublisherFirstPartyIDEnabled(false)
-        request.coarseLocationCollectionEnabled = false
-        MobileAds.shared.isApplicationMuted = true
-        await MobileAds.shared.start()
-        return true
+        return ConsentInformation.shared.canRequestAds
     }
 
     private static var rootViewController: UIViewController? {

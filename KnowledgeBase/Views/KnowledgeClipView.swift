@@ -116,7 +116,7 @@ struct KnowledgeClipView: View {
                         // spec 075: 縦フィードの主役 = 概念「超まとめ」カード。
                         // spec 080拡張: snapshot 順で表示 + 見たら既読化 (onSeen)。
                         let entries = displayedConceptEntries
-                        // spec 111: 広告は 3 つ目のトピックの後ろに 1 枠だけ。
+                        // spec 111: 広告は 3 つ目のトピックの後ろ (足りなければ最後) に 1 枠だけ。
                         let adAnchorID = entries.indices
                             .first { AdConfiguration.showsHomeSlot(afterTopicAt: $0, topicCount: entries.count) }
                             .map { entries[$0].id }

@@ -40,9 +40,14 @@ struct AdConfigurationTests {
     }
 
     @Test func slotAppearsOnceAndNotForNewUsers() {
-        #expect(!AdConfiguration.showsHomeSlot(afterTopicAt: 1, topicCount: 2))
-        let shown = (0..<20).filter { AdConfiguration.showsHomeSlot(afterTopicAt: $0, topicCount: 20) }
-        #expect(shown == [2])
+        func slots(_ count: Int) -> [Int] {
+            (0..<max(count, 1)).filter { AdConfiguration.showsHomeSlot(afterTopicAt: $0, topicCount: count) }
+        }
+        #expect(slots(0).isEmpty)
+        #expect(slots(1) == [0])
+        #expect(slots(2) == [1])
+        #expect(slots(3) == [2])
+        #expect(slots(20) == [2])
     }
 
     @Test func disabledWhileTesting() {
@@ -51,10 +56,13 @@ struct AdConfigurationTests {
 
     #if canImport(GoogleMobileAds)
     @Test func requestCarriesNoUserContent() {
-        let request = AdsManager.makeRequest()
-        #expect(request.contentURL == nil)
-        #expect((request.keywords ?? []).isEmpty)
-        let extras = request.adNetworkExtras(for: Extras.self) as? Extras
+        for allowed in [true, false] {
+            let request = AdsManager.makeRequest(trackingAllowed: allowed)
+            #expect(request.contentURL == nil)
+            #expect((request.keywords ?? []).isEmpty)
+        }
+        #expect(AdsManager.makeRequest(trackingAllowed: true).adNetworkExtras(for: Extras.self) == nil)
+        let extras = AdsManager.makeRequest(trackingAllowed: false).adNetworkExtras(for: Extras.self) as? Extras
         #expect(extras?.additionalParameters?.count == 1)
         #expect(extras?.additionalParameters?["npa"] as? String == "1")
     }

@@ -2,20 +2,15 @@
 
 前提: v2.1（build 6）の審査が終わっていること。**2.2 の内容は 2.1 のページに入れない**（2.1 は「広告なし」と書いてある）。
 
-## 1. AdMob（開発者本人の作業）
+## 1. AdMob（2026-12-25 設定済み）
 
-- [ ] [AdMob](https://apps.admob.com) に登録し、アプリ（iOS、App Store ID `6785236967`）を追加
-- [ ] 広告ユニットを作る: 種類 **バナー**、名前は「ホーム」など
-- [ ] 次の 2 つを控える: アプリ ID `ca-app-pub-…~…` / 広告ユニット ID `ca-app-pub-…/…`（どちらも公開してよい値）
-- [ ] 「プライバシーとメッセージ」で **欧州の規制（GDPR）** のメッセージを作って公開。作らないと、その地域では広告が出ない
-- [ ] 「プライバシーとメッセージ」の **IDFA のメッセージは作らない**（作ると追跡の許可を求める画面が出る）
-- [ ] AdMob の app-ads.txt は、App Store に載せたマーケティング URL のドメインに置く必要がある。いまは note.com なので置けない。広告は出るが、配信が制限されることがある
+- アプリ ID `ca-app-pub-9275380963550837~9077362209` / バナー `home_banner` = `ca-app-pub-9275380963550837/6123895803`
+- app-ads.txt は `https://changch223.github.io/app-ads.txt` にある。ストアのマーケティング URL を `https://changch223.github.io/` にして、2.2 の公開後に AdMob で「アプリを確認」を押す
+- 欧州向けの同意メッセージは、ほかのアプリと共用のものにこのアプリを足す。IDFA の説明メッセージは作らない（アプリが直接 ATT を出すため、二重になる）
 
-## 2. 本番 ID を入れる
+## 2. ID の場所
 
-- [ ] `KnowledgeBase.xcodeproj` の `KnowledgeBase` ターゲット、**Release だけ** `ADMOB_APP_ID` と `ADMOB_HOME_BANNER_ID` を本番の値に替える
-- Debug はテスト ID のまま。自分の本番広告を自分で押すと、AdMob の規約違反になる
-- 入れ忘れても配信版にテスト広告は出ない（広告そのものが出ない）
+- `KnowledgeBase` ターゲットのビルド設定 `ADMOB_APP_ID` / `ADMOB_HOME_BANNER_ID`。Release だけ本番、Debug は Google のテスト ID（自分の本番広告を押すと規約違反になる）
 
 ## 3. App のプライバシー（App Store Connect）
 
@@ -24,16 +19,14 @@
 | データ | 用途 | ユーザーに紐づくか |
 |---|---|---|
 | おおよその場所 | サードパーティ広告・デベロッパ広告・アナリティクス | はい |
-| デバイス ID | 同上 | はい |
+| デバイス ID（**トラッキングに使う: はい**） | 同上 | はい |
 | 製品の操作 | 同上 | はい |
 | 広告データ | 同上 | はい |
 | クラッシュデータ | アナリティクス | いいえ |
 | パフォーマンスデータ | サードパーティ広告・デベロッパ広告・アナリティクス | いいえ |
 | その他の診断データ | 同上 | いいえ |
 
-**未決: デバイス ID を「トラッキングに使う」と答えるか。**
-SDK 自身の申告はデバイス ID だけ「トラッキングに使う = はい」。はいと答えると、Apple の決まりで追跡の許可（ATT）を求める画面が必要になる。
-本アプリはパーソナライズなし・広告用の独自 ID オフ・ATT なしで作ってあり、IDFA は取得できない。どちらで申告するかは開発者本人が決める。
+**デバイス ID は「トラッキングに使う = はい」で申告する**（2026-12-25 決定。SDK 自身の申告と同じ）。そのため、初めて広告を出す前に追跡の許可（ATT）を求める。ほかの項目は「トラッキングに使う = いいえ」。
 
 ## 4. 公開ページ
 
@@ -49,5 +42,5 @@ SDK 自身の申告はデバイス ID だけ「トラッキングに使う = は
 - [ ] 審査メモは v2.1 のものに次を足す:
 
 ```
-Version 2.2 shows one Google AdMob banner in the Knowledge tab, after the third topic. It appears only when at least three topics exist, so it may not be visible on a fresh install. Only non-personalized ads are requested, and the user's saved content is never passed to the ad SDK. AI processing still runs entirely on-device.
+Version 2.2 adds one Google AdMob banner in the Knowledge tab. To see the ad and the App Tracking Transparency prompt: save one article as described above, wait until a topic card appears in the Knowledge tab, and scroll to it. The prompt appears once, before the first ad is requested. If tracking is declined, only non-personalized ads are requested. The user's saved content is never passed to the ad SDK. AI processing still runs entirely on-device.
 ```
