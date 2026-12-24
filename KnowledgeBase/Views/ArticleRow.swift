@@ -163,15 +163,10 @@ struct ArticleRow: View {
             if article.enrichment?.ogImageURL != nil {
                 ThumbnailView(urlString: article.enrichment?.ogImageURL)
             } else {
-                ZStack {
-                    RoundedRectangle(cornerRadius: DS.Radius.thumb)
-                        .fill(DS.Color.overlaySubtle)
-                    Image(systemName: "doc.text")
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
-                }
-                .frame(width: 72, height: 72)
-                .accessibilityHidden(true)
+                // spec 109: 灰色の仮アイコンの代わりに、記事ごとに決まった小さな墨絵
+                SansuiThumbnail(seed: article.id.uuidString)
+                    .frame(width: 72, height: 72)
+                    .clipShape(RoundedRectangle(cornerRadius: DS.Radius.thumb))
             }
         }
     }

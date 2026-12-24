@@ -36,43 +36,48 @@ LOCALES = ["ja", "zh-Hans", "zh-Hant", "en", "ko", "es", "de"]
 # 元画像はロケールごとに ScreenShot/<locale>/<ファイル名> を優先探索し、無ければこのファイル名で
 # ScreenShot/ 直下 (ja 実機) にフォールバックする。
 SLIDE_LAYOUT = [
-    ("01-knowledge", "knowledge base.PNG", "right", 1835),
-    ("02-wiki", "wiki page.PNG", "left", 1156),
-    ("03-chat", "AI Chat.PNG", "right", 2069),
-    ("04-save", "content page.PNG", "right", 1560),
-    ("05-library", "library.PNG", "right", 1227),
+    ("01-sansui", "knowledge base.PNG", "right", 1010),
+    ("02-quiz", "sansui quiz.PNG", "right", 1490),
+    ("03-wiki", "wiki page.PNG", "right", 2160),
+    ("04-chat", "AI Chat.PNG", "right", 2150),
+    ("05-save", "content page.PNG", "right", 1310),
+    ("06-library", "library.PNG", "right", 1370),
 ]
 
-# ロケール別キャプション。SLIDE_LAYOUT と同じ順序 5 件、各 (見出し, サブ, チップ文言)。
+# ロケール別キャプション。SLIDE_LAYOUT と同じ順序 6 件、各 (見出し, サブ, チップ文言)。
 # 《》の位置は言語ごとに自然な語順に置いてある (docs/app-store/RELEASE-MATERIALS.md §1-J の
 # ASO コピーに合わせた訳語・用語統一済み)。
 CAPTIONS = {
     "ja": [
-        ("読んだことが、|《勝手に》まとまる。", "AIがテーマごとに要点を先に見せる", "要点がひと目で"),
+        ("読んだことが、|《山》になる。", "思い出すほど、墨が濃くなる", "わたしの山水"),
+        ("3問、1分。|《遊んで》思い出す。", "保存した記事の要点からクイズに", "間違えても減らない"),
         ("AIが、あなただけの|《百科事典》を編さん。", "複数の記事を1ページに束ねる", "読むほど育つ"),
         ("あなたの知識に、|《根拠付き》で答える。", "引用をタップで元記事へ", "出典付き回答"),
         ("読んだその場で、|《2タップ》で保存。", "URL・写真・PDF・音声も", "共有からすぐ"),
         ("分野もタグも、|AIが《自動》で整理。", "保存するほど、見つけやすくなる", "自動で分類"),
     ],
     "zh-Hans": [
-        ("读过的知识，|《自动》梳理成型。", "AI 按主题为你先列出要点", "要点一目了然"),
+        ("读过的内容，|变成一座《山》。", "越能想起，墨色越浓", "我的山水"),
+        ("3道题，1分钟。|《边玩》边想起。", "用你保存的文章要点出题", "答错也不会变淡"),
         ("AI 为你编纂|专属《百科全书》。", "多篇文章汇成一页", "越读越丰富"),
         ("你的知识，|《有据可查》地回答。", "点击引用直达原文", "附出处回答"),
         ("读到就存，|《两步》搞定。", "URL・照片・PDF・语音都行", "分享即可保存"),
         ("类别与标签，|AI《自动》整理。", "保存越多，越容易找到", "自动分类"),
     ],
     "zh-Hant": [
-        ("讀過的知識，|《自動》梳理成型。", "AI 依主題為你率先列出要點", "要點一目了然"),
+        ("讀過的內容，|變成一座《山》。", "越能想起，墨色越濃", "我的山水"),
+        ("3題，1分鐘。|《邊玩》邊想起。", "用你儲存的文章要點出題", "答錯也不會變淡"),
         ("AI 為你編纂|專屬《百科全書》。", "多篇文章彙整成一頁", "越讀越豐富"),
         ("你的知識，|《有憑有據》地回答。", "點擊引用直達原文", "附出處回答"),
         ("讀到就存，|《兩步》搞定。", "URL・照片・PDF・語音都行", "分享即可儲存"),
         ("類別與標籤，|AI《自動》整理。", "儲存越多，越容易找到", "自動分類"),
     ],
     "en": [
-        ("What you read|《organizes itself》.", "AI surfaces key points by topic first", "Key points at a glance"),
+        ("What you read|becomes a 《mountain》.", "The more you recall, the deeper the ink", "My Ink Landscape"),
+        ("3 questions. 1 minute.|Remember by 《playing》.", "Quizzes made from your saved articles", "Mistakes cost nothing"),
         ("AI compiles your own|《personal encyclopedia》.", "Multiple articles, one page", "Grows as you read"),
         ("Answers to your knowledge,|《backed by citations》.", "Tap a citation to jump to the source", "Answers with sources"),
-        ("Save the moment you read it,|in 《2 taps》.", "URL, photo, PDF, or audio", "Straight from Share Sheet"),
+        ("Save as you read,|in just 《2 taps》.", "URL, photo, PDF, or audio", "Straight from Share Sheet"),
         ("Categories and tags,|organized 《automatically》.", "The more you save, the easier to find", "Auto-classified"),
     ],
     # v1.1 追加ロケール (docs/app-store/RELEASE-MATERIALS.md §1-K 対応)。用語は各言語の
@@ -80,21 +85,24 @@ CAPTIONS = {
     # página de concepto/Corregir」、Deutsch「Wissen/Konzeptseite/Korrigieren」)。de は §1-K の
     # 方針どおりストアコピーのみ Sie 調 (アプリ内 UI は du 調のまま)。
     "ko": [
-        ("읽은 것이|《저절로》 정리됩니다.", "AI가 주제별로 핵심 포인트를 먼저 보여줍니다", "포인트를 한눈에"),
+        ("읽은 것이|《산》이 됩니다.", "떠올릴수록 먹빛이 짙어집니다", "나의 산수화"),
+        ("3문제, 1분.|《놀면서》 떠올리기.", "저장한 기사의 요점이 퀴즈로", "틀려도 옅어지지 않아요"),
         ("AI가 만드는|나만의 《백과사전》.", "여러 기사를 한 페이지로 묶습니다", "읽을수록 자랍니다"),
         ("당신의 지식에|《근거와 함께》 답합니다.", "인용을 탭하면 원본 기사로", "출처 있는 답변"),
         ("읽은 그 자리에서|《두 번의 탭》으로 저장.", "URL・사진・PDF・음성도", "공유에서 바로"),
         ("분야도 태그도|AI가 《자동으로》 정리.", "저장할수록 찾기 쉬워집니다", "자동 분류"),
     ],
     "es": [
-        ("Lo que lees|se 《organiza solo》.", "La IA muestra los puntos clave por tema", "Puntos clave al instante"),
+        ("Lo que lees se|convierte en 《montaña》.", "Cuanto más recuerdas, más intensa la tinta", "Mi paisaje de tinta"),
+        ("3 preguntas, 1 minuto.|Recuerda 《jugando》.", "Preguntas sacadas de tus artículos", "Fallar no resta nada"),
         ("La IA crea tu propia|《enciclopedia》.", "Varios artículos, una sola página", "Crece con cada lectura"),
         ("Responde a tu conocimiento|《con pruebas》.", "Toca una cita para ir a la fuente", "Respuestas con fuentes"),
         ("Guarda en el momento,|en 《2 toques》.", "URL, foto, PDF o audio", "Directo desde Compartir"),
         ("Categorías y etiquetas,|organizadas 《automáticamente》.", "Cuanto más guardas, más fácil de encontrar", "Clasificación automática"),
     ],
     "de": [
-        ("Was Sie lesen,|《ordnet sich von selbst》.", "Die KI zeigt Kernpunkte zuerst", "Kernpunkte auf einen Blick"),
+        ("Was Sie lesen,|wird zum 《Berg》.", "Je mehr Sie erinnern, desto kräftiger die Tusche", "Meine Tuschelandschaft"),
+        ("3 Fragen, 1 Minute.|《Spielend》 erinnern.", "Fragen aus Ihren gesicherten Artikeln", "Fehler kosten nichts"),
         ("Die KI baut Ihre eigene|《Enzyklopädie》.", "Mehrere Artikel, eine Seite", "Wächst mit jeder Lektüre"),
         ("Antworten auf Ihr Wissen,|《mit Belegen》.", "Tippen Sie auf ein Zitat für die Quelle", "Antworten mit Quellen"),
         ("Sichern Sie sofort,|in 《nur 2 Tipps》.", "URL, Foto, PDF oder Audio", "Direkt aus dem Teilen-Menü"),
@@ -106,6 +114,8 @@ CAPTIONS = {
 SIZES = [
     ("", 1320, 2868),          # 6.9" (iPhone 17 Pro Max 等)
     ("-65", 1242, 2688),       # 6.5" (1242x2688 スロット)
+    ("-63", 1206, 2622),       # 6.3" (iPhone 17 Pro / 16 Pro、v2.0 で追加)
+    ("-61", 1179, 2556),       # 6.1" (iPhone 15 / 16 等、v2.0 で追加)
 ]
 
 TEMPLATE = """<!DOCTYPE html>

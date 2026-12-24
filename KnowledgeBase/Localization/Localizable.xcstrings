@@ -1,9 +1,7 @@
 {
   "sourceLanguage" : "ja",
   "strings" : {
-    "" : {
-
-    },
+    "" : {},
     "—" : {
       "localizations" : {
         "de" : {
@@ -4315,7 +4313,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Share Sheet で「Knowledge Base」を選択"
+            "value" : "Share Sheet で「まとメモ」を選択"
           }
         },
         "ko" : {
@@ -4783,7 +4781,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL を Knowledge Base に保存します"
+            "value" : "URL をまとメモに保存します"
           }
         },
         "ko" : {
@@ -4967,7 +4965,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Knowledge Base に保存"
+            "value" : "まとメモに保存"
           }
         },
         "ko" : {
@@ -8539,7 +8537,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Knowledge Base について教えて"
+            "value" : "まとメモについて教えて"
           }
         },
         "ko" : {
@@ -9479,7 +9477,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Share Sheet で「Knowledge Base」を選択して記事を保存しましょう"
+            "value" : "Share Sheet で「まとメモ」を選択して記事を保存しましょう"
           }
         },
         "ko" : {
@@ -9996,7 +9994,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Knowledge Base"
+            "value" : "まとメモ"
           }
         },
         "ko" : {
@@ -17222,7 +17220,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "他のアプリの共有ボタンから「Knowledge Base」を選ぶ"
+            "value" : "他のアプリの共有ボタンから「まとメモ」を選ぶ"
           }
         },
         "ko" : {
@@ -19766,7 +19764,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "新しい Knowledge Base へようこそ"
+            "value" : "新しいまとメモへようこそ"
           }
         },
         "ko" : {
@@ -21312,7 +21310,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Safari で記事を開いて「共有」→ Knowledge Base で保存できます"
+            "value" : "Safari で記事を開いて「共有」→ まとメモで保存できます"
           }
         },
         "ko" : {
@@ -21780,476 +21778,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "下一步"
-          }
-        }
-      }
-    },
-    "onboarding.page1.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Knowledge Base organisiert die von dir gelesenen Artikel automatisch mit KI und macht sie zu deinem eigenen „zweiten Gehirn“, das du dir jederzeit ins Gedächtnis rufen kannst."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Knowledge Base automatically organizes the articles you read with AI, making it your own \"second brain\" you can recall whenever you need."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Knowledge Base organiza automáticamente con IA los artículos que lees, convirtiéndose en tu propio \"segundo cerebro\" al que puedes recurrir cuando lo necesites."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Knowledge Base はあなたが読んだ記事を AI が自動で整理し、必要なときに思い出せる「あなた専用の第二の脳」です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Knowledge Base는 당신이 읽은 기사를 AI가 자동으로 정리하여, 필요할 때 떠올릴 수 있는 '당신만의 제2의 뇌'입니다."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Knowledge Base 会由 AI 自动整理你读过的文章，让你在需要时随时回想起来，是「专属于你的第二大脑」。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Knowledge Base 會由 AI 自動整理你讀過的文章，讓你在需要時隨時回想起來，是「專屬於你的第二大腦」。"
-          }
-        }
-      }
-    },
-    "onboarding.page1.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Willkommen bei Knowledge Base"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Welcome to Knowledge Base"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bienvenido a Knowledge Base"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ようこそ Knowledge Base へ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Knowledge Base에 오신 것을 환영합니다"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "欢迎使用 Knowledge Base"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "歡迎使用 Knowledge Base"
-          }
-        }
-      }
-    },
-    "onboarding.page2.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sichere Artikel direkt über das Teilen-Menü. Über die Plus-Schaltfläche kannst du auch URLs, Text, Dateien, Fotos und Audio hinzufügen. Englische oder chinesische Inhalte werden automatisch ins Deutsche übersetzt und organisiert."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Save articles directly from the Share Sheet. The + button also lets you add URLs, text, files, photos, and audio. English or Chinese content is automatically translated to Japanese and organized."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guarda artículos directamente desde la hoja de compartir. El botón + también te permite añadir URLs, texto, archivos, fotos y audio. El contenido en inglés o chino se traduce automáticamente al japonés y se organiza."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "共有シートから記事をそのまま保存。＋ボタンなら URL・テキスト・ファイル・写真・音声も取り込めます。英語や中国語のコンテンツは自動で日本語に翻訳して整理します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "공유 시트에서 기사를 그대로 저장하세요. + 버튼으로 URL·텍스트·파일·사진·음성도 가져올 수 있습니다. 영어나 중국어 콘텐츠는 자동으로 한국어(일본어)로 번역해서 정리합니다."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "从共享面板可直接保存文章。使用「+」按钮还能导入 URL、文字、文件、照片、语音。英文或中文内容会自动翻译为日文后再整理。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "從共享面板可直接儲存文章。使用「+」按鈕還能匯入 URL、文字、檔案、照片、語音。英文或中文內容會自動翻譯為日文後再整理。"
-          }
-        }
-      }
-    },
-    "onboarding.page2.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Inhalte von überall hinzufügen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Add Content From Anywhere"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Añade contenido desde cualquier lugar"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "どこからでも取り込める"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "어디서든 가져올 수 있습니다"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "随处都能导入"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "隨處都能匯入"
-          }
-        }
-      }
-    },
-    "onboarding.page3.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Die KI erstellt und aktualisiert automatisch „Konzeptseiten (Wiki)“ über mehrere Artikel hinweg. Öffne den Wissen-Tab, und du findest immer aktuelle, nach Thema organisierte Zusammenfassungen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AI automatically creates and updates \"concept pages (wiki)\" across multiple articles. Open the Knowledge tab and you'll always find up-to-date summaries organized by topic."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "La IA crea y actualiza automáticamente \"páginas de concepto (wiki)\" a partir de varios artículos. Abre la pestaña Conocimiento y siempre encontrarás resúmenes actualizados organizados por tema."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "複数の記事をまたいで「概念ページ（Wiki）」を自動生成・更新。ナレッジタブを開けば、テーマごとの要点まとめが常に最新の状態で育っています。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "여러 기사를 아울러 '개념 페이지(Wiki)'를 자동으로 생성·업데이트합니다. 지식 탭을 열면 주제별 핵심 정리가 항상 최신 상태로 쌓여 있습니다."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "跨多篇文章自动生成并更新「概念页面（Wiki）」。打开知识标签页，就能看到按主题整理、始终保持最新的要点摘要。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "跨多篇文章自動產生並更新「概念頁面（Wiki）」。開啟知識分頁，就能看到依主題整理、始終保持最新的要點摘要。"
-          }
-        }
-      }
-    },
-    "onboarding.page3.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Die KI organisiert automatisch"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AI Organizes It Automatically"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "La IA lo organiza automáticamente"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI が自動で整理"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AI가 자동으로 정리합니다"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AI 自动整理"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AI 自動整理"
-          }
-        }
-      }
-    },
-    "onboarding.page4.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tippe einfach auf die Schaltfläche „Korrigieren“ auf der Artikeldetailseite und beschreibe die Korrektur in einfachen Worten (z. B. „Claude Code wird fälschlicherweise als gloadcod erkannt“). Kategoriekorrekturen fließen auch in zukünftige Klassifizierungen ein."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Just tap the \"Correct\" button on an article's detail page and describe the fix in plain language (e.g. \"Claude Code is being misread as gloadcod\"). Category corrections are applied to future classifications too."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Toca el botón \"Corregir\" en la página de detalle de un artículo y describe la corrección en lenguaje natural (p. ej.: \"Claude Code se reconoce mal como gloadcod\"). Las correcciones de categoría también se aplican a futuras clasificaciones."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "記事詳細の「訂正」ボタンから自然言語で指示するだけ（例: 「Claude Code を gloadcod と誤認識しています」）。分野の修正は次回の自動分類に活かされます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "기사 상세 화면의 '수정' 버튼에서 자연어로 지시하기만 하면 됩니다(예: 'Claude Code를 gloadcod로 잘못 인식하고 있어요'). 분야 수정은 다음 자동 분류에 반영됩니다."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "只需在文章详情的「更正」按钮中用自然语言下达指示（例如：「Claude Code 被误认成了 gloadcod」）。类别的修正也会应用到下次的自动分类中。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "只需在文章詳情的「更正」按鈕中用自然語言下達指示（例如：「Claude Code 被誤認成了 gloadcod」）。類別的修正也會應用到下次的自動分類中。"
-          }
-        }
-      }
-    },
-    "onboarding.page4.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "KI-Fehler sofort korrigieren"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Fix AI Mistakes Instantly"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Corrige al instante los errores de la IA"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI の誤りはすぐ直せる"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AI의 오류는 바로 고칠 수 있습니다"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AI 的错误可以立即修正"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AI 的錯誤可以立即修正"
-          }
-        }
-      }
-    },
-    "onboarding.page5.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frage im Tab „Suche“ – die Antwort basiert nur auf deinen gespeicherten Artikeln. Nummerierte Quellen führen direkt zurück zum Original."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ask in the Search tab and get answers based only on the articles you saved. Each answer has numbered sources so you can jump straight back to the original."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pregunta en la pestaña Buscar y recibe respuestas basadas solo en los artículos que guardaste. Cada respuesta incluye fuentes numeradas para volver al original."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "検索タブで質問すると、保存した記事だけを根拠に答えます。答えには番号付きの出典が付き、元記事へすぐ戻れます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "검색 탭에서 질문하면 저장한 글만을 근거로 답합니다. 답변에는 번호가 붙은 출처가 있어 원문으로 바로 돌아갈 수 있습니다."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在“搜索”标签页提问，只会根据你保存的文章作答。答案附带编号出处，可立即回到原文。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在「搜尋」分頁提問，只會根據你儲存的文章作答。答案附帶編號出處，可立即回到原文。"
-          }
-        }
-      }
-    },
-    "onboarding.page5.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Fragen zu deinem gesicherten Wissen stellen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ask Questions About What You've Saved"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Haz preguntas sobre lo que has guardado"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保存した知識に質問"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "저장한 지식에 질문하기"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "向已保存的知识提问"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "向已儲存的知識提問"
           }
         }
       }
@@ -25373,7 +24901,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「アクション追加」→ 検索で「Knowledge Base」→「Knowledge Baseに保存」を選択。URL を「Chrome の現在の URL」に設定します。"
+            "value" : "「アクション追加」→ 検索で「まとメモ」→「まとメモに保存」を選択。URL を「Chrome の現在の URL」に設定します。"
           }
         },
         "ko" : {
@@ -26768,7 +26296,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Safari で開いた全ページを自動でKnowledge Baseに保存します。下の遅延設定で「ページを開いてから何秒後に保存するか」を選択。すでに保存済みのページは重複保存されません。"
+            "value" : "Safari で開いた全ページを自動でまとメモに保存します。下の遅延設定で「ページを開いてから何秒後に保存するか」を選択。すでに保存済みのページは重複保存されません。"
           }
         },
         "ko" : {
@@ -26956,7 +26484,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Safari で開いたすべてのページがKnowledge Baseに自動保存されます。プライバシー保護のため、Cookie 同意画面 / 検索結果 / ログイン画面などは除外されます。後でいつでも OFF にできます。"
+            "value" : "Safari で開いたすべてのページがまとメモに自動保存されます。プライバシー保護のため、Cookie 同意画面 / 検索結果 / ログイン画面などは除外されます。後でいつでも OFF にできます。"
           }
         },
         "ko" : {
@@ -27285,7 +26813,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Safari でページを開いた時に自動でKnowledge Baseに保存できます"
+            "value" : "Safari でページを開いた時に自動でまとメモに保存できます"
           }
         },
         "ko" : {
@@ -27520,7 +27048,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「Knowledge Base」拡張機能を ON にし、すべての Web サイトに対して許可してください"
+            "value" : "「まとメモ」拡張機能を ON にし、すべての Web サイトに対して許可してください"
           }
         },
         "ko" : {
@@ -27567,7 +27095,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Knowledge Base拡張機能を ON にする"
+            "value" : "まとメモ拡張機能を ON にする"
           }
         },
         "ko" : {
@@ -27614,7 +27142,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下のトグルで自動保存を ON にすると、Safari で開いたページが自動で保存されます。OFF の場合はツールバーのKnowledge Baseアイコンタップで保存します。"
+            "value" : "下のトグルで自動保存を ON にすると、Safari で開いたページが自動で保存されます。OFF の場合はツールバーのまとメモアイコンタップで保存します。"
           }
         },
         "ko" : {
@@ -28269,7 +27797,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "英語記事を保存した時に、Knowledge Baseは iOS の翻訳機能を使って日本語に翻訳してから知識を抽出します。初回利用時は英語と日本語の翻訳モデルを iOS Settings からダウンロードする必要があります。"
+            "value" : "英語記事を保存した時に、まとメモは iOS の翻訳機能を使って日本語に翻訳してから知識を抽出します。初回利用時は英語と日本語の翻訳モデルを iOS Settings からダウンロードする必要があります。"
           }
         },
         "ko" : {
@@ -35616,37 +35144,43 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verwandte Konzepte (%lld)"
+            "value" : "Verwandte Themen (%lld)"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Related Concepts (%lld)"
+            "value" : "Related Topics (%lld)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Conceptos relacionados (%lld)"
+            "value" : "Temas relacionados (%lld)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "関連するトピック (%lld)"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "관련 개념 (%lld)"
+            "value" : "관련 주제 (%lld)"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "相关概念 (%lld)"
+            "value" : "相关主题 (%lld)"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "相關概念 (%lld)"
+            "value" : "相關主題 (%lld)"
           }
         }
       }
@@ -36204,6 +35738,1557 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "深入了解「%@」"
+          }
+        }
+      }
+    },
+    "sansui.card.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meine Tuschelandschaft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Ink Landscape"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi paisaje de tinta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "わたしの山水"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나의 산수화"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的山水"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的山水"
+          }
+        }
+      }
+    },
+    "sansui.card.subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je öfter du dich erinnerst, desto kräftiger wird der Berg"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The more you recall a topic, the deeper its mountain is inked"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuanto más recuerdas un tema, más intensa es la tinta de su montaña"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "思い出せたトピックほど、山の墨が濃くなります"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "떠올린 주제일수록 산의 먹빛이 짙어집니다"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "越能想起的主题，山的墨色越浓"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "越能想起的主題，山的墨色越濃"
+          }
+        }
+      }
+    },
+    "sansui.card.sample" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das sind Beispielberge. Sichere Artikel, dann erscheinen deine eigenen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These are sample mountains. Save articles and your own will appear"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son montañas de ejemplo. Guarda artículos y aparecerán las tuyas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いまは見本の山です。記事を保存すると、あなたの山が現れます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은 예시 산입니다. 기사를 저장하면 나만의 산이 나타납니다"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "现在是示例的山。保存文章后，你自己的山就会出现"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在是範例的山。儲存文章後，你自己的山就會出現"
+          }
+        }
+      }
+    },
+    "sansui.card.play" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 Fragen spielen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play 3 questions"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jugar 3 preguntas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3問あそぶ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3문제 풀기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩3道题"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩3題"
+          }
+        }
+      }
+    },
+    "sansui.menu.removeSample" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispiele ausblenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide samples"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar ejemplos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見本を消す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예시 숨기기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏示例"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隱藏範例"
+          }
+        }
+      }
+    },
+    "sansui.type.cloze" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was gehört in die Lücke?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What fills the blank?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué va en el hueco?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空いたところに入ることばは？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빈칸에 들어갈 말은?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空白处是什么词？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空白處是什麼詞？"
+          }
+        }
+      }
+    },
+    "sansui.type.article" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus welchem Artikel stammt das?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which article is this from?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿De qué artículo es?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どの記事の話？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어느 기사 이야기일까요?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出自哪篇文章？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出自哪篇文章？"
+          }
+        }
+      }
+    },
+    "sansui.type.topic" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu welchem Berg gehört das?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which mountain does this belong to?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿A qué montaña pertenece?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どの山の話？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어느 산의 이야기일까요?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "属于哪座山？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屬於哪座山？"
+          }
+        }
+      }
+    },
+    "sansui.result.rose" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Berg „%@“ ist kräftiger geworden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The ink on “%@” grew deeper"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La montaña «%@» tiene más tinta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」の山が濃くなりました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘%@’ 산이 짙어졌습니다"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”的山变浓了"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」的山變濃了"
+          }
+        }
+      }
+    },
+    "sansui.result.kept" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtig. Erinnerst du dich an einem anderen Tag, wird „%@“ kräftiger"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correct. Recall it again another day and “%@” will deepen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correcto. Si lo recuerdas otro día, «%@» ganará más tinta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正解です。日をおいて思い出すと「%@」がまた濃くなります"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정답입니다. 며칠 뒤 다시 떠올리면 ‘%@’ 산이 더 짙어집니다"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "答对了。隔天再想起来，“%@”会更浓"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "答對了。隔天再想起來，「%@」會更濃"
+          }
+        }
+      }
+    },
+    "sansui.result.maxed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtig. „%@“ ist fertig gemalt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correct. “%@” is fully painted"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correcto. «%@» ya está terminada"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正解です。「%@」の山は描き上がっています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정답입니다. ‘%@’ 산은 완성되었습니다"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "答对了。“%@”的山已经画成"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "答對了。「%@」的山已經畫成"
+          }
+        }
+      }
+    },
+    "sansui.result.missed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Berg bleibt, wie er ist. Schau in die Quelle und versuch es ein andermal"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your mountain stays as it is. Take a look at the source and try another time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu montaña sigue igual. Mira la fuente e inténtalo otro día"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "山はそのままです。もとの話を見て、また今度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "산은 그대로입니다. 원래 내용을 보고 다음에 또 만나요"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "山不会变淡。看看原文，下次再来"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "山不會變淡。看看原文，下次再來"
+          }
+        }
+      }
+    },
+    "sansui.next" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Frage"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next question"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente pregunta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次の問題"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 문제"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一题"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一題"
+          }
+        }
+      }
+    },
+    "sansui.seeResult" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ergebnis ansehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See result"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver resultado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果を見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결과 보기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看结果"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看結果"
+          }
+        }
+      }
+    },
+    "sansui.finish" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "おわる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마치기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "结束"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結束"
+          }
+        }
+      }
+    },
+    "sansui.again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch 3 Fragen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play 3 more"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jugar 3 más"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう3問あそぶ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3문제 더 풀기"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再玩3道题"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再玩3題"
+          }
+        }
+      }
+    },
+    "sansui.done.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnert: %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recalled: %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordadas: %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "思い出せた数：%lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "떠올린 개수: %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "想起来的数量：%lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "想起來的數量：%lld"
+          }
+        }
+      }
+    },
+    "sansui.done.zero" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etwas für das nächste Mal"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something to look forward to next time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quedan para la próxima"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次に会うときの楽しみに"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음에 만날 즐거움으로"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "留待下次再见"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "留待下次再見"
+          }
+        }
+      }
+    },
+    "sansui.done.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komm jederzeit wieder. Deine Berge verblassen nie"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come back any time. Your mountains never fade"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuelve cuando quieras. Tus montañas nunca se desvanecen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "続きはいつでも。間が空いても、山は薄くなりません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "언제든 이어서 하세요. 시간이 지나도 산은 옅어지지 않습니다"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "随时可以继续。隔多久，山都不会变淡"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隨時可以繼續。隔多久，山都不會變淡"
+          }
+        }
+      }
+    },
+    "sansui.empty" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichere Artikel aus verschiedenen Bereichen, um mit deinem Wissen zu spielen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save articles on a few different subjects to play with your own knowledge"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda artículos de varios temas distintos para jugar con tu conocimiento"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分野の違う記事をいくつか保存すると、あなたの知識で遊べます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서로 다른 분야의 기사를 몇 개 저장하면 내 지식으로 놀 수 있습니다"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存几篇不同领域的文章，就能用你的知识来玩"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存幾篇不同領域的文章，就能用你的知識來玩"
+          }
+        }
+      }
+    },
+    "sansui.a11y.level" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, Stufe %2$lld von 5"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, ink level %2$lld of 5"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, tinta %2$lld de 5"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、濃さ %2$lld / 5"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, 짙기 %2$lld / 5"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，墨色 %2$lld / 5"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，墨色 %2$lld / 5"
+          }
+        }
+      }
+    },
+    "sansui.a11y.correct" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correct"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correcto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正解"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정답"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正确"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正確"
+          }
+        }
+      }
+    },
+    "sansui.a11y.wrong" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falsch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incorrect"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incorrecto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不正解"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오답"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "错误"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錯誤"
+          }
+        }
+      }
+    },
+    "sansui.share.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bild teilen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share picture"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir imagen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "絵を共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그림 공유"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享画作"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享畫作"
+          }
+        }
+      }
+    },
+    "sansui.share.names" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berge mit Namen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mountains to label"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montañas con nombre"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前を入れる山"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름을 넣을 산"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示名称的山"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示名稱的山"
+          }
+        }
+      }
+    },
+    "sansui.share.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur ausgewählte Berge erhalten einen Namen. Das Bild entsteht auf deinem Gerät."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only the mountains you choose are labeled. The image is made on your device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo llevan nombre las montañas que elijas. La imagen se crea en tu dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前は、選んだ山だけ絵に入ります。画像は端末の中で作られます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 산에만 이름이 들어갑니다. 이미지는 기기 안에서 만들어집니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有选中的山会显示名称。图片在你的设备上生成。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有選取的山會顯示名稱。圖片在你的裝置上產生。"
+          }
+        }
+      }
+    },
+    "sansui.share.caption" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemalt mit Knowledge Base"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Painted with Knowledge Base"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pintado con Knowledge Base"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まとメモで描きました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Knowledge Base로 그렸습니다"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用 Knowledge Base 绘制"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用 Knowledge Base 繪製"
+          }
+        }
+      }
+    },
+    "onboarding.pick.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was interessiert dich?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What are you curious about?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué te interesa?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "気になるのは？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무엇이 궁금하세요?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你对什么感兴趣？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你對什麼感興趣？"
+          }
+        }
+      }
+    },
+    "onboarding.pick.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was du liest, wird zum Berg, und jedes Erinnern macht ihn kräftiger. Probier zuerst drei Beispielfragen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you read becomes a mountain, and recalling it deepens the ink. Try three sample questions first."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que lees se convierte en montaña y, al recordarlo, gana tinta. Prueba primero con tres preguntas de ejemplo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読んだことが山になり、思い出すほど濃くなります。まず見本で3問、遊んでみましょう。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "읽은 것이 산이 되고, 떠올릴수록 짙어집니다. 먼저 예시로 3문제를 풀어 보세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读过的内容会变成山，越能想起，墨色越浓。先用示例玩3道题吧。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讀過的內容會變成山，越能想起，墨色越濃。先用範例玩3題吧。"
+          }
+        }
+      }
+    },
+    "onboarding.save.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt mit deinen Artikeln"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now, with your own articles"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora, con tus artículos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次は、あなたの記事で"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이제 당신의 기사로"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接下来，用你自己的文章"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接下來，用你自己的文章"
+          }
+        }
+      }
+    },
+    "onboarding.save.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichere Artikel, die dich interessieren. Die KI sammelt Kernpunkte nach Themen und deine Berge erscheinen. Dafür brauchst du ein iPhone mit Apple Intelligence."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save articles that catch your eye. AI gathers the key points by topic and your own mountains appear. AI organizing needs an iPhone that supports Apple Intelligence."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda los artículos que te interesen: la IA reúne los puntos clave por tema y aparecen tus montañas. Para organizar con IA hace falta un iPhone compatible con Apple Intelligence."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "気になる記事を保存すると、AIがトピックごとに要点をまとめ、あなたの山が現れます。AIによる整理には、Apple Intelligence対応のiPhoneが必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "관심 있는 기사를 저장하면 AI가 주제별로 핵심을 정리하고 나만의 산이 나타납니다. AI 정리에는 Apple Intelligence를 지원하는 iPhone이 필요합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存感兴趣的文章，AI会按主题整理要点，你自己的山就会出现。AI整理需要支持Apple Intelligence的iPhone。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存感興趣的文章，AI會依主題整理要點，你自己的山就會出現。AI整理需要支援Apple Intelligence的iPhone。"
+          }
+        }
+      }
+    },
+    "sansui.menu.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optionen zur Landschaft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Landscape options"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opciones del paisaje"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "山水のメニュー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "산수화 메뉴"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "山水选项"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "山水選項"
+          }
+        }
+      }
+    },
+    "sansui.a11y.blank" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lücke"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "blank"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hueco"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空欄"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빈칸"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空白"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空白"
           }
         }
       }

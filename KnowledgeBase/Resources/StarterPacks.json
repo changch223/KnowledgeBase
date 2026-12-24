@@ -1,0 +1,772 @@
+{
+ "ja": [
+  {
+   "id": "sleep",
+   "name": "睡眠",
+   "items": [
+    {
+     "title": "入浴のタイミングと寝つき",
+     "insight": "入浴は、寝る1〜2時間前に済ませると寝つきを助けやすい",
+     "answer": "1〜2時間前",
+     "wrong": [
+      "直前",
+      "5〜6時間前"
+     ],
+     "note": "温まった体の熱が下がっていくころに、眠気が来やすくなります。"
+    },
+    {
+     "title": "起きる時刻をそろえる",
+     "insight": "起きる時刻を毎日そろえると、眠りのリズムが整いやすい",
+     "answer": "起きる時刻",
+     "wrong": [
+      "夕食の量",
+      "枕の高さ"
+     ],
+     "note": "休日も大きくずらさないことが、リズムを保つ近道です。"
+    },
+    {
+     "title": "午後のコーヒーと眠り",
+     "insight": "カフェインの作用は数時間続くので、午後遅くは控えめに",
+     "answer": "カフェイン",
+     "wrong": [
+      "食物繊維",
+      "ビタミンC"
+     ],
+     "note": "効き方には個人差があります。眠りが浅い日は、飲んだ時刻を見直してみましょう。"
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "お金",
+   "items": [
+    {
+     "title": "家計の見直しはどこから？",
+     "insight": "家計の見直しは、効果が続きやすい固定費から始める",
+     "answer": "固定費",
+     "wrong": [
+      "交際費",
+      "食費"
+     ],
+     "note": "通信費や保険、使っていない月額サービスは、一度見直すと効果が毎月続きます。"
+    },
+    {
+     "title": "先に分ける貯金",
+     "insight": "貯金は、残ったお金ではなく給料が入った日に先に分ける",
+     "answer": "給料が入った日",
+     "wrong": [
+      "お金が余った日",
+      "年末"
+     ],
+     "note": "先に分けておくと、残りで暮らす形が自然にできます。"
+    },
+    {
+     "title": "72の法則",
+     "insight": "「72÷金利(%)」で、お金が2倍になるおよその年数がわかる",
+     "answer": "72",
+     "wrong": [
+      "50",
+      "100"
+     ],
+     "note": "年3%の複利なら、72÷3で約24年。目安を知るための簡単な計算です。"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "AIの使い方",
+   "items": [
+    {
+     "title": "例を1つ添える",
+     "insight": "AIへの頼みごとに例を1つ添えると、答えの形がそろいやすい",
+     "answer": "例",
+     "wrong": [
+      "絵文字",
+      "締め切り"
+     ],
+     "note": "ほしい形を言葉で説明するより、見本を1つ見せるほうが伝わりやすいことがあります。"
+    },
+    {
+     "title": "AIの答えを確かめる",
+     "insight": "AIはもっともらしい誤りも書くので、大事なことは出典で確かめる",
+     "answer": "出典",
+     "wrong": [
+      "文字数",
+      "口調"
+     ],
+     "note": "数字や人名、日付は特に、元の資料を見て確かめると安心です。"
+    },
+    {
+     "title": "目的から伝える",
+     "insight": "AIには目的を先に伝えると、答えがずれにくい",
+     "answer": "目的",
+     "wrong": [
+      "時刻",
+      "感想"
+     ],
+     "note": "「何のために使うか」がわかると、必要な内容と不要な内容を分けやすくなります。"
+    }
+   ]
+  }
+ ],
+ "en": [
+  {
+   "id": "sleep",
+   "name": "Sleep",
+   "items": [
+    {
+     "title": "When to take a bath",
+     "insight": "A warm bath 1–2 hours before bed can help you fall asleep",
+     "answer": "1–2 hours",
+     "wrong": [
+      "5 minutes",
+      "6 hours"
+     ],
+     "note": "Sleepiness tends to come as your body cools back down."
+    },
+    {
+     "title": "Keep one wake-up time",
+     "insight": "A steady wake-up time helps keep your sleep rhythm on track",
+     "answer": "wake-up time",
+     "wrong": [
+      "dinner size",
+      "pillow height"
+     ],
+     "note": "Try not to shift it much on days off."
+    },
+    {
+     "title": "Afternoon coffee and sleep",
+     "insight": "The effects of caffeine last for hours, so go easy in the late afternoon",
+     "answer": "caffeine",
+     "wrong": [
+      "dietary fiber",
+      "vitamin C"
+     ],
+     "note": "People react differently. After a restless night, check when you had your last cup."
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Money",
+   "items": [
+    {
+     "title": "Where to start with a budget",
+     "insight": "Start a budget review with fixed costs, where savings keep repeating",
+     "answer": "fixed costs",
+     "wrong": [
+      "gifts",
+      "snacks"
+     ],
+     "note": "Phone plans, insurance and unused subscriptions: fix them once and save every month."
+    },
+    {
+     "title": "Save first",
+     "insight": "Set savings aside on payday, not from whatever is left over",
+     "answer": "on payday",
+     "wrong": [
+      "once money is left over",
+      "at year-end"
+     ],
+     "note": "Once it is set aside, living on the rest becomes the default."
+    },
+    {
+     "title": "The rule of 72",
+     "insight": "72 ÷ interest rate (%) roughly gives the years for money to double",
+     "answer": "72",
+     "wrong": [
+      "50",
+      "100"
+     ],
+     "note": "At 3% compound interest, 72 ÷ 3 is about 24 years. It is only a quick estimate."
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "Using AI",
+   "items": [
+    {
+     "title": "Add one example",
+     "insight": "Adding one example to a request makes AI answers more consistent",
+     "answer": "example",
+     "wrong": [
+      "emoji",
+      "deadline"
+     ],
+     "note": "Showing one sample is often clearer than describing the format you want."
+    },
+    {
+     "title": "Check what AI tells you",
+     "insight": "AI can write convincing mistakes, so check what matters against the source",
+     "answer": "source",
+     "wrong": [
+      "word count",
+      "tone"
+     ],
+     "note": "Numbers, names and dates are especially worth checking."
+    },
+    {
+     "title": "Lead with the goal",
+     "insight": "Tell AI your goal first and the answer is less likely to drift",
+     "answer": "goal",
+     "wrong": [
+      "clock time",
+      "mood"
+     ],
+     "note": "Knowing what it is for helps separate what belongs from what does not."
+    }
+   ]
+  }
+ ],
+ "zh-Hans": [
+  {
+   "id": "sleep",
+   "name": "睡眠",
+   "items": [
+    {
+     "title": "什么时候泡澡",
+     "insight": "睡前1～2小时泡个热水澡，有助于入睡",
+     "answer": "1～2小时",
+     "wrong": [
+      "5分钟",
+      "6小时"
+     ],
+     "note": "身体的热量慢慢散去时，更容易有睡意。"
+    },
+    {
+     "title": "固定起床时间",
+     "insight": "每天固定起床时间，睡眠节律更容易稳定",
+     "answer": "起床时间",
+     "wrong": [
+      "晚餐分量",
+      "枕头高度"
+     ],
+     "note": "休息日也尽量不要相差太多。"
+    },
+    {
+     "title": "下午的咖啡与睡眠",
+     "insight": "咖啡因的作用会持续数小时，傍晚前后要少喝",
+     "answer": "咖啡因",
+     "wrong": [
+      "膳食纤维",
+      "维生素C"
+     ],
+     "note": "每个人的反应不同。睡不好的时候，可以回想一下最后一杯是几点喝的。"
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "理财",
+   "items": [
+    {
+     "title": "从哪里开始整理开支",
+     "insight": "整理开支先从固定支出开始，效果更持久",
+     "answer": "固定支出",
+     "wrong": [
+      "人情往来",
+      "零食"
+     ],
+     "note": "话费、保险和不用的订阅，调整一次，每个月都能省下来。"
+    },
+    {
+     "title": "先存再花",
+     "insight": "存钱要在发工资当天先留出来，而不是等有剩余",
+     "answer": "发工资当天",
+     "wrong": [
+      "花完之后",
+      "年底"
+     ],
+     "note": "先留出来，自然就会用剩下的钱安排生活。"
+    },
+    {
+     "title": "72法则",
+     "insight": "“72÷利率(%)”大约就是本金翻倍所需的年数",
+     "answer": "72",
+     "wrong": [
+      "50",
+      "100"
+     ],
+     "note": "年利率3%复利时，72÷3约为24年。这只是快速估算。"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "使用AI",
+   "items": [
+    {
+     "title": "附上一个例子",
+     "insight": "向AI提要求时附上一个例子，回答的格式更稳定",
+     "answer": "例子",
+     "wrong": [
+      "表情",
+      "截止日期"
+     ],
+     "note": "给出一个样本，往往比用文字描述格式更清楚。"
+    },
+    {
+     "title": "核对AI的回答",
+     "insight": "AI也会写出看似合理的错误，重要内容要对照出处",
+     "answer": "出处",
+     "wrong": [
+      "字数",
+      "语气"
+     ],
+     "note": "数字、人名和日期尤其值得核对。"
+    },
+    {
+     "title": "先说目的",
+     "insight": "先告诉AI你的目的，回答更不容易跑题",
+     "answer": "目的",
+     "wrong": [
+      "时刻",
+      "心情"
+     ],
+     "note": "知道用来做什么，才分得清哪些内容需要。"
+    }
+   ]
+  }
+ ],
+ "zh-Hant": [
+  {
+   "id": "sleep",
+   "name": "睡眠",
+   "items": [
+    {
+     "title": "什麼時候泡澡",
+     "insight": "睡前1～2小時泡個熱水澡，有助於入睡",
+     "answer": "1～2小時",
+     "wrong": [
+      "5分鐘",
+      "6小時"
+     ],
+     "note": "身體的熱度慢慢散去時，比較容易有睡意。"
+    },
+    {
+     "title": "固定起床時間",
+     "insight": "每天固定起床時間，睡眠節律比較容易穩定",
+     "answer": "起床時間",
+     "wrong": [
+      "晚餐份量",
+      "枕頭高度"
+     ],
+     "note": "休假日也盡量不要差太多。"
+    },
+    {
+     "title": "下午的咖啡與睡眠",
+     "insight": "咖啡因的作用會持續數小時，傍晚前後要少喝",
+     "answer": "咖啡因",
+     "wrong": [
+      "膳食纖維",
+      "維生素C"
+     ],
+     "note": "每個人的反應不同。睡不好的時候，可以回想最後一杯是幾點喝的。"
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "理財",
+   "items": [
+    {
+     "title": "從哪裡開始整理開支",
+     "insight": "整理開支先從固定支出開始，效果更持久",
+     "answer": "固定支出",
+     "wrong": [
+      "人情往來",
+      "零食"
+     ],
+     "note": "電話費、保險和沒在用的訂閱，調整一次，每個月都能省下來。"
+    },
+    {
+     "title": "先存再花",
+     "insight": "存錢要在發薪日當天先留出來，而不是等有剩",
+     "answer": "發薪日當天",
+     "wrong": [
+      "花完之後",
+      "年底"
+     ],
+     "note": "先留出來，自然就會用剩下的錢安排生活。"
+    },
+    {
+     "title": "72法則",
+     "insight": "「72÷利率(%)」大約就是本金翻倍所需的年數",
+     "answer": "72",
+     "wrong": [
+      "50",
+      "100"
+     ],
+     "note": "年利率3%複利時，72÷3約為24年。這只是快速估算。"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "使用AI",
+   "items": [
+    {
+     "title": "附上一個例子",
+     "insight": "向AI提出要求時附上一個例子，回答的格式更穩定",
+     "answer": "例子",
+     "wrong": [
+      "表情符號",
+      "截止日期"
+     ],
+     "note": "給一個範本，往往比用文字描述格式更清楚。"
+    },
+    {
+     "title": "核對AI的回答",
+     "insight": "AI也會寫出看似合理的錯誤，重要內容要對照出處",
+     "answer": "出處",
+     "wrong": [
+      "字數",
+      "語氣"
+     ],
+     "note": "數字、人名和日期尤其值得核對。"
+    },
+    {
+     "title": "先說目的",
+     "insight": "先告訴AI你的目的，回答比較不會離題",
+     "answer": "目的",
+     "wrong": [
+      "時刻",
+      "心情"
+     ],
+     "note": "知道用來做什麼，才分得清哪些內容需要。"
+    }
+   ]
+  }
+ ],
+ "ko": [
+  {
+   "id": "sleep",
+   "name": "수면",
+   "items": [
+    {
+     "title": "목욕은 언제가 좋을까",
+     "insight": "잠들기 1~2시간 전의 따뜻한 목욕은 잠드는 데 도움이 되기 쉽다",
+     "answer": "1~2시간",
+     "wrong": [
+      "5분",
+      "6시간"
+     ],
+     "note": "따뜻해진 몸의 열이 내려갈 무렵 졸음이 오기 쉽습니다."
+    },
+    {
+     "title": "일어나는 시간 맞추기",
+     "insight": "매일 기상 시간을 맞추면 수면 리듬이 안정되기 쉽다",
+     "answer": "기상 시간",
+     "wrong": [
+      "저녁 식사량",
+      "베개 높이"
+     ],
+     "note": "쉬는 날에도 크게 어긋나지 않는 것이 좋습니다."
+    },
+    {
+     "title": "오후의 커피와 잠",
+     "insight": "카페인의 작용은 몇 시간 이어지므로 늦은 오후에는 줄인다",
+     "answer": "카페인",
+     "wrong": [
+      "식이섬유",
+      "비타민 C"
+     ],
+     "note": "사람마다 다릅니다. 잠을 설친 날에는 마지막 한 잔의 시간을 떠올려 보세요."
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "돈 관리",
+   "items": [
+    {
+     "title": "가계부는 어디부터",
+     "insight": "지출 점검은 효과가 오래가는 고정비부터 시작한다",
+     "answer": "고정비",
+     "wrong": [
+      "경조사비",
+      "간식비"
+     ],
+     "note": "통신비, 보험, 쓰지 않는 구독은 한 번 정리하면 매달 효과가 이어집니다."
+    },
+    {
+     "title": "먼저 떼어 두는 저축",
+     "insight": "저축은 남은 돈이 아니라 월급날에 먼저 떼어 둔다",
+     "answer": "월급날",
+     "wrong": [
+      "돈이 남은 날",
+      "연말"
+     ],
+     "note": "먼저 떼어 두면 남은 돈으로 생활하는 습관이 자연스럽게 생깁니다."
+    },
+    {
+     "title": "72의 법칙",
+     "insight": "‘72 ÷ 금리(%)’로 돈이 두 배가 되는 대략의 햇수를 알 수 있다",
+     "answer": "72",
+     "wrong": [
+      "50",
+      "100"
+     ],
+     "note": "연 3% 복리라면 72 ÷ 3, 약 24년입니다. 어림잡는 계산입니다."
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "AI 활용",
+   "items": [
+    {
+     "title": "예시 하나 더하기",
+     "insight": "AI에게 부탁할 때 예시 하나를 더하면 답의 형식이 일정해진다",
+     "answer": "예시",
+     "wrong": [
+      "이모티콘",
+      "마감일"
+     ],
+     "note": "원하는 형식을 설명하기보다 본보기를 하나 보여 주는 편이 잘 전해질 때가 많습니다."
+    },
+    {
+     "title": "AI의 답 확인하기",
+     "insight": "AI는 그럴듯한 오류도 쓰므로 중요한 내용은 출처로 확인한다",
+     "answer": "출처",
+     "wrong": [
+      "글자 수",
+      "말투"
+     ],
+     "note": "숫자, 이름, 날짜는 특히 확인해 볼 만합니다."
+    },
+    {
+     "title": "목적부터 말하기",
+     "insight": "AI에게 목적을 먼저 말하면 답이 덜 어긋난다",
+     "answer": "목적",
+     "wrong": [
+      "시각",
+      "기분"
+     ],
+     "note": "무엇에 쓰는지 알면 필요한 내용을 가려내기 쉽습니다."
+    }
+   ]
+  }
+ ],
+ "es": [
+  {
+   "id": "sleep",
+   "name": "Sueño",
+   "items": [
+    {
+     "title": "Cuándo darse un baño",
+     "insight": "Un baño caliente 1 o 2 horas antes de acostarse ayuda a conciliar el sueño",
+     "answer": "1 o 2 horas",
+     "wrong": [
+      "5 minutos",
+      "6 horas"
+     ],
+     "note": "El sueño suele llegar cuando el cuerpo vuelve a enfriarse."
+    },
+    {
+     "title": "Levantarse a la misma hora",
+     "insight": "Mantener fija la hora de levantarse ayuda a regular el sueño",
+     "answer": "hora de levantarse",
+     "wrong": [
+      "cantidad de la cena",
+      "altura de la almohada"
+     ],
+     "note": "Intenta no cambiarla mucho los días libres."
+    },
+    {
+     "title": "El café de la tarde",
+     "insight": "El efecto de la cafeína dura horas: mejor poca al final de la tarde",
+     "answer": "cafeína",
+     "wrong": [
+      "fibra",
+      "vitamina C"
+     ],
+     "note": "Cada persona reacciona distinto. Si duermes mal, revisa a qué hora fue la última taza."
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Dinero",
+   "items": [
+    {
+     "title": "Por dónde empezar",
+     "insight": "Revisa primero los gastos fijos: el ahorro se repite cada mes",
+     "answer": "gastos fijos",
+     "wrong": [
+      "regalos",
+      "aperitivos"
+     ],
+     "note": "Teléfono, seguros y suscripciones sin usar: se ajustan una vez y se nota todos los meses."
+    },
+    {
+     "title": "Ahorrar primero",
+     "insight": "Aparta el ahorro el día de cobro, no con lo que sobre",
+     "answer": "el día de cobro",
+     "wrong": [
+      "cuando sobre dinero",
+      "a fin de año"
+     ],
+     "note": "Si lo apartas antes, vivir con el resto se vuelve natural."
+    },
+    {
+     "title": "La regla del 72",
+     "insight": "72 ÷ interés (%) da los años aproximados para duplicar el dinero",
+     "answer": "72",
+     "wrong": [
+      "50",
+      "100"
+     ],
+     "note": "Al 3 % de interés compuesto, 72 ÷ 3 son unos 24 años. Es solo una estimación rápida."
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "Usar la IA",
+   "items": [
+    {
+     "title": "Añade un ejemplo",
+     "insight": "Añadir un ejemplo a la petición hace más uniformes las respuestas de la IA",
+     "answer": "ejemplo",
+     "wrong": [
+      "emoji",
+      "plazo"
+     ],
+     "note": "Mostrar una muestra suele ser más claro que describir el formato."
+    },
+    {
+     "title": "Comprueba lo que dice la IA",
+     "insight": "La IA comete errores convincentes: contrasta lo importante con la fuente",
+     "answer": "fuente",
+     "wrong": [
+      "extensión",
+      "cortesía"
+     ],
+     "note": "Conviene comprobar sobre todo cifras, nombres y fechas."
+    },
+    {
+     "title": "Empieza por el objetivo",
+     "insight": "Si cuentas primero tu objetivo, la respuesta de la IA se desvía menos",
+     "answer": "objetivo",
+     "wrong": [
+      "horario",
+      "estado de ánimo"
+     ],
+     "note": "Saber para qué sirve ayuda a separar lo necesario de lo que sobra."
+    }
+   ]
+  }
+ ],
+ "de": [
+  {
+   "id": "sleep",
+   "name": "Schlaf",
+   "items": [
+    {
+     "title": "Wann baden?",
+     "insight": "Ein warmes Bad 1–2 Stunden vor dem Zubettgehen kann beim Einschlafen helfen",
+     "answer": "1–2 Stunden",
+     "wrong": [
+      "5 Minuten",
+      "6 Stunden"
+     ],
+     "note": "Müde wird man oft dann, wenn der Körper wieder abkühlt."
+    },
+    {
+     "title": "Immer zur gleichen Zeit aufstehen",
+     "insight": "Eine feste Aufstehzeit hilft, den Schlafrhythmus stabil zu halten",
+     "answer": "Aufstehzeit",
+     "wrong": [
+      "Zimmerfarbe",
+      "Kissenhöhe"
+     ],
+     "note": "Auch an freien Tagen möglichst wenig verschieben."
+    },
+    {
+     "title": "Kaffee am Nachmittag",
+     "insight": "Die Wirkung von Koffein hält Stunden an, also am späten Nachmittag sparsam sein",
+     "answer": "Koffein",
+     "wrong": [
+      "Ballaststoffen",
+      "Vitamin C"
+     ],
+     "note": "Menschen reagieren verschieden. Nach unruhigen Nächten lohnt der Blick auf die letzte Tasse."
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Geld",
+   "items": [
+    {
+     "title": "Womit anfangen?",
+     "insight": "Prüfe zuerst die Fixkosten, denn dort wirkt das Sparen jeden Monat",
+     "answer": "Fixkosten",
+     "wrong": [
+      "Geschenke",
+      "Snacks"
+     ],
+     "note": "Handyvertrag, Versicherungen, ungenutzte Abos: einmal anpassen, jeden Monat sparen."
+    },
+    {
+     "title": "Zuerst sparen",
+     "insight": "Lege Erspartes am Zahltag zurück, nicht erst vom Rest",
+     "answer": "am Zahltag",
+     "wrong": [
+      "wenn Geld übrig ist",
+      "am Jahresende"
+     ],
+     "note": "Was schon beiseiteliegt, fehlt im Alltag weniger."
+    },
+    {
+     "title": "Die 72er-Regel",
+     "insight": "72 ÷ Zinssatz (%) ergibt grob die Jahre, bis sich Geld verdoppelt",
+     "answer": "72",
+     "wrong": [
+      "50",
+      "100"
+     ],
+     "note": "Bei 3 % Zinseszins sind das 72 ÷ 3, also etwa 24 Jahre. Nur eine schnelle Schätzung."
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "KI nutzen",
+   "items": [
+    {
+     "title": "Ein Beispiel mitgeben",
+     "insight": "Ein Beispiel in der Anfrage macht KI-Antworten einheitlicher",
+     "answer": "Beispiel",
+     "wrong": [
+      "Emoji",
+      "Termin"
+     ],
+     "note": "Ein Muster ist oft klarer als eine Beschreibung des Formats."
+    },
+    {
+     "title": "KI-Antworten prüfen",
+     "insight": "KI schreibt auch überzeugende Fehler, prüfe Wichtiges anhand der Quelle",
+     "answer": "Quelle",
+     "wrong": [
+      "Wortzahl",
+      "Tonlage"
+     ],
+     "note": "Vor allem Zahlen, Namen und Daten sind eine Prüfung wert."
+    },
+    {
+     "title": "Mit dem Ziel beginnen",
+     "insight": "Nennst du der KI zuerst dein Ziel, schweift die Antwort seltener ab",
+     "answer": "Ziel",
+     "wrong": [
+      "Alter",
+      "Befinden"
+     ],
+     "note": "Wer weiß, wofür etwas ist, trennt Nötiges leichter von Unnötigem."
+    }
+   ]
+  }
+ ]
+}
