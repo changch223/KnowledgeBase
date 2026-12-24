@@ -27640,43 +27640,43 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das iPhone schränkt die KI-Nutzung vorübergehend ein. Das Ordnen wurde angehalten und läuft automatisch weiter, solange diese App geöffnet ist."
+            "value" : "Das iPhone schränkt die KI-Nutzung vorübergehend ein. Das Ordnen wurde angehalten. Tippen Sie nach kurzer Zeit erneut, um dort fortzufahren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone is temporarily limiting AI use, so organizing paused partway. It continues automatically while this app is open."
+            "value" : "iPhone is temporarily limiting AI use, so organizing paused partway. Wait a little, then tap again to continue where it stopped."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El iPhone está limitando temporalmente el uso de la IA, así que la organización se ha pausado. Continuará automáticamente mientras esta app esté abierta."
+            "value" : "El iPhone está limitando temporalmente el uso de la IA, así que la organización se ha pausado. Espera un poco y vuelve a pulsar para continuar donde se quedó."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone が AI の利用を一時的に制限しているため、途中で止めました。続きは、このアプリを開いている間に自動で進みます。"
+            "value" : "iPhone が AI の利用を一時的に制限しているため、途中で止めました。少し待ってからもう一度押すと、続きから進みます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone이 AI 사용을 일시적으로 제한하여 정리를 중간에 멈췄습니다. 이 앱을 열어 두면 자동으로 이어집니다."
+            "value" : "iPhone이 AI 사용을 일시적으로 제한하여 정리를 중간에 멈췄습니다. 잠시 후 다시 누르면 이어서 진행합니다."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone 暂时限制了 AI 的使用，整理已中途暂停。打开本 App 期间会自动继续。"
+            "value" : "iPhone 暂时限制了 AI 的使用，整理已中途暂停。稍等片刻后再点一次，即可从中断处继续。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone 暫時限制了 AI 的使用，整理已中途暫停。開啟本 App 期間會自動繼續。"
+            "value" : "iPhone 暫時限制了 AI 的使用，整理已中途暫停。稍候再點一次，即可從中斷處繼續。"
           }
         }
       }

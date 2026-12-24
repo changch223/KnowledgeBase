@@ -549,12 +549,7 @@ struct KnowledgeBaseApp: App {
             conceptSynthesisService: conceptSynthesisService,
             recoveryRunner: aiRecoveryRunner,
             isAIAvailable: { availability.isAvailable },
-            classifyRemainingTags: {
-                // 制限で未分類のまま残ったタグがあるときだけ、整理を 1 回ぶん進める。
-                let unclassified = FetchDescriptor<Tag>(predicate: #Predicate { $0.categoryRaw == nil })
-                guard ((try? context.fetchCount(unclassified)) ?? 0) > 0 else { return }
-                _ = await lintEngine.runBatch(maxTags: 15)
-            },
+            classifyRemainingTags: { await lintEngine.classifyUnclassifiedTags(max: 15) },
             isAppActive: { UIApplication.shared.applicationState == .active }
         )
         serviceContainer.aiResumeCoordinator = aiResumeCoordinator

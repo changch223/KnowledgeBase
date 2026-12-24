@@ -316,6 +316,8 @@ final class FoundationModelsConceptSynthesisService: ConceptSynthesisServiceProt
             do {
                 let prompt = Self.buildConceptHierarchyPrompt(article: article)
                 let hierarchy = try await session.generateConceptHierarchy(prompt: prompt)
+                // spec 111: 階層が取れたら控えから外す。続くまとめで制限されても isStale が残るので、階層は作り直さない。
+                pendingIngestStore.remove(article.id)
                 let broad = hierarchy.broadConcept.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard broad.count >= ConceptSynthesisCommon.minEntityNameLength else {
                     // AI が広い概念を出せなかった → 従来パスに degrade

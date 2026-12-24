@@ -458,4 +458,59 @@ struct UsageLimitResumeTests {
         #expect(page.summary == "良いまとめ")
         #expect(page.isStale)
     }
+
+    /// 未分類のタグだけに届き、「その他」と判定されても次の再開で分類し直さない。制限されたら未分類のまま残す。
+    @Test func classifiesOnlyUnclassifiedTagsOnce() async throws {
+        let context = try makeContext()
+        for i in 0..<20 { context.insert(Tag(name: "既存\(i)", categoryRaw: "その他")) }
+        let fresh = Tag(name: "新しい"), odd = Tag(name: "不明")
+        context.insert(fresh); context.insert(odd)
+        try context.save()
+        let classifier = CountingClassifier()
+        let engine = DefaultLintEngine(context: context, categoryClassifier: classifier, loopMarker: InMemoryLintLoopMarker())
+
+        classifier.limited = true
+        await engine.classifyUnclassifiedTags(max: 15)
+        #expect(classifier.names.count == 1)
+        #expect(fresh.categoryRaw == nil && odd.categoryRaw == nil)
+
+        classifier.limited = false; classifier.names = []
+        await engine.classifyUnclassifiedTags(max: 15)
+        await engine.classifyUnclassifiedTags(max: 15)
+        #expect(Set(classifier.names) == ["新しい", "不明"] && classifier.names.count == 2)
+        #expect(fresh.categoryRaw == "テクノロジー" && odd.categoryRaw == "その他")
+    }
+
+    /// 階層が保存できた記事は、続くまとめで制限されても階層からやり直さない。
+    @Test func savedHierarchyIsNotQueuedAgain() async throws {
+        let context = try makeContext()
+        let session = MockLanguageModelSession()
+        session.nextConceptHierarchyResult = .success(ConceptHierarchyOutput(broadConcept: "生成AI", specificConcepts: ["RAG"]))
+        session.nextConceptSynthesisResult = .failure(DeviceRateLimitError())
+        let pending = PendingConceptIngestStore(defaults: defaults())
+        let sut = FoundationModelsConceptSynthesisService(
+            session: session, availability: MockAvailabilityChecker(),
+            fallback: FallbackConceptSynthesisService(context: context), context: context, pendingIngestStore: pending
+        )
+        let target = article(context, chars: 270)
+        pending.add(target.id)
+        await sut.ingestArticle(target)
+        #expect(pending.ids.isEmpty)
+        #expect(try context.fetch(FetchDescriptor<ConceptPage>()).contains { $0.isStale })
+
+        session.nextConceptHierarchyResult = .failure(DeviceRateLimitError())
+        await sut.ingestArticle(target)
+        #expect(pending.ids == [target.id])
+    }
+}
+
+@MainActor
+private final class CountingClassifier: AutoCategoryClassifier {
+    var names: [String] = []
+    var limited = false
+    func classifyDetailed(tagName: String, context: String?, examples: [CategoryFewShot]) async -> CategoryClassification {
+        names.append(tagName)
+        if limited { return CategoryClassification(category: "その他", confidence: .low, isDeferred: true) }
+        return CategoryClassification(category: tagName == "新しい" ? "テクノロジー" : "その他", confidence: .high)
+    }
 }
