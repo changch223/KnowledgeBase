@@ -37,7 +37,7 @@ LOCALES = ["ja", "zh-Hans", "zh-Hant", "en", "ko", "es", "de"]
 # ScreenShot/ 直下 (ja 実機) にフォールバックする。
 SLIDE_LAYOUT = [
     ("01-sansui", "knowledge base.PNG", "right", 1010),
-    ("02-quiz", "sansui quiz.PNG", "right", 1900),
+    ("02-quiz", "sansui quiz.PNG", "right", 1490),
     ("03-wiki", "wiki page.PNG", "right", 2160),
     ("04-chat", "AI Chat.PNG", "right", 2150),
     ("05-save", "content page.PNG", "right", 1310),
