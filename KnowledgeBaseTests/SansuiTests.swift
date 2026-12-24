@@ -115,6 +115,20 @@ struct SansuiTests {
         #expect(SansuiQuiz.parse("A: 就寝90分前\nQ: 寝つきを助けるには、いつ入浴する？", insight: i) != nil)   // 順番は逆でもよい
     }
 
+    /// 人が書いた良い問いは、どの言語でも点検を通る (漢字の「什」「一」を数と取り違えない)。
+    @Test func humanWrittenQuestionsPassInEveryLanguage() {
+        for lang in PipelineLanguage.allCases {
+            for item in StarterPacks.packs(for: lang.rawValue).flatMap(\.items) {
+                #expect(SansuiQuiz.parse("A: \(item.answer)\nQ: \(item.question)", insight: item.insight) != nil, "\(lang) \(item.question)")
+                #expect(SansuiQuiz.parse("Q: \(item.question)", insight: item.insight, examples: [item.question]) == nil)
+            }
+        }
+        // 暴走した出力で固まらない
+        let t = Date.now
+        _ = SansuiQuiz.parse(String(repeating: "* ", count: 8000), insight: "起きる時刻をそろえる")
+        #expect(Date.now.timeIntervalSince(t) < 2)
+    }
+
     /// AI がどんな答えを書いても、見せるのは自分の要点。
     @Test func answerIsAlwaysTheKeyPointItself() {
         for (q, a, i) in [("How long before bed should you bathe?", "30 minutes", "A bath 90 minutes before bed helps you sleep"),

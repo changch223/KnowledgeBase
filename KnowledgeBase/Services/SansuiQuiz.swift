@@ -138,10 +138,11 @@ nonisolated enum SansuiQuiz {
 
     /// AI の出力から問いを読み取り、使えないものは捨てる。
     /// 画面に出す答えは要点そのもの。AI の書いた答えは使わないので、間違った答えを見せることはない。
-    static func parse(_ raw: String, insight: String) -> QuizFace? {
+    static func parse(_ raw: String, insight: String, examples: [String] = []) -> QuizFace? {
         // 見出しは言語によって訳されることがある
-        guard let rawQ = field(/(?:Question|Pregunta|Frage|問題|问题|問い|질문|문제|Q|P|F)/, in: raw) else { return nil }
+        guard let rawQ = field(/(?:Question|Pregunta|Frage|問題|问题|問い|질문|문제|Q|P|F)/, in: String(raw.prefix(1000))) else { return nil }
         let q = unquoted(rawQ)
+        guard !examples.contains(q) else { return nil }   // 例の写し
         guard (6...120).contains(q.count), q.contains(where: { "?？".contains($0) }),
               numbers(q).isSubset(of: numbers(insight)),   // 要点にない数を問いに書いていない
               askableCoverage.contains(coverage(of: insight, by: q)) else { return nil }
@@ -149,7 +150,7 @@ nonisolated enum SansuiQuiz {
     }
 
     /// 問いが要点のことばをどれだけ使っているか。少なすぎれば別の話、多すぎれば答えを言ってしまっている。
-    static let askableCoverage = 0.06...0.72
+    static let askableCoverage = 0.06...0.9
 
     /// 「見出し: 中身」の中身 (次の見出しか行末まで)。例を復唱してから答えることがあるので、最後のものを使う。
     private static func field(_ label: Regex<Substring>, in raw: String) -> String? {
@@ -179,10 +180,11 @@ nonisolated enum SansuiQuiz {
 
     // MARK: 共通
 
+    /// (`\d` は「什」「一」などの漢字にも一致するので [0-9] で書く)
     /// 小数・範囲・符号・% を保った数の集まり。「1〜2」と「12」、「1.5%」と「15%」を区別する。
     private static func numbers(_ s: String) -> Set<String> {
         let t = s.folding(options: .widthInsensitive, locale: nil)
-        return Set(t.matches(of: /[\-−]?\d+(?:[.,]\d+)*(?:\s?[~〜～–\-]\s?\d+(?:[.,]\d+)*)?\s?%?/).map {
+        return Set(t.matches(of: /[\-−]?[0-9]+(?:[.,][0-9]+)*(?:\s?[~〜～–\-]\s?[0-9]+(?:[.,][0-9]+)*)?\s?%?/).map {
             String($0.0).filter { !$0.isWhitespace }.replacing(/[~〜～–−]/, with: "-")
         })
     }
@@ -227,8 +229,8 @@ final class QuizFaceMaker {
     nonisolated static let maxStored = 200
     private static let key = "sansui.faces.v1"
 
-    /// face が nil = この要点からは作れなかった (しばらく試さない)。
-    private struct Entry: Codable { let key: String; let face: QuizFace?; let at: Date }
+    /// question が nil = この要点からは作れなかった (しばらく試さない)。
+    private struct Entry: Codable { let key: String; let question: String?; let at: Date }
     nonisolated static let retryAfter: TimeInterval = 7 * 86400
 
     private let session: LanguageModelSessionProtocol
@@ -270,7 +272,7 @@ final class QuizFaceMaker {
         if ScreenshotDemo.isEnabled { return DemoTexts.quizFace(for: insight.text, language: language) }
         #endif
         let k = key(insight)
-        return entries.first { $0.key == k }?.face
+        return entries.first { $0.key == k }?.question.map { QuizFace(question: $0, answer: insight.text) }
     }
 
     /// 待てば AI の問いができる見込みがあるか。
@@ -278,7 +280,7 @@ final class QuizFaceMaker {
         guard canGenerate else { return false }
         let k = key(insight)
         guard let e = entries.first(where: { $0.key == k }) else { return true }
-        return e.face == nil && now.timeIntervalSince(e.at) >= Self.retryAfter
+        return e.question == nil && now.timeIntervalSince(e.at) >= Self.retryAfter
     }
 
     func make(_ item: QuizItem, now: Date = .now) async -> QuizFace? {
@@ -299,7 +301,8 @@ final class QuizFaceMaker {
         var face: QuizFace?
         for _ in 0..<2 where face == nil {   // 点検に落ちたら 1 回だけ作り直す
             do {
-                face = SansuiQuiz.parse(try await session.generateTutorReply(prompt: prompt), insight: item.insight.text)
+                face = SansuiQuiz.parse(try await session.generateTutorReply(prompt: prompt), insight: item.insight.text,
+                                        examples: examples.map(\.question))
             } catch {
                 // 混雑などの一時的な失敗は覚えない。内容や言語を理由に断られたものは覚える。
                 let reason = String(describing: error)
@@ -308,7 +311,7 @@ final class QuizFaceMaker {
             }
         }
         entries.removeAll { $0.key == k }
-        entries.append(Entry(key: k, face: face, at: now))
+        entries.append(Entry(key: k, question: face?.question, at: now))
         if entries.count > Self.maxStored { entries.removeFirst(entries.count - Self.maxStored) }
         save()
         return face
