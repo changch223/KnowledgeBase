@@ -34,6 +34,9 @@ For questions, bug reports, or feature requests, please open a GitHub Issue at t
 **Q. 広告は出ますか?**
 バージョン 2.2 以降、ホームに 1 枠だけ出ます。クイズ・記事の画面・AI への質問の画面には出ません。保存した記事やトピック、質問の内容が広告に使われることはありません。
 
+**Q. 感想や評価はどこから送れますか?**
+バージョン 2.3 以降は、設定 →「ご意見・ご感想」から、App Store での評価や、不具合・要望の連絡ができます。アプリの中で評価の画面が出ることもありますが、答えなくてもすべての機能を使えます。
+
 **Q. 記事の保存方法は?**
 Safari / Chrome / X などの共有メニューから「まとメモ」(日本語以外では「Knowledge Base」) を選ぶだけで保存できます。アプリ右上の ＋ から、URL を貼り付けたり、写真・PDF・音声を添付したりもできます。
 
@@ -57,6 +60,7 @@ Safari / Chrome / X などの共有メニューから「まとメモ」(日本�
 - **AI features don't work.** They require an iPhone that supports Apple Intelligence, with Apple Intelligence turned on (Settings → Apple Intelligence & Siri). The app shows a banner explaining why AI is unavailable and how to fix it, and resumes paused organizing automatically once AI is available. Saving, searching, browsing, and tag management work without it.
 - **Organizing a long article stops partway.** iOS may pause AI while you are in another app. In version 2.2 and later, organizing resumes from where it stopped when you return.
 - **Are there ads?** From version 2.2, one ad appears on the home screen, never in the quiz, articles, or AI answers. Your saved articles, topics, and questions are never used for ads.
+- **How do I send feedback or a review?** In version 2.3 and later, go to Settings → Feedback. The app may occasionally ask for a rating; every feature works whether or not you answer.
 - **What is "My Ink Landscape"?** Your topics become mountains, and recalling them in a three-question quiz deepens the ink. Answer in your head, swipe the mist away to check, then choose whether you remembered. Questions are made on your device from the key points in your saved articles. Mountains never fade; after the first time, a mountain deepens when you recall it again on another day. Hide the sample mountains from the card's "…" menu.
 - **Change the language the AI writes in:** Settings → Language → Generation Language (Japanese, English, Simplified Chinese, Traditional Chinese, Korean, Spanish, German). Restart the app after changing it.
 - **Delete data:** Delete items in the app, or delete the app to erase on-device data. iCloud data can be removed from iOS iCloud settings.

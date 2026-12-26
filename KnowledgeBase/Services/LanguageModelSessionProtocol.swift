@@ -357,6 +357,7 @@ enum AIUsageLimit {
 
     @MainActor static func note() {
         noteCount += 1
+        ReviewPrompt.shared.notePause()
         onLimit?()
     }
 

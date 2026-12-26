@@ -31,5 +31,6 @@ final class AppErrorReporter: AppErrorReporting {
 
     func report(_ error: Error, operation: String) {
         logger.error("user action failed [\(operation, privacy: .public)]: \(String(describing: error), privacy: .public)")
+        ReviewPrompt.shared.noteFailure()
     }
 }

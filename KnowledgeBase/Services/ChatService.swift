@@ -229,6 +229,7 @@ final class ChatService: ChatServiceProtocol {
             return try await session.generateAgentAction(prompt: prompt)
         } catch {
             logger.error("AgentAction generation failed: \(String(describing: error), privacy: .public)")
+            ReviewPrompt.shared.notePause()   // このあと通常の検索と回答に切り替わる
             return nil
         }
     }
@@ -456,7 +457,13 @@ final class ChatService: ChatServiceProtocol {
     /// Apple Intelligence で hedge 付き一般知識答えを生成 (search 結果ゼロ時の最善努力)。
     private func tryGenerateFallbackAnswer(question: String) async -> String? {
         let prompt = Self.buildFallbackPrompt(question: question)
-        return try? await session.generateTutorReply(prompt: prompt)
+        do {
+            return try await session.generateTutorReply(prompt: prompt)
+        } catch {
+            logger.error("Fallback answer generation failed: \(String(describing: error), privacy: .public)")
+            ReviewPrompt.shared.noteFailure()
+            return nil
+        }
     }
 
     /// spec 081 の一般知識回答 fallback 用 prompt。
@@ -637,6 +644,7 @@ final class ChatService: ChatServiceProtocol {
                 answer = try await self.session.generateChatAnswer(prompt: prompt)
             } catch {
                 logger.error("ChatAnswer generation failed: \(String(describing: error), privacy: .public)")
+                ReviewPrompt.shared.noteFailure()
                 // Foundation Models 失敗 → KeyFact 並べに fallback
                 return try persistAssistantFallback(in: session, articles: aboveThreshold.map { $0.article })
             }

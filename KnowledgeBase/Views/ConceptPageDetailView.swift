@@ -19,6 +19,7 @@ struct ConceptPageDetailView: View {
     @Bindable var conceptPage: ConceptPage
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(ServiceContainer.self) private var services
     @State private var showEditSheet: Bool = false
     /// 削除/merge で page が消えた瞬間に空配列になる reactive guard。
@@ -31,7 +32,8 @@ struct ConceptPageDetailView: View {
     @Query(filter: #Predicate<ConceptPage> { !$0.isHidden })
     private var hierarchyPages: [ConceptPage]
 
-    init(conceptPage: ConceptPage) {
+    init(conceptPage: ConceptPage, onRead: (() -> Void)? = nil) {
+        self.onRead = onRead
         self.conceptPage = conceptPage
         let id = conceptPage.id
         _liveMatches = Query(filter: #Predicate<ConceptPage> { $0.id == id })
@@ -98,6 +100,9 @@ struct ConceptPageDetailView: View {
     /// 表示判定は開いた瞬間のスナップショットで固定する (閉じるときだけ conceptPage に書き戻す)。
     @State private var baselineLastOpenedAt: Date?
     @State private var baselineSeenInsights: [String]?
+    /// spec 112: しばらく読んだことを、開いた側 (ホーム) に知らせる。
+    private let onRead: (() -> Void)?
+    private static let readingTime: Duration = .seconds(15)
 
     var body: some View {
         // page が削除/merge で消えた瞬間に短絡 → conceptPage プロパティ参照を一切させない (crash 防止)
@@ -194,6 +199,7 @@ struct ConceptPageDetailView: View {
                         }
                         Button(role: .destructive) {
                             conceptPage.isHidden = true
+                            ReviewPrompt.shared.noteFailure()   // 不満があって隠した直後にお願いしない
                             try? context.save()
                             dismiss()
                         } label: {
@@ -241,6 +247,11 @@ struct ConceptPageDetailView: View {
             }
         }
         .accessibilityIdentifier("conceptPageDetail_root")
+        .task(id: scenePhase) {   // ほかのアプリにいた時間は数えない
+            guard scenePhase == .active, let onRead, (try? await Task.sleep(for: Self.readingTime)) != nil,
+                  isAlive, !conceptPage.crossSourceInsights.isEmpty || !childPages.isEmpty else { return }
+            onRead()
+        }
         .onAppear {
             if baselineSeenInsights == nil {
                 baselineLastOpenedAt = conceptPage.lastOpenedAt

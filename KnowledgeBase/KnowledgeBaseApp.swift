@@ -202,6 +202,10 @@ struct KnowledgeBaseApp: App {
                     selectedTab = .search
                 }
             }
+            // spec 112: 使った日を数える (前面に来たときだけ。裏での起動は数えない)。
+            .onChange(of: scenePhase, initial: true) { _, newPhase in
+                if newPhase == .active { ReviewPrompt.shared.noteActive() }
+            }
             // アプリ復帰時に Apple Intelligence の利用可否を再チェック (解消/再発を取りこぼさない)。
             .onChange(of: scenePhase) { _, newPhase in
                 if newPhase == .active {

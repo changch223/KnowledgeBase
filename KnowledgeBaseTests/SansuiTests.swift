@@ -282,16 +282,6 @@ struct SansuiTests {
         #expect(try c.fetchCount(FetchDescriptor<ConceptPage>()) == 0)
     }
 
-    @Test func reviewIsAskedOnceAndOnlyForOwnFinishedMountain() {
-        let s = SansuiProgress(defaults: freshDefaults())
-        #expect(!s.shouldAskReview(after: .rose(from: 3, to: 4), topicID: "x"))
-        #expect(!s.shouldAskReview(after: .rose(from: 4, to: 5), topicID: "starter.ai"))
-        #expect(s.shouldAskReview(after: .rose(from: 4, to: 5), topicID: "x"))
-        #expect(s.shouldAskReview(after: .rose(from: 4, to: 5), topicID: "y"))   // まだ依頼していない
-        s.markReviewAsked()
-        #expect(!s.shouldAskReview(after: .rose(from: 4, to: 5), topicID: "y"))
-    }
-
     // MARK: 見本
 
     @Test func starterPacksArePlayableInEveryLanguage() throws {

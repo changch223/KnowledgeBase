@@ -47,7 +47,7 @@ struct SansuiShareSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("common.close") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     if let image {
-                        ShareLink(item: Image(uiImage: image), preview: SharePreview(Text("sansui.card.title"), image: Image(uiImage: image)))
+                        ShareLink(item: Image(uiImage: image), message: Text(verbatim: AppStoreLink.page.absoluteString), preview: SharePreview(Text("sansui.card.title"), image: Image(uiImage: image)))
                             .accessibilityIdentifier("sansui.share.send")
                     }
                 }
@@ -77,11 +77,23 @@ struct SansuiPoster: View {
                         .font(.system(size: 24, weight: .semibold, design: .serif))
                         .padding(22)
                 }
-            Text("sansui.share.caption")
-                .font(.system(size: 13))
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 22)
-                .padding(.vertical, 14)
+            HStack(spacing: 14) {
+                if let code = AppStoreLink.qrCode {
+                    Image(uiImage: code)
+                        .interpolation(.none)
+                        .resizable()
+                        .frame(width: 66, height: 66)
+                        .accessibilityHidden(true)
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("sansui.share.caption").font(.system(size: 13, weight: .semibold))
+                    Text("sansui.share.scan").font(.system(size: 11))
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 22)
+            .padding(.vertical, 12)
         }
         .foregroundStyle(Color(red: 26/255, green: 24/255, blue: 21/255))
         .background(Color(red: 247/255, green: 245/255, blue: 240/255))

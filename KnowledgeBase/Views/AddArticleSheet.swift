@@ -185,6 +185,9 @@ struct AddArticleSheet: View {
                     }
                 }
             }
+            .onChange(of: errorMessage) { _, message in
+                if message != nil { ReviewPrompt.shared.noteFailure() }
+            }
             .navigationTitle("addArticle.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

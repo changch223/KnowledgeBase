@@ -62,7 +62,6 @@ final class SansuiProgress {
     private func levelKey(_ id: String) -> String { "sansui.level.\(id)" }
     private func riseKey(_ id: String) -> String { "sansui.rise.\(id)" }
     private static let hiddenKey = "sansui.samplesHidden"
-    private static let reviewKey = "sansui.reviewAsked"
 
     func sampleLevel(_ topicID: String) -> Int {
         min(Self.maxLevel, max(0, defaults.integer(forKey: levelKey(topicID))))
@@ -82,13 +81,4 @@ final class SansuiProgress {
         get { defaults.bool(forKey: Self.hiddenKey) }
         set { defaults.set(newValue, forKey: Self.hiddenKey) }
     }
-
-    /// 自分の山が初めて描き上がったとき、一度だけ評価をお願いする。
-    func shouldAskReview(after outcome: Outcome, topicID: String) -> Bool {
-        guard case .rose(_, Self.maxLevel) = outcome else { return false }
-        return !topicID.hasPrefix(StarterPack.topicIDPrefix) && !defaults.bool(forKey: Self.reviewKey)
-    }
-
-    /// 実際に依頼を出すときに呼ぶ (結果画面の前に閉じた場合は、次の機会に回す)。
-    func markReviewAsked() { defaults.set(true, forKey: Self.reviewKey) }
 }

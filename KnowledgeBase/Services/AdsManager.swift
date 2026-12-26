@@ -102,7 +102,11 @@ final class AdsManager: NSObject {
         #if DEBUG
         if ScreenshotDemo.isEnabled, !UserDefaults.standard.bool(forKey: "askTracking") { return true }
         #endif
-        return await ATTrackingManager.requestTrackingAuthorization() != .notDetermined
+        let wasPending = ATTrackingManager.trackingAuthorizationStatus == .notDetermined
+        let answered = await ATTrackingManager.requestTrackingAuthorization() != .notDetermined
+        // spec 112: 同じ日に評価のお願いを重ねない。
+        if wasPending, answered { ReviewPrompt.shared.noteTrackingAsked() }
+        return answered
     }
 
     func presentPrivacyOptions() async {
