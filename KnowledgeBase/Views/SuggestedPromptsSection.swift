@@ -32,6 +32,7 @@ struct SuggestedPromptsSection: View {
                         Text(prompt.text)
                             .font(.body)
                             .multilineTextAlignment(.leading)
+                            .lineLimit(2)
                             .foregroundStyle(.primary)
                         Spacer()
                         Image(systemName: "arrow.right.circle")

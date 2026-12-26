@@ -64,17 +64,15 @@ struct LanguageMismatchDetectorTests {
         #expect(result == true)
     }
 
-    // MARK: - shouldShowBanner: 未対応言語端末で fallback が一致 → 表示しない
+    // MARK: - shouldShowBanner: 新しく対応した言語 / 未対応の言語 (spec 113)
 
-    @Test func testNoBannerWhenUnsupportedDeviceLanguageFallsBackToMatchingPipeline() {
-        // fr (フランス語) は未対応言語なので fromPreferredLanguages は ja にフォールバックする。
-        // 生成言語も ja なら「今初回起動したら選ばれる言語」と現在の生成言語が一致するのでズレなし。
-        let result = LanguageMismatchDetector.shouldShowBanner(
-            devicePreferred: ["fr-FR"],
-            pipeline: .ja,
-            lastNotifiedCombo: nil
-        )
-        #expect(result == false)
+    /// 2.3 までのフランス語端末などは生成言語が ja で固定されている。2.4 で 1 回だけ案内する。
+    @Test func testBannerForUsersLockedToJapaneseBeforeTheirLanguageWasSupported() {
+        for (device, key) in [("fr-FR", "fr|ja"), ("it-IT", "it|ja"), ("pt-BR", "pt-BR|ja"), ("nl-NL", "en|ja")] {
+            #expect(LanguageMismatchDetector.shouldShowBanner(devicePreferred: [device], pipeline: .ja, lastNotifiedCombo: nil))
+            #expect(!LanguageMismatchDetector.shouldShowBanner(devicePreferred: [device], pipeline: .ja, lastNotifiedCombo: key))
+        }
+        #expect(!LanguageMismatchDetector.shouldShowBanner(devicePreferred: ["nl-NL"], pipeline: .en, lastNotifiedCombo: nil))
     }
 
     // MARK: - comboKey: 形式

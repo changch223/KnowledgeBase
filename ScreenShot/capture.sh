@@ -2,7 +2,7 @@
 # App Store スクリーンショット自動撮影 (DEBUG ビルドのデモデータ投入モード)。
 #
 # 使い方:
-#   ScreenShot/capture.sh                 # 7 ロケール × 6 画面 (42 枚)
+#   ScreenShot/capture.sh                 # 10 ロケール × 6 画面 (60 枚)
 #   ScreenShot/capture.sh en ja           # 指定ロケールのみ
 #   SCREENS="home chat" ScreenShot/capture.sh en   # 指定画面のみ
 #   SKIP_BUILD=1 ScreenShot/capture.sh    # ビルドを省略 (既存ビルドを再利用)
@@ -28,6 +28,9 @@ locale_args() {
     ko)      echo "ko|ko_KR" ;;
     es)      echo "es|es_ES" ;;
     de)      echo "de|de_DE" ;;
+    fr)      echo "fr|fr_FR" ;;
+    it)      echo "it|it_IT" ;;
+    pt-BR)   echo "pt-BR|pt_BR" ;;
     *) echo "unknown locale: $1" >&2; return 1 ;;
   esac
 }
@@ -45,7 +48,7 @@ file_for() {
   esac
 }
 
-if [ "$#" -gt 0 ]; then LOCALES=("$@"); else LOCALES=(ja en zh-Hans zh-Hant ko es de); fi
+if [ "$#" -gt 0 ]; then LOCALES=("$@"); else LOCALES=(ja en zh-Hans zh-Hant ko es de fr it pt-BR); fi
 
 xcrun simctl boot "$SIM_UDID" 2>/dev/null || true
 xcrun simctl bootstatus "$SIM_UDID" -b >/dev/null

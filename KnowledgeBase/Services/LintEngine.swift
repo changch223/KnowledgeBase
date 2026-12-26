@@ -704,6 +704,9 @@ final class DefaultLintEngine: LintEngineProtocol {
         case .ko: domainExampleHint = "부동산, 법률, 요리"
         case .es: domainExampleHint = "Bienes Raíces, Derecho, Cocina"
         case .de: domainExampleHint = "Immobilien, Recht, Kochen"
+        case .fr: domainExampleHint = "Immobilier, Droit, Cuisine"
+        case .it: domainExampleHint = "Immobili, Diritto, Cucina"
+        case .ptBR: domainExampleHint = "Imóveis, Direito, Culinária"
         }
         if !PromptLocalizer.usesJapaneseInstructions(language) {
             return """

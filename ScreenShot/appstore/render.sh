@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # build.py が書いた HTML をヘッドレス Chrome で PNG 化する。
 # 使い方: cd ScreenShot/appstore && python3 build.py && ./render.sh [locale ...]
-#   引数なし = 全 7 ロケール。出力: output/<locale>/<slide><suffix>.png
+#   引数なし = 全 10 ロケール。出力: output/<locale>/<slide><suffix>.png
 #   suffix: "" = 1320x2868 (6.9″) / -65 = 1242x2688 (6.5″) / -63 = 1206x2622 (6.3″) / -61 = 1179x2556 (6.1″)
 set -euo pipefail
 cd "$(dirname "$0")"
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 locales=("$@")
-[ ${#locales[@]} -eq 0 ] && locales=(ja zh-Hans zh-Hant en ko es de)
+[ ${#locales[@]} -eq 0 ] && locales=(ja zh-Hans zh-Hant en ko es de fr it pt-BR)
 
 size_for() {
   case "$1" in

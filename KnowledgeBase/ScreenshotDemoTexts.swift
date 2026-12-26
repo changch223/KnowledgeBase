@@ -35,6 +35,9 @@ enum DemoTexts {
         case .ko: return QuizFace(question: "회의 메모는 어떤 세 가지로 나눠 요약시킬까요?", answer: insight)
         case .es: return QuizFace(question: "¿En qué tres partes conviene resumir las notas de reunión?", answer: insight)
         case .de: return QuizFace(question: "In welche drei Teile lässt du Besprechungsnotizen zusammenfassen?", answer: insight)
+        case .fr: return QuizFace(question: "En quelles trois parties faire résumer ses notes de réunion ?", answer: insight)
+        case .it: return QuizFace(question: "In quali tre parti conviene far riassumere gli appunti di riunione?", answer: insight)
+        case .ptBR: return QuizFace(question: "Em quais três partes vale resumir as notas de reunião?", answer: insight)
         }
     }
 
@@ -47,6 +50,9 @@ enum DemoTexts {
         case .ko: return ko
         case .es: return es
         case .de: return de
+        case .fr: return fr
+        case .it: return it
+        case .ptBR: return ptBR
         }
     }
 
@@ -461,6 +467,183 @@ enum DemoTexts {
         tags: ["KI", "Arbeitsweise", "Schlaf", "Haushalt", "Kochen"],
         question: "Wie stelle ich der KI am besten gute Fragen?",
         answer: "Nennen Sie Ziel, Kontext und gewünschtes Format in dieser Reihenfolge, dann bleibt die Antwort treffend{A}. Ein einziges Beispiel macht Format und Tonfall zusätzlich stabiler{B}."
+    )
+
+    // MARK: - fr (Français)
+
+    static let fr = DemoText(
+        titles: [
+            "Mieux questionner l'IA : objectif, contexte et format d'abord",
+            "Pourquoi un seul exemple rend les réponses de l'IA plus stables",
+            "Résumer ses notes de réunion avec l'IA : trois étapes efficaces",
+            "Une habitude qui divise par deux le temps de recherche avec l'IA",
+            "Un bain 90 minutes avant le coucher aide à dormir plus profondément",
+            "La grasse matinée du week-end ne rembourse pas la dette de sommeil",
+            "Commencer par les dépenses fixes pour un budget qui dure",
+            "Investir régulièrement : choisir un montant tenable",
+            "30 minutes de préparation le week-end simplifient les dîners",
+            "Cuisiner moins salé sans perdre en goût : misez sur l'umami",
+        ],
+        essences: [
+            "Donner à l'IA l'objectif, le contexte et le format, dans cet ordre, garde les réponses sur le sujet.",
+            "Un seul exemple suffit à stabiliser le format et le ton de la réponse.",
+            "Demander séparément points clés, décisions et tâches rend les résumés plus utiles.",
+            "Lister ses questions avec l'IA avant de chercher évite les recherches répétées.",
+            "Un bain 90 minutes avant le coucher aide le corps à se refroidir et favorise un sommeil profond.",
+            "Le sommeil perdu se rattrape mal le week-end ; la régularité compte davantage.",
+            "Revoir d'abord les dépenses fixes permet de dépenser moins sans se priver.",
+            "L'investissement régulier marche mieux avec un montant adapté à sa vie, tenu des années.",
+            "Tout préparer le week-end réduit beaucoup le temps de cuisine en semaine.",
+            "L'umami du kombu et des champignons garde les plats savoureux avec moins de sel.",
+        ],
+        a0Facts: [
+            "Écrire la question dans l'ordre : objectif, contexte, format",
+            "Une demande vague se précise en ajoutant des conditions",
+            "Découper les longues demandes en liste à puces",
+        ],
+        a0Body: [
+            "Quand vous posez une question à l'IA, écrivez d'abord pourquoi vous voulez savoir. Une fois l'objectif clair, l'IA peut mieux orienter sa réponse.",
+            "Ajoutez ensuite le contexte. Le lecteur est-il débutant ou expert ? De combien de temps disposez-vous ? Ces conditions changent la profondeur de la réponse.",
+            "Enfin, précisez le format voulu. Choisir la forme à l'avance, par exemple trois points ou moins de 200 mots, évite de relire et de réécrire.",
+        ],
+        topicNames: ["IA générative", "Prompts efficaces", "L'IA au quotidien", "Sommeil et repos", "Budget et épargne", "Cuisine maison"],
+        topicSummaries: [
+            "Une IA qui crée textes et images. Votre façon de l'utiliser change votre façon de chercher et de travailler.",
+            "Écrire pour que l'IA comprenne : objectif, contexte, format et un exemple.",
+            "Intégrer l'IA aux tâches de tous les jours, des notes de réunion aux recherches.",
+            "Des habitudes quotidiennes, du bain aux horaires, qui améliorent le sommeil.",
+            "Mettre de l'ordre dans son budget : dépenses fixes et investissement régulier.",
+            "Alléger les repas de la semaine grâce à la préparation et à une cuisine moins salée.",
+        ],
+        topicInsights: [
+            ["Objectif, contexte, puis format : votre intention ne se perd pas", "Un seul exemple stabilise le format et le ton de la réponse", "Demandez les résumés par parties, ils seront plus utiles", "Traitez les réponses de l'IA comme des brouillons et vérifiez le résultat"],
+            ["Écrire l'objectif d'abord donne la direction de la réponse", "Décidez à l'avance de la forme (puces, longueur)", "Un exemple rend le format cohérent"],
+            ["Faites résumer les notes de réunion en points clés, décisions et tâches", "Listez vos questions avec l'IA avant de chercher", "Transformez vos étapes habituelles en modèle pour gagner du temps"],
+            ["Un bain 90 minutes avant le coucher favorise un sommeil profond", "Gardez des horaires réguliers plutôt que de rattraper le week-end", "Une lumière vive avant le coucher retarde le sommeil"],
+            ["Commencez par revoir les dépenses fixes : mobile, assurances, abonnements", "Gardez un investissement régulier adapté à votre vie", "Préférez un budget tenable à un budget trop détaillé"],
+            ["30 minutes de préparation le week-end raccourcissent la cuisine en semaine", "L'umami du kombu et des champignons compense la baisse de sel", "Misez sur des plats qui se congèlent bien"],
+        ],
+        tags: ["IA", "Productivité", "Sommeil", "Budget", "Cuisine"],
+        question: "Comment bien poser ses questions à l'IA ?",
+        answer: "Indiquez l'objectif, le contexte et le format voulu, dans cet ordre : la réponse restera sur le sujet{A}. Ajouter un seul exemple stabilise aussi le format et le ton{B}."
+    )
+
+    // MARK: - it (Italiano)
+
+    static let it = DemoText(
+        titles: [
+            "Chiedere meglio all'IA: prima obiettivo, contesto e formato",
+            "Perché un solo esempio rende più stabili le risposte dell'IA",
+            "Riassumere gli appunti di riunione con l'IA: tre passaggi utili",
+            "Un'abitudine che dimezza i tempi di ricerca con l'IA",
+            "Un bagno 90 minuti prima di dormire aiuta il sonno profondo",
+            "Dormire di più nel weekend non ripaga il debito di sonno",
+            "Parti dalle spese fisse per un bilancio che dura",
+            "Investire con regolarità: scegli una cifra sostenibile",
+            "30 minuti di preparazione nel weekend semplificano le cene",
+            "Cucinare con meno sale senza perdere sapore: usa l'umami",
+        ],
+        essences: [
+            "Dare all'IA obiettivo, contesto e formato, in quest'ordine, tiene le risposte in tema.",
+            "Basta un esempio per rendere più stabili formato e tono della risposta.",
+            "Chiedere separatamente punti chiave, decisioni e attività rende i riassunti più utili.",
+            "Mettere in ordine le domande con l'IA prima di cercare evita ricerche ripetute.",
+            "Un bagno 90 minuti prima di dormire aiuta il corpo a raffreddarsi e a dormire meglio.",
+            "Il sonno perso si recupera male nel weekend; conta di più la regolarità.",
+            "Rivedere prima le spese fisse permette di spendere meno senza rinunce.",
+            "L'investimento regolare funziona meglio con una cifra adatta a te, mantenuta per anni.",
+            "Preparare tutto nel weekend riduce molto il tempo in cucina durante la settimana.",
+            "L'umami di alga kombu e funghi mantiene i piatti gustosi anche con meno sale.",
+        ],
+        a0Facts: [
+            "Scrivi la domanda in quest'ordine: obiettivo, contesto, formato",
+            "Le richieste vaghe migliorano aggiungendo condizioni",
+            "Dividi le richieste lunghe in un elenco puntato",
+        ],
+        a0Body: [
+            "Quando fai una domanda all'IA, scrivi per prima cosa perché vuoi saperlo. Con un obiettivo chiaro, l'IA può indirizzare meglio la risposta.",
+            "Poi aggiungi il contesto. Chi legge è principiante o esperto? Quanto tempo hai? Condizioni come queste cambiano la profondità della risposta.",
+            "Infine indica il formato che vuoi. Decidere prima la forma, per esempio tre punti o meno di 200 parole, evita di rileggere e riscrivere.",
+        ],
+        topicNames: ["IA generativa", "Prompt migliori", "L'IA al lavoro", "Sonno e riposo", "Bilancio e risparmio", "Cucina di casa"],
+        topicSummaries: [
+            "IA che crea testi e immagini. Il modo in cui la usi cambia come cerchi e lavori.",
+            "Come scrivere perché l'IA capisca: obiettivo, contesto, formato e un esempio.",
+            "Come usare l'IA nelle attività quotidiane, dagli appunti di riunione alle ricerche.",
+            "Abitudini quotidiane, dal bagno agli orari, che migliorano il sonno.",
+            "Mettere ordine nel bilancio: spese fisse e investimenti regolari.",
+            "Semplificare i pasti con la preparazione e una cucina meno salata.",
+        ],
+        topicInsights: [
+            ["Obiettivo, contesto e poi formato: così l'intento non si perde", "Un solo esempio rende stabili formato e tono della risposta", "Chiedi riassunti divisi in parti, saranno più utili", "Tratta le risposte dell'IA come bozze e controlla tu il risultato"],
+            ["Scrivere prima l'obiettivo dà la direzione alla risposta", "Decidi prima la forma (elenco, lunghezza)", "Un esempio rende coerente il formato"],
+            ["Fai riassumere gli appunti di riunione in punti chiave, decisioni e attività", "Metti in ordine le domande con l'IA prima di cercare", "Trasforma i passaggi abituali in un modello per risparmiare tempo"],
+            ["Un bagno 90 minuti prima di dormire favorisce il sonno profondo", "Mantieni orari regolari invece di recuperare nel weekend", "La luce intensa prima di dormire ritarda il sonno"],
+            ["Inizia rivedendo le spese fisse: telefono, assicurazioni, abbonamenti", "Mantieni l'investimento regolare su una cifra adatta a te", "Meglio un bilancio sostenibile che uno troppo dettagliato"],
+            ["30 minuti di preparazione nel weekend accorciano la cucina di ogni giorno", "L'umami di kombu e funghi dà gusto anche con meno sale", "Punta su piatti che si congelano bene"],
+        ],
+        tags: ["IA", "Produttività", "Sonno", "Bilancio", "Cucina"],
+        question: "Qual è il modo migliore di fare domande all'IA?",
+        answer: "Indica obiettivo, contesto e formato che vuoi, in quest'ordine, e la risposta resterà in tema{A}. Anche aggiungere un solo esempio rende stabili formato e tono{B}."
+    )
+
+    // MARK: - ptBR (Português (Brasil))
+
+    static let ptBR = DemoText(
+        titles: [
+            "Como perguntar melhor à IA: primeiro objetivo, contexto e formato",
+            "Por que um único exemplo deixa as respostas da IA mais estáveis",
+            "Resumir notas de reunião com IA: três passos que funcionam",
+            "Um hábito que corta pela metade o tempo de pesquisa com IA",
+            "Um banho 90 minutos antes de dormir ajuda no sono profundo",
+            "Dormir mais no fim de semana não paga a dívida de sono",
+            "Comece pelos gastos fixos para um orçamento que dura",
+            "Investir todo mês: escolha um valor que dê para manter",
+            "30 minutos de preparo no fim de semana facilitam o jantar",
+            "Cozinhar com menos sal sem perder sabor: use o umami",
+        ],
+        essences: [
+            "Dizer à IA o objetivo, o contexto e o formato, nessa ordem, mantém as respostas no foco.",
+            "Basta um exemplo para deixar o formato e o tom da resposta mais estáveis.",
+            "Pedir separadamente pontos principais, decisões e tarefas deixa os resumos mais úteis.",
+            "Organizar as perguntas com a IA antes de buscar evita pesquisas repetidas.",
+            "Um banho 90 minutos antes de dormir ajuda o corpo a esfriar e aprofunda o sono.",
+            "O sono perdido é difícil de recuperar no fim de semana; a regularidade importa mais.",
+            "Revisar primeiro os gastos fixos permite gastar menos sem se privar.",
+            "Investir todo mês funciona melhor com um valor confortável, mantido por anos.",
+            "Preparar tudo no fim de semana reduz muito o tempo na cozinha durante a semana.",
+            "O umami da alga kombu e dos cogumelos mantém a comida saborosa com menos sal.",
+        ],
+        a0Facts: [
+            "Escreva a pergunta nesta ordem: objetivo, contexto, formato",
+            "Pedidos vagos melhoram quando você acrescenta condições",
+            "Divida pedidos longos em uma lista",
+        ],
+        a0Body: [
+            "Ao fazer uma pergunta à IA, a primeira coisa a escrever é por que você quer saber. Com o objetivo claro, a IA consegue direcionar melhor a resposta.",
+            "Depois, acrescente o contexto. Quem vai ler é iniciante ou especialista? Quanto tempo você tem? Condições assim mudam a profundidade da resposta.",
+            "Por fim, diga o formato que você quer. Decidir a forma antes, como três tópicos ou menos de 200 palavras, evita reler e reescrever.",
+        ],
+        topicNames: ["IA generativa", "Prompts melhores", "IA no trabalho", "Sono e descanso", "Orçamento", "Comida caseira"],
+        topicSummaries: [
+            "IA que cria textos e imagens. O jeito de usar muda como você pesquisa e trabalha.",
+            "Formas de escrever para a IA entender: objetivo, contexto, formato e um exemplo.",
+            "Como usar a IA nas tarefas diárias, das notas de reunião às pesquisas.",
+            "Hábitos diários, do banho aos horários, que melhoram o sono.",
+            "Organizar o orçamento com revisão de gastos fixos e investimento constante.",
+            "Facilitar as refeições da semana com preparo antecipado e menos sal.",
+        ],
+        topicInsights: [
+            ["Objetivo, contexto e formato, nessa ordem, mantêm sua intenção clara", "Um único exemplo estabiliza o formato e o tom da resposta", "Peça resumos em partes para que sejam mais úteis", "Trate as respostas da IA como rascunhos e confira o resultado"],
+            ["Escrever primeiro o objetivo dá a direção da resposta", "Decida antes a forma (tópicos, tamanho)", "Um exemplo deixa o formato consistente"],
+            ["Peça o resumo das notas de reunião em pontos principais, decisões e tarefas", "Organize as perguntas com a IA antes de buscar", "Transforme seus passos de sempre em um modelo para ganhar tempo"],
+            ["Um banho 90 minutos antes de dormir ajuda no sono profundo", "Mantenha horários regulares em vez de compensar no fim de semana", "Luz forte antes de dormir atrasa o sono"],
+            ["Comece revisando os gastos fixos: celular, seguros, assinaturas", "Mantenha o investimento mensal em um valor confortável", "Prefira um orçamento sustentável a um muito detalhado"],
+            ["30 minutos de preparo no fim de semana encurtam a cozinha da semana", "O umami do kombu e dos cogumelos dá sabor com menos sal", "Aposte em pratos que congelam bem"],
+        ],
+        tags: ["IA", "Produtividade", "Sono", "Orçamento", "Culinária"],
+        question: "Qual é a melhor forma de fazer perguntas à IA?",
+        answer: "Diga o objetivo, o contexto e o formato que você quer, nessa ordem, e a resposta fica no foco{A}. Incluir um único exemplo também estabiliza o formato e o tom{B}."
     )
 }
 #endif

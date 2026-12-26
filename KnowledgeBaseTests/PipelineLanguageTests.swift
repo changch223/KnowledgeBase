@@ -44,8 +44,8 @@ struct PipelineLanguageTests {
         #expect(PipelineLanguage.resolve(defaults: defaults, preferredLanguages: ["ko-KR"]) == .ko)
         #expect(PipelineLanguage.resolve(defaults: defaults, preferredLanguages: ["es-ES"]) == .es)
         #expect(PipelineLanguage.resolve(defaults: defaults, preferredLanguages: ["de-DE"]) == .de)
-        // ja / zh / en / ko / es / de 以外は ja にフォールバック。
-        #expect(PipelineLanguage.resolve(defaults: defaults, preferredLanguages: ["fr-FR"]) == .ja)
+        // spec 113: 対応していない言語は、画面と同じ英語。
+        #expect(PipelineLanguage.resolve(defaults: defaults, preferredLanguages: ["nl-NL"]) == .en)
         // 優先言語が空リストのときも安全に ja へ。
         #expect(PipelineLanguage.resolve(defaults: defaults, preferredLanguages: []) == .ja)
     }
@@ -72,8 +72,40 @@ struct PipelineLanguageTests {
         #expect(PipelineLanguage.fromPreferredLanguages(["en-US"]) == .en)
         #expect(PipelineLanguage.fromPreferredLanguages(["en-GB"]) == .en)
         #expect(PipelineLanguage.fromPreferredLanguages(["en"]) == .en)
-        // zh / en / ko / es / de 以外 (例: フランス語) は ja にフォールバック。
-        #expect(PipelineLanguage.fromPreferredLanguages(["fr-FR"]) == .ja)
+    }
+
+    // MARK: - fromPreferredLanguages: fr/it/pt と、対応していない言語 (spec 113)
+
+    @Test func testFromPreferredLanguagesMapsFrenchItalianPortuguese() {
+        for id in ["fr-FR", "fr-CA", "fr"] { #expect(PipelineLanguage.fromPreferredLanguages([id]) == .fr) }
+        for id in ["it-IT", "it-CH", "it"] { #expect(PipelineLanguage.fromPreferredLanguages([id]) == .it) }
+        for id in ["pt-BR", "pt-PT", "pt"] { #expect(PipelineLanguage.fromPreferredLanguages([id]) == .ptBR) }
+    }
+
+    /// iOS が画面の言語を選ぶのと同じく、最初に見つかった対応言語。なければ英語。
+    @Test func testUnsupportedLanguageFollowsTheScreenLanguage() {
+        #expect(PipelineLanguage.fromPreferredLanguages(["nl-NL", "fr-FR", "en-US"]) == .fr)
+        #expect(PipelineLanguage.fromPreferredLanguages(["vi-VN", "ja-JP"]) == .ja)
+        #expect(PipelineLanguage.fromPreferredLanguages(["ru-RU"]) == .en)
+        // 前方一致で取り違えない (fil = フィリピン語、frr = 北フリジア語)
+        #expect(PipelineLanguage.fromPreferredLanguages(["fil-PH"]) == .en)
+        #expect(PipelineLanguage.fromPreferredLanguages(["frr"]) == .en)
+    }
+
+    @Test func testNewLanguagesMatchDetection() {
+        #expect(PipelineLanguage.ptBR.matches(detected: .other("pt")))
+        #expect(PipelineLanguage.fr.matches(detected: .other("fr")))
+        #expect(PipelineLanguage.it.matches(detected: .other("it")))
+        #expect(!PipelineLanguage.ptBR.matches(detected: .other("es")))
+        #expect(PipelineLanguage(rawValue: "pt-BR") == .ptBR)
+    }
+
+    /// 言語名を足し忘れると、画面に英語や日本語が混ざる。
+    @Test func testEveryLanguageShipsItsOwnScreensAndSamples() {
+        for lang in PipelineLanguage.allCases {
+            #expect(Bundle.main.localizations.contains(lang.rawValue), "\(lang.rawValue)")
+            if lang != .ja { #expect(StarterPacks.packs(for: lang.rawValue) != StarterPacks.packs(for: "ja"), "\(lang.rawValue)") }
+        }
     }
 
     // MARK: - fromPreferredLanguages: ko/es/de 系 (i18n Phase C)

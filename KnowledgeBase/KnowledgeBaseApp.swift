@@ -287,7 +287,11 @@ struct KnowledgeBaseApp: App {
 
         // スクリーンショットデモ (DEBUG): backfill / 整理ループ / AI / ネットワークを一切走らせない。
         #if DEBUG
-        if ScreenshotDemo.isEnabled { return }
+        if ScreenshotDemo.isEnabled {
+            // 保存先はメモリの中だけ。トピックの編集画面を開けるようにする (UI テスト用)。
+            serviceContainer.conceptPageStore = ConceptPageStore(context: sharedModelContainer.mainContext, refreshTrigger: refreshTrigger)
+            return
+        }
         #endif
 
         // 多言語対応 Phase A: pipeline 言語 (PipelineLanguage) を初回起動時に端末言語からロック。

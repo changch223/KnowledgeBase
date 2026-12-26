@@ -47,7 +47,7 @@ Safari / Chrome / X などの共有メニューから「まとメモ」(日本�
 トピックが山になり、3 問のクイズで思い出せるほど墨が濃くなる機能です。頭の中で答えたら、霧を指でなぞって答えを確かめ、思い出せたかを自分で選びます。問題は、保存した記事の要点から端末内で作られます。忘れていても、間が空いても、山は薄くなりません。続けて濃くなるのは、日をおいて思い出せたときです。最初に出ている見本の山は、カードの「…」メニューから消せます。
 
 **Q. AI が作る文章の言語を変えたい**
-設定 → 言語 → 生成言語 で、日本語・English・简体中文・繁體中文・한국어・Español・Deutsch から選べます。変更後はアプリを再起動してください。
+設定 → 言語 → 生成言語 で、日本語・English・简体中文・繁體中文・한국어・Español・Deutsch・Français・Italiano・Português から選べます。変更後はアプリを再起動してください。
 
 **Q. AI の要約や文字起こしが間違っている**
 記事詳細の「本文の表現を見直す」から、直したい点を言葉で伝えると、本文とトピック・要点を作り直します。不要なトピックやタグは、設定 → タグ・分野の管理 などから編集・統合・非表示にできます。
@@ -65,5 +65,5 @@ Safari / Chrome / X などの共有メニューから「まとメモ」(日本�
 - **Are there ads?** From version 2.2, one ad appears on the home screen, never in the quiz, articles, or AI answers. Your saved articles, topics, and questions are never used for ads.
 - **How do I send feedback or a review?** In version 2.3 and later, go to Settings → Feedback. The app may occasionally ask for a rating; every feature works whether or not you answer.
 - **What is "My Ink Landscape"?** Your topics become mountains, and recalling them in a three-question quiz deepens the ink. Answer in your head, swipe the mist away to check, then choose whether you remembered. Questions are made on your device from the key points in your saved articles. Mountains never fade; after the first time, a mountain deepens when you recall it again on another day. Hide the sample mountains from the card's "…" menu.
-- **Change the language the AI writes in:** Settings → Language → Generation Language (Japanese, English, Simplified Chinese, Traditional Chinese, Korean, Spanish, German). Restart the app after changing it.
+- **Change the language the AI writes in:** Settings → Language → Generation Language (Japanese, English, Simplified Chinese, Traditional Chinese, Korean, Spanish, German, French, Italian, Brazilian Portuguese). Restart the app after changing it.
 - **Delete data:** Delete items in the app, or delete the app to erase on-device data. iCloud data can be removed from iOS iCloud settings.

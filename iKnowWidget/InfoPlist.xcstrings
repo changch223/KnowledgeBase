@@ -22,6 +22,18 @@
             "value" : "Knowledge Base"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Knowledge Base"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Knowledge Base"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31,6 +43,12 @@
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
+            "value" : "Knowledge Base"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "Knowledge Base"
           }
         },

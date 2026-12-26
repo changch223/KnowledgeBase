@@ -9,9 +9,10 @@ import SwiftUI
 
 struct SansuiCard: View {
     let pages: [ConceptPage]
+    /// 上に出す画面。出すのは `sansuiPresentation` (スクロールの外)。
+    @Binding var session: SansuiSession?
+    @Binding var shared: SansuiSharedPicture?
     @State private var mountains: [SansuiMountain] = []
-    @State private var session: SansuiSession?
-    @State private var showShare = false
     private let progress = SansuiProgress()
 
     private var onlySamples: Bool { mountains.allSatisfy(\.isSample) }
@@ -25,10 +26,8 @@ struct SansuiCard: View {
             if !mountains.isEmpty { card }
         }
         .task(id: signature) { reload() }
-        .fullScreenCover(item: $session, onDismiss: reload) { s in
-            SansuiPlayView(session: s, seed: demoSeed) { session = nil }
-        }
-        .sheet(isPresented: $showShare) { SansuiShareSheet(mountains: mountains) }
+        // 遊び終えたら、濃くなった山を反映する。
+        .onChange(of: session == nil) { _, closed in if closed { reload() } }
     }
 
     private var card: some View {
@@ -73,7 +72,7 @@ struct SansuiCard: View {
 
     private var menu: some View {
         Menu {
-            Button { showShare = true } label: { Label("sansui.share.title", systemImage: "square.and.arrow.up") }
+            Button { shared = SansuiSharedPicture(mountains: mountains) } label: { Label("sansui.share.title", systemImage: "square.and.arrow.up") }
             if mountains.contains(where: \.isSample) {
                 Button { progress.samplesHidden = true; reload() } label: { Label("sansui.menu.removeSample", systemImage: "eye.slash") }
             }
@@ -95,11 +94,29 @@ struct SansuiCard: View {
     }
 
     private func play() { session = SansuiSession.make(pages: pages, progress: progress) }
+}
 
-    private var demoSeed: UInt64? {
-        #if DEBUG
-        if ScreenshotDemo.isEnabled { return ScreenshotDemo.quizSeed }
-        #endif
-        return nil
+/// 共有する絵の中身 (メニューを押した時点の値)。
+struct SansuiSharedPicture: Identifiable {
+    let id = UUID()
+    let mountains: [SansuiMountain]
+}
+
+extension View {
+    /// クイズと共有の画面を出す。必ず NavigationStack の外側に付けること。
+    /// iOS 26.4 では、タブの中のスクロールの中から出した画面に、さらに別の画面 (絵の共有・出典) を重ねると、
+    /// 下の画面が作り直される。クイズが 1 問目に戻り、重ねた画面も閉じてしまう。
+    func sansuiPresentation(session: Binding<SansuiSession?>, shared: Binding<SansuiSharedPicture?>) -> some View {
+        fullScreenCover(item: session) { s in
+            SansuiPlayView(session: s, seed: sansuiDemoSeed) { session.wrappedValue = nil }
+        }
+        .sheet(item: shared) { SansuiShareSheet(mountains: $0.mountains) }
     }
+}
+
+private var sansuiDemoSeed: UInt64? {
+    #if DEBUG
+    if ScreenshotDemo.isEnabled { return ScreenshotDemo.quizSeed }
+    #endif
+    return nil
 }

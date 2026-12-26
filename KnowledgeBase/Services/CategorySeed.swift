@@ -5,7 +5,7 @@
 //  spec 015 — Tag より上位の階層として 10 個のシードカテゴリーを hardcoded で定義。
 //  Tag.categoryRaw に保存される値は CategorySeed.allSeeds のいずれかの name。
 //
-//  i18n Phase B/C: シードは PipelineLanguage 別に用意する (ja / zh-Hans / zh-Hant / en / ko / es / de)。
+//  i18n Phase B/C: シードは PipelineLanguage 別に用意する (ja / zh-Hans / zh-Hant / en / ko / es / de / fr / it / pt-BR)。
 //  既定引数なしの API (`allSeeds` / `otherCategory` / `seedDefinitions` / `promptCandidatesWithDefinitions` /
 //  `promptCandidatesString` / `firstPassTieBreakers`) は `PipelineLanguage.current` を参照する computed
 //  property のままなので、既存の全呼び出し箇所は無改修で動く (既定 ja では完全に同じ値を返す)。
@@ -81,6 +81,9 @@ enum CategorySeed {
         case .ko: return koSeeds
         case .es: return esSeeds
         case .de: return deSeeds
+        case .fr: return frSeeds
+        case .it: return itSeeds
+        case .ptBR: return ptBRSeeds
         }
     }
 
@@ -94,6 +97,9 @@ enum CategorySeed {
         case .ko: return Category(name: "기타", englishName: "Other", order: 9, symbolName: "ellipsis.circle")
         case .es: return Category(name: "Otros", englishName: "Other", order: 9, symbolName: "ellipsis.circle")
         case .de: return Category(name: "Sonstiges", englishName: "Other", order: 9, symbolName: "ellipsis.circle")
+        case .fr: return Category(name: "Autre", englishName: "Other", order: 9, symbolName: "ellipsis.circle")
+        case .it: return Category(name: "Altro", englishName: "Other", order: 9, symbolName: "ellipsis.circle")
+        case .ptBR: return Category(name: "Outros", englishName: "Other", order: 9, symbolName: "ellipsis.circle")
         }
     }
 
@@ -107,6 +113,9 @@ enum CategorySeed {
         case .ko: return koSeedDefinitions
         case .es: return esSeedDefinitions
         case .de: return deSeedDefinitions
+        case .fr: return frSeedDefinitions
+        case .it: return itSeedDefinitions
+        case .ptBR: return ptBRSeedDefinitions
         }
     }
 
@@ -120,6 +129,9 @@ enum CategorySeed {
         case .ko: return koFirstPassTieBreakers
         case .es: return esFirstPassTieBreakers
         case .de: return deFirstPassTieBreakers
+        case .fr: return frFirstPassTieBreakers
+        case .it: return itFirstPassTieBreakers
+        case .ptBR: return ptBRFirstPassTieBreakers
         }
     }
 
@@ -388,5 +400,113 @@ enum CategorySeed {
         - Aktienkurse / Geschäftsberichte / Finanzierung / Marketing / Unternehmensführung gehören immer zu Wirtschaft
         - Wettkämpfe / Athleten / Spiele / Teams gehören immer zu Sport (Gegenbeispiel: Personen ohne Sportbezug gehören nicht zu Sport)
         - Politik / Ereignisse / Katastrophen / Gesetzesreformen gehören immer zu Nachrichten
+        """
+
+    // MARK: - fr (Français)
+
+    private static let frSeeds: [Category] = [
+        Category(name: "Technologie", englishName: "Technology", order: 0, symbolName: "cpu"),
+        Category(name: "Économie", englishName: "Economy", order: 1, symbolName: "chart.line.uptrend.xyaxis"),
+        Category(name: "Santé", englishName: "Health", order: 2, symbolName: "heart"),
+        Category(name: "Design", englishName: "Design", order: 3, symbolName: "paintbrush"),
+        Category(name: "Études", englishName: "Academic", order: 4, symbolName: "book"),
+        Category(name: "Art", englishName: "Art", order: 5, symbolName: "paintpalette"),
+        Category(name: "Actualités", englishName: "News", order: 6, symbolName: "newspaper"),
+        Category(name: "Sport", englishName: "Sports", order: 7, symbolName: "figure.run"),
+        Category(name: "Divertissement", englishName: "Entertainment", order: 8, symbolName: "tv"),
+        Category(name: "Autre", englishName: "Other", order: 9, symbolName: "ellipsis.circle"),
+    ]
+
+    private static let frSeedDefinitions: [(name: String, definition: String)] = [
+        ("Technologie", "IA/programmation/logiciels/gadgets/informatique en général. Exemples : Claude, RAG, embedding, GitHub, hallucination, intelligence artificielle, apprentissage automatique, LLM, IA générative. Remarque : IA, intelligence artificielle, apprentissage automatique et LLM vont toujours dans Technologie."),
+        ("Économie", "Entreprises/finance/marchés/gestion/marketing. Exemples : cours de bourse, résultats financiers, financement de startups."),
+        ("Santé", "Médecine/corps/nutrition/santé mentale/maladie. Exemples : microbiote intestinal, sommeil, vaccins. Remarque : l'hallucination de l'IA relève de Technologie, pas de Santé."),
+        ("Design", "UI/UX/design graphique/design produit/architecture. Exemples : Figma, typographie."),
+        ("Études", "Recherche/articles scientifiques/disciplines/éducation/théorie. Exemples : mathématiques, physique, PMBOK, colloques."),
+        ("Art", "Beaux-arts/musique/peinture/littérature/création. Exemples : art contemporain, romans."),
+        ("Actualités", "Actualité/politique/faits divers/société. Exemples : élections, réformes, catastrophes."),
+        ("Sport", "Compétitions/athlètes/équipes/matchs. Exemples : football, Shohei Ohtani. Remarque : les personnes sans lien avec le sport ne vont pas dans Sport."),
+        ("Divertissement", "Films/télévision/jeux vidéo/célébrités/loisirs. Exemples : films, services de streaming."),
+        ("Autre", "Tout ce qui n'entre pas clairement dans les catégories ci-dessus. Les noms ambigus de personnes/organisations et les termes génériques (ex. « homme », « entreprise », « utilisateur ») vont ici."),
+    ]
+
+    private static let frFirstPassTieBreakers = """
+        - Les termes techniques clairs (IA / intelligence artificielle / apprentissage automatique / LLM / IA générative / programmation / cloud) vont toujours dans Technologie (contre-exemple : « hallucination de l'IA » relève de Technologie, pas de Santé)
+        - Maladie / nutrition / sommeil / santé mentale / médecine vont toujours dans Santé (contre-exemple : l'IA dans « IA médicale » relève de Technologie)
+        - Cours de bourse / résultats financiers / financement / marketing / gestion vont toujours dans Économie
+        - Compétitions / athlètes / matchs / équipes vont toujours dans Sport (contre-exemple : les personnes sans lien avec le sport)
+        - Politique / faits divers / catastrophes / réformes vont toujours dans Actualités
+        """
+
+    // MARK: - it (Italiano)
+
+    private static let itSeeds: [Category] = [
+        Category(name: "Tecnologia", englishName: "Technology", order: 0, symbolName: "cpu"),
+        Category(name: "Economia", englishName: "Economy", order: 1, symbolName: "chart.line.uptrend.xyaxis"),
+        Category(name: "Salute", englishName: "Health", order: 2, symbolName: "heart"),
+        Category(name: "Design", englishName: "Design", order: 3, symbolName: "paintbrush"),
+        Category(name: "Studi", englishName: "Academic", order: 4, symbolName: "book"),
+        Category(name: "Arte", englishName: "Art", order: 5, symbolName: "paintpalette"),
+        Category(name: "Notizie", englishName: "News", order: 6, symbolName: "newspaper"),
+        Category(name: "Sport", englishName: "Sports", order: 7, symbolName: "figure.run"),
+        Category(name: "Intrattenimento", englishName: "Entertainment", order: 8, symbolName: "tv"),
+        Category(name: "Altro", englishName: "Other", order: 9, symbolName: "ellipsis.circle"),
+    ]
+
+    private static let itSeedDefinitions: [(name: String, definition: String)] = [
+        ("Tecnologia", "IA/programmazione/software/gadget/informatica in generale. Esempi: Claude, RAG, embedding, GitHub, allucinazione, intelligenza artificiale, apprendimento automatico, LLM, IA generativa. Nota: IA, intelligenza artificiale, apprendimento automatico e LLM vanno sempre in Tecnologia."),
+        ("Economia", "Affari/finanza/mercati/gestione aziendale/marketing. Esempi: prezzi delle azioni, bilanci, finanziamenti alle startup."),
+        ("Salute", "Medicina/corpo/nutrizione/salute mentale/malattie. Esempi: microbioma intestinale, sonno, vaccini. Nota: l'allucinazione dell'IA appartiene a Tecnologia, non a Salute."),
+        ("Design", "UI/UX/grafica/design di prodotto/architettura. Esempi: Figma, tipografia."),
+        ("Studi", "Ricerca/articoli scientifici/discipline/istruzione/teoria. Esempi: matematica, fisica, PMBOK, convegni accademici."),
+        ("Arte", "Belle arti/musica/pittura/letteratura/creazione. Esempi: arte contemporanea, romanzi."),
+        ("Notizie", "Attualità/politica/cronaca/società in generale. Esempi: elezioni, riforme, disastri."),
+        ("Sport", "Gare/atleti/squadre/partite. Esempi: calcio, Shohei Ohtani. Nota: le persone non legate allo sport non vanno in Sport."),
+        ("Intrattenimento", "Film/TV/videogiochi/celebrità/tempo libero. Esempi: film, servizi di streaming."),
+        ("Altro", "Tutto ciò che non rientra chiaramente nelle categorie precedenti. I nomi ambigui di persone/organizzazioni e i termini generici (es. «uomo», «azienda», «utente») vanno qui."),
+    ]
+
+    private static let itFirstPassTieBreakers = """
+        - I termini tecnici chiari (IA / intelligenza artificiale / apprendimento automatico / LLM / IA generativa / programmazione / cloud) vanno sempre in Tecnologia (controesempio: «allucinazione dell'IA» è Tecnologia, non Salute)
+        - Malattia / nutrizione / sonno / salute mentale / medicina vanno sempre in Salute (controesempio: l'IA in «IA medica» è Tecnologia)
+        - Prezzi delle azioni / bilanci / finanziamenti / marketing / gestione vanno sempre in Economia
+        - Gare / atleti / partite / squadre vanno sempre in Sport (controesempio: le persone non legate allo sport)
+        - Politica / cronaca / disastri / riforme vanno sempre in Notizie
+        """
+
+    // MARK: - ptBR (Português (Brasil))
+
+    private static let ptBRSeeds: [Category] = [
+        Category(name: "Tecnologia", englishName: "Technology", order: 0, symbolName: "cpu"),
+        Category(name: "Economia", englishName: "Economy", order: 1, symbolName: "chart.line.uptrend.xyaxis"),
+        Category(name: "Saúde", englishName: "Health", order: 2, symbolName: "heart"),
+        Category(name: "Design", englishName: "Design", order: 3, symbolName: "paintbrush"),
+        Category(name: "Estudos", englishName: "Academic", order: 4, symbolName: "book"),
+        Category(name: "Arte", englishName: "Art", order: 5, symbolName: "paintpalette"),
+        Category(name: "Notícias", englishName: "News", order: 6, symbolName: "newspaper"),
+        Category(name: "Esportes", englishName: "Sports", order: 7, symbolName: "figure.run"),
+        Category(name: "Entretenimento", englishName: "Entertainment", order: 8, symbolName: "tv"),
+        Category(name: "Outros", englishName: "Other", order: 9, symbolName: "ellipsis.circle"),
+    ]
+
+    private static let ptBRSeedDefinitions: [(name: String, definition: String)] = [
+        ("Tecnologia", "IA/programação/software/gadgets/TI em geral. Exemplos: Claude, RAG, embedding, GitHub, alucinação, inteligência artificial, aprendizado de máquina, LLM, IA generativa. Observação: IA, inteligência artificial, aprendizado de máquina e LLM sempre vão em Tecnologia."),
+        ("Economia", "Negócios/finanças/mercados/gestão de empresas/marketing. Exemplos: preço de ações, resultados financeiros, investimento em startups."),
+        ("Saúde", "Medicina/corpo/nutrição/saúde mental/doenças. Exemplos: microbioma intestinal, sono, vacinas. Observação: a alucinação da IA pertence a Tecnologia, não a Saúde."),
+        ("Design", "UI/UX/design gráfico/design de produto/arquitetura. Exemplos: Figma, tipografia."),
+        ("Estudos", "Pesquisa/artigos científicos/áreas acadêmicas/educação/teoria. Exemplos: matemática, física, PMBOK, congressos acadêmicos."),
+        ("Arte", "Belas-artes/música/pintura/literatura/criação. Exemplos: arte contemporânea, romances."),
+        ("Notícias", "Atualidades/política/acontecimentos/sociedade em geral. Exemplos: eleições, reformas legais, desastres."),
+        ("Esportes", "Competições/atletas/times/jogos. Exemplos: futebol, Shohei Ohtani. Observação: pessoas sem relação com o esporte não vão em Esportes."),
+        ("Entretenimento", "Filmes/TV/games/celebridades/lazer. Exemplos: filmes, serviços de streaming."),
+        ("Outros", "Tudo o que não se encaixa claramente nas categorias acima. Nomes ambíguos de pessoas/organizações e termos genéricos (ex.: “homem”, “empresa”, “usuário”) vão aqui."),
+    ]
+
+    private static let ptBRFirstPassTieBreakers = """
+        - Termos técnicos claros (IA / inteligência artificial / aprendizado de máquina / LLM / IA generativa / programação / computação em nuvem) sempre vão em Tecnologia (contraexemplo: “alucinação da IA” é Tecnologia, não Saúde)
+        - Doença / nutrição / sono / saúde mental / medicina sempre vão em Saúde (contraexemplo: a IA em “IA médica” é Tecnologia)
+        - Preço de ações / resultados financeiros / investimento / marketing / gestão sempre vão em Economia
+        - Competições / atletas / jogos / times sempre vão em Esportes (contraexemplo: pessoas sem relação com o esporte)
+        - Política / acontecimentos / desastres / reformas legais sempre vão em Notícias
         """
 }

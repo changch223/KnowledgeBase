@@ -37,7 +37,7 @@ struct LintNowButton: View {
                 }
                 if isRunning {
                     Text(remainingTags > 0
-                         ? "検知・修正中… (残り \(remainingTags))"
+                         ? String(localized: "settings.lintNow.button.runningRemaining \(remainingTags)")
                          : NSLocalizedString("settings.lintNow.button.running", comment: ""))
                         .font(.body)
                 } else {

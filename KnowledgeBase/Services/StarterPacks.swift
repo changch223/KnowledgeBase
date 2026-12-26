@@ -2,7 +2,7 @@
 //  StarterPacks.swift
 //  KnowledgeBase
 //
-//  spec 109 — 山水クイズの「見本」。自作の短い知識 (7 言語 × 3 パック × 3 件) を同梱 JSON から読む。
+//  spec 109 — 山水クイズの「見本」。自作の短い知識 (10 言語 × 3 パック × 3 件) を同梱 JSON から読む。
 //  SwiftData には入れない (CloudKit 同期・AI backfill・整理ループ・検索に混ざるのを防ぐ)。
 //
 

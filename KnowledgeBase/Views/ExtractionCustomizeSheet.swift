@@ -27,15 +27,15 @@ struct ExtractionCustomizeSheet: View {
     /// よく使う生成の方向性 (タップで guidance に入力)。
     private struct Preset { let title: LocalizedStringKey; let text: String }
     private static let presets: [Preset] = [
-        Preset(title: "detail.customize.preset.brief", text: "結論と要点だけを短くまとめる"),
-        Preset(title: "detail.customize.preset.technical", text: "技術的な仕組み・実装の詳細を重視する"),
-        Preset(title: "detail.customize.preset.people", text: "登場する人物・組織とその関係を中心にする"),
-        Preset(title: "detail.customize.preset.beginner", text: "専門用語をかみ砕き、初心者にも分かるようにやさしく"),
-        Preset(title: "detail.customize.preset.data", text: "数値・日付・統計などの具体的なデータを重視する"),
+        Preset(title: "detail.customize.preset.brief", text: String(localized: "detail.customize.preset.brief.text")),
+        Preset(title: "detail.customize.preset.technical", text: String(localized: "detail.customize.preset.technical.text")),
+        Preset(title: "detail.customize.preset.people", text: String(localized: "detail.customize.preset.people.text")),
+        Preset(title: "detail.customize.preset.beginner", text: String(localized: "detail.customize.preset.beginner.text")),
+        Preset(title: "detail.customize.preset.data", text: String(localized: "detail.customize.preset.data.text")),
         // 個別フィールド狙い (要約 / 事実 / 人物・モノ を別々に方向づけ、合成できる)
-        Preset(title: "detail.customize.preset.summaryShort", text: "要約は2〜3行で簡潔にする"),
-        Preset(title: "detail.customize.preset.moreFacts", text: "重要な事実をできるだけ多く拾う"),
-        Preset(title: "detail.customize.preset.peopleDetail", text: "人物・組織・モノを漏れなく拾う")
+        Preset(title: "detail.customize.preset.summaryShort", text: String(localized: "detail.customize.preset.summaryShort.text")),
+        Preset(title: "detail.customize.preset.moreFacts", text: String(localized: "detail.customize.preset.moreFacts.text")),
+        Preset(title: "detail.customize.preset.peopleDetail", text: String(localized: "detail.customize.preset.peopleDetail.text"))
     ]
 
     /// プリセットを guidance に追加 (重複は足さない)。複数タップで方向を合成できる。

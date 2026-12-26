@@ -221,7 +221,8 @@ private struct TagFilterChip: View {
             .foregroundStyle(isSelected ? Color.white : .primary)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text("\(tag.name)、\((tag.articles ?? []).count) 件\(isSelected ? "、選択中" : "")"))
+        .accessibilityLabel(Text("category.detail.tagChip.a11y \(tag.name) \((tag.articles ?? []).count)"))
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityIdentifier("category.detail.tagChip.\(tag.name)")
     }
 }

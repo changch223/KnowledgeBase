@@ -193,12 +193,12 @@ struct DeepDiveChatView: View {
         guard let tracker = services.understandingTrackerService else { return }
         try? await tracker.recordUnderstood(card: card)
         // 視覚 fb: toast 表示 + AI に「次の確認質問」を投げる (家庭教師ループ継続)
-        await showAck("✓ 記録しました")
+        await showAck(String(localized: "deepdive.ack.understood"))
         if let service = services.deepDiveChatService, let session {
             isSending = true
             defer { isSending = false }
             _ = try? await service.sendUserMessage(
-                "今のところまでは理解しました。もう少し進んだ次の確認質問を 1 つお願いします。",
+                String(localized: "deepdive.message.understood"),
                 in: session,
                 card: card
             )
@@ -211,10 +211,10 @@ struct DeepDiveChatView: View {
               let service = services.deepDiveChatService,
               let session else { return }
         try? await tracker.recordNeedMore(card: card)
-        await showAck("🤔 別の角度で聞きます")
+        await showAck(String(localized: "deepdive.ack.needMore"))
         isSending = true
         defer { isSending = false }
-        _ = try? await service.sendUserMessage("もう少し別の角度から教えてください。", in: session, card: card)
+        _ = try? await service.sendUserMessage(String(localized: "deepdive.message.needMore"), in: session, card: card)
     }
 
     private func handleDismissed() async {

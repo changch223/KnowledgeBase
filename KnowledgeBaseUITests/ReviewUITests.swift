@@ -8,7 +8,10 @@
 import XCTest
 
 final class ReviewUITests: XCTestCase {
-    override func setUpWithError() throws { continueAfterFailure = false }
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait   // 起動テスト (LaunchTests) は横向きのまま終わることがある
+    }
 
     /// 端末に残った記録に左右されないよう、判定に使う値をすべて起動引数で上書きする (日付でない値 = 記録なし)。
     private func ready(days: Int) -> [String] {
@@ -99,7 +102,7 @@ final class ReviewUITests: XCTestCase {
 
     @MainActor
     func testSharedPicture() throws {
-        for language in ["ja", "de", "es"] {
+        for language in ["ja", "de", "es", "fr", "it", "pt-BR"] {
             let app = launch(language: language)
             playQuiz(app, recalled: true)
             app.buttons["sansui.share"].tap()

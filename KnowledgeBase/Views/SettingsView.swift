@@ -186,22 +186,24 @@ struct SettingsView: View {
                 }
                 .accessibilityIdentifier("settings.safariSetup.entry")
 
-                // spec 042: 翻訳セットアップ (英語記事抽出時に必要)
-                NavigationLink(value: TranslationSetupDestination()) {
-                    HStack(spacing: DS.Spacing.lg) {
-                        Image(systemName: "character.book.closed")
-                            .foregroundStyle(DS.Color.sumiInk)
-                            .frame(width: 24)
-                        Text("settings.translationSetup.entry")
-                        Spacer()
-                        if serviceContainer.translationAvailability?.needsSetup == true {
-                            Image(systemName: "exclamationmark.circle.fill")
-                                .foregroundStyle(.orange)
-                                .accessibilityIdentifier("settings.translationSetup.needsSetupMark")
+                // spec 042: 翻訳セットアップ (英語 → 日本語のモデル)。使うのは生成言語が日本語のときだけ
+                if PipelineLanguage.current == .ja {
+                    NavigationLink(value: TranslationSetupDestination()) {
+                        HStack(spacing: DS.Spacing.lg) {
+                            Image(systemName: "character.book.closed")
+                                .foregroundStyle(DS.Color.sumiInk)
+                                .frame(width: 24)
+                            Text("settings.translationSetup.entry")
+                            Spacer()
+                            if serviceContainer.translationAvailability?.needsSetup == true {
+                                Image(systemName: "exclamationmark.circle.fill")
+                                    .foregroundStyle(.orange)
+                                    .accessibilityIdentifier("settings.translationSetup.needsSetupMark")
+                            }
                         }
                     }
+                    .accessibilityIdentifier("settings.translationSetup.entry")
                 }
-                .accessibilityIdentifier("settings.translationSetup.entry")
             }
 
             // spec 090: 「管理」(手動) と「整理」(自動) を 2 グループに分割。

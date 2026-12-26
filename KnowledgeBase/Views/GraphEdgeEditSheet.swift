@@ -36,8 +36,8 @@ struct GraphEdgeEditSheet: View {
     var body: some View {
         Form {
             Section("関係") {
-                LabeledContent("From", value: edge.source?.name ?? "(削除済)")
-                LabeledContent("To", value: edge.target?.name ?? "(削除済)")
+                LabeledContent("From", value: edge.source?.name ?? String(localized: "graph.node.deleted"))
+                LabeledContent("To", value: edge.target?.name ?? String(localized: "graph.node.deleted"))
             }
 
             Section {
@@ -114,7 +114,7 @@ struct GraphEdgeEditSheet: View {
             _ = try store.renameEdgeLabel(edge, to: trimmedDraft.isEmpty ? nil : trimmedDraft)
             dismiss()
         } catch {
-            errorMessage = "保存に失敗しました。"
+            errorMessage = String(localized: "graph.error.save")
         }
     }
 
@@ -124,7 +124,7 @@ struct GraphEdgeEditSheet: View {
             try store.deleteEdge(edge)
             dismiss()
         } catch {
-            errorMessage = "削除に失敗しました。"
+            errorMessage = String(localized: "graph.error.delete")
         }
     }
 }
