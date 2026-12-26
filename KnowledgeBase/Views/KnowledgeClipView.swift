@@ -32,6 +32,8 @@ struct KnowledgeClipView: View {
     @State private var showAddArticle: Bool = false
     /// spec 112: トピックを読んでホームに戻ったら、評価をお願いしてよい区切りになる。
     @State private var topicWasRead = false
+    @State private var sansuiSession: SansuiSession?
+    @State private var sansuiShared: SansuiSharedPicture?
     @State private var reviewMoment = false
 
     // spec 066 (News+ フィード): 記事 + Wiki 更新を @Query で取り、FeedBuilder.assemble で
@@ -94,7 +96,7 @@ struct KnowledgeClipView: View {
                     ProcessingInlineStatus(monitor: monitor)
 
                     // spec 109: わたしの山水 (3 問クイズの入口)
-                    SansuiCard(pages: feedWikiPages)
+                    SansuiCard(pages: feedWikiPages, session: $sansuiSession, shared: $sansuiShared)
 
                     // spec 104: 「最近保存したもの」棚。
                     if !recentSavedArticles.isEmpty {
@@ -219,12 +221,12 @@ struct KnowledgeClipView: View {
                 try? await services.digestService?.regenerateAllStale()
                 refreshFeedOrder()  // spec 080拡張: 引っ張り更新で重要×最新×既読 並びを取り直す
             }
-            .sheet(isPresented: $showAddArticle) {
-                AddArticleSheet()
-            }
             .accessibilityIdentifier("clip.scroll")
         }
         .accessibilityIdentifier("clip.root")
+        // iOS 26.4: 重ねる画面は NavigationStack の外側から出す (SansuiCard.swift の説明を参照)。
+        .sheet(isPresented: $showAddArticle) { AddArticleSheet() }
+        .sansuiPresentation(session: $sansuiSession, shared: $sansuiShared)
         .onChange(of: path.isEmpty) { _, isHome in
             guard isHome, topicWasRead else { return }
             topicWasRead = false

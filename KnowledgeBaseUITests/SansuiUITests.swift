@@ -109,4 +109,68 @@ final class SansuiUITests: XCTestCase {
         sleep(1)
         keep("share")
     }
+
+    /// 記事のシートの上に編集のシートを重ねても、どちらも閉じない (iOS 26.4 で作り直されないこと)。
+    @MainActor
+    func testEditSheetStaysOverArticleFromLibrary() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-screenshotDemo", "YES", "-screenshotScreen", "library", "-AppleLanguages", "(ja)"]
+        app.launch()
+        let row = app.buttons.matching(identifier: "articleListRow").firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 30))
+        row.tap()
+        let menu = app.buttons["articleDetail.correctButton"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 20))
+        menu.tap()
+        let customize = app.buttons["生成内容をカスタマイズする"]
+        XCTAssertTrue(customize.waitForExistence(timeout: 10))
+        customize.tap()
+        sleep(4)
+        keep("edit-over-article")
+        XCTAssertTrue(app.descendants(matching: .any)["customize.guidanceField"].exists)
+    }
+
+    @MainActor
+    private func open(_ screen: String) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-screenshotDemo", "YES", "-screenshotScreen", screen, "-AppleLanguages", "(ja)"]
+        app.launch()
+        return app
+    }
+
+    /// ホームの「＋」から写真を選ぶ画面を重ねても閉じない。
+    @MainActor
+    func testPhotoPickerStaysOverAddSheet() {
+        let app = open("home")
+        let add = app.buttons["toolbar.addArticle"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 30))
+        add.tap()
+        let field = app.descendants(matching: .any)["addArticle.urlField"]
+        XCTAssertTrue(field.waitForExistence(timeout: 20))
+        let photo = app.buttons["addArticle.imagePickerButton"]
+        if !photo.isHittable { app.swipeUp() }
+        photo.tap()
+        sleep(6)
+        keep("photo-picker")
+        XCTAssertFalse(photo.isHittable)
+    }
+
+    /// トピックの編集画面に確認の表示を重ねても閉じない。
+    @MainActor
+    func testAlertStaysOverTopicEdit() {
+        let app = open("topic")
+        let menu = app.buttons["conceptPageDetail_editButton"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 30))
+        sleep(2)
+        menu.tap()
+        let edit = app.buttons["編集"].firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 10))
+        edit.tap()
+        let delete = app.buttons["conceptPageEditSheet_deleteButton"]
+        for _ in 0..<6 where !delete.isHittable { app.swipeUp() }
+        delete.tap()
+        sleep(3)
+        keep("topic-delete-alert")
+        XCTAssertTrue(app.alerts.firstMatch.exists)
+    }
 }

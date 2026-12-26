@@ -73,9 +73,10 @@ struct ArticleListView: View {
                 .navigationDestination(for: ConceptPageDetailDestination.self) { dest in
                     ConceptPageDetailLoader(destinationID: dest.id)
                 }
-                .sheet(item: $selectedArticle) { article in
-                    ArticleDetailView(article: article)
-                }
+            }
+            // NavigationStack の外側から出す。内側だと iOS 26.4 で、記事の「⋯」メニューが開かない。
+            .sheet(item: $selectedArticle) { article in
+                ArticleDetailView(article: article)
             }
             .sheet(isPresented: $showAddArticle) {
                 AddArticleSheet()

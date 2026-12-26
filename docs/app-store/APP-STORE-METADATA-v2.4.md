@@ -122,6 +122,7 @@ Webやニュースを保存、クイズで復習
 ・画面も、AI が書く要約やトピック、回答も、選んだ言語になります
 ・これで10言語。設定の「生成言語」からいつでも変更できます
 ・まだ対応していない言語の iPhone では、AI の出力も画面と同じ英語になるように直しました
+・一部の iOS で、クイズの絵の共有と、ライブラリの記事の「⋯」メニューが開かない問題を直しました
 ```
 (実測 148 / 上限 4000)
 
@@ -240,6 +241,7 @@ Now in French, Italian, and Brazilian Portuguese.
 ・The app and everything the AI writes — summaries, topics, and answers — follow the language you choose
 ・That makes 10 languages. Change yours anytime under Generation Language in Settings
 ・On iPhones set to a language we don't support yet, the AI now writes in English, like the rest of the app
+・Fixed sharing your quiz picture and opening the ⋯ menu on Library articles on some iOS versions
 ```
 (実測 346 / 上限 4000)
 
@@ -364,6 +366,7 @@ App 会从已保存文章的要点中出3道小题。想起来了，山的墨色
 ・界面以及 AI 撰写的摘要、主题和回答，都会使用你选择的语言
 ・现已支持 10 种语言，可随时在设置的“生成语言”中更改
 ・如果 iPhone 使用尚未支持的语言，AI 现在会与界面一样使用英语
+・修复了部分 iOS 版本上无法分享问答画作、无法打开资料库文章“⋯”菜单的问题
 ```
 (実測 119 / 上限 4000)
 
@@ -488,6 +491,7 @@ App 會從已儲存文章的要點中出3題。想起來了，山的墨色就會
 ・介面以及 AI 撰寫的摘要、主題和回答，都會使用你選擇的語言
 ・現已支援 10 種語言，可隨時在設定的「產生語言」中更改
 ・如果 iPhone 使用尚未支援的語言，AI 現在會與介面一樣使用英文
+・修正部分 iOS 版本無法分享問答畫作、無法打開資料庫文章「⋯」選單的問題
 ```
 (実測 119 / 上限 4000)
 
@@ -612,6 +616,7 @@ Knowledge Base는 「읽고 잊어버리는 습관」을 졸업하게 해주는,
 ・화면은 물론 AI가 쓰는 요약, 주제, 답변까지 선택한 언어로 표시됩니다
 ・이제 10개 언어를 지원하며, 설정의 ‘생성 언어’에서 언제든 바꿀 수 있습니다
 ・아직 지원하지 않는 언어의 iPhone에서는 AI도 화면과 같은 영어로 작성합니다
+・일부 iOS 버전에서 퀴즈 그림 공유와 보관함 글의 ‘⋯’ 메뉴가 열리지 않던 문제를 해결했습니다
 ```
 (実測 167 / 上限 4000)
 
@@ -730,6 +735,7 @@ Ahora también en francés, italiano y portugués de Brasil.
 ・La app y todo lo que escribe la IA (resúmenes, temas y respuestas) siguen el idioma que elijas
 ・Ya son 10 idiomas. Cámbialo cuando quieras en Ajustes, en Idioma de generación
 ・En los iPhone con un idioma aún no disponible, la IA ahora escribe en inglés, igual que el resto de la app
+・Corregido: en algunas versiones de iOS no se podía compartir el dibujo del quiz ni abrir el menú ⋯ de los artículos de la biblioteca
 ```
 (実測 342 / 上限 4000)
 
@@ -847,6 +853,7 @@ Jetzt auch auf Französisch, Italienisch und brasilianischem Portugiesisch.
 ・Die App und alles, was die KI schreibt (Zusammenfassungen, Themen, Antworten), folgen der gewählten Sprache
 ・Damit sind es 10 Sprachen. Sie ändern sie jederzeit in den Einstellungen unter „Generierungssprache“
 ・Auf iPhones mit einer noch nicht unterstützten Sprache schreibt die KI jetzt Englisch, wie der Rest der App
+・Behoben: Unter einigen iOS-Versionen ließen sich das Quizbild nicht teilen und das Menü ⋯ bei Artikeln in der Bibliothek nicht öffnen
 ```
 (実測 395 / 上限 4000)
 
@@ -958,6 +965,7 @@ Knowledge Base parle maintenant français.
 ・L'app et tout ce que l'IA écrit (résumés, sujets, réponses) suivent la langue de votre choix
 ・Italien et portugais du Brésil disponibles aussi : 10 langues en tout
 ・Vous utilisiez déjà l'app ? Choisissez Français dans les réglages de l'app, sous Langue de génération, pour que l'IA écrive en français
+・Corrigé : sur certaines versions d’iOS, impossible de partager l’image du quiz ou d’ouvrir le menu ⋯ des articles de la bibliothèque
 ```
 (実測 344 / 上限 4000)
 
@@ -1069,6 +1077,7 @@ Knowledge Base ora parla italiano.
 ・L'app e tutto ciò che scrive l'IA (riassunti, argomenti, risposte) seguono la lingua che scegli
 ・Disponibili anche francese e portoghese brasiliano: 10 lingue in tutto
 ・Usavi già l'app? Scegli Italiano nelle impostazioni dell'app, in Lingua di generazione, perché l'IA scriva in italiano
+・Risolto: su alcune versioni di iOS non si potevano condividere il disegno del quiz né aprire il menu ⋯ degli articoli nella libreria
 ```
 (実測 324 / 上限 4000)
 
@@ -1180,6 +1189,7 @@ O Knowledge Base agora fala português.
 ・O app e tudo o que a IA escreve (resumos, tópicos, respostas) seguem o idioma que você escolher
 ・Francês e italiano também chegaram: são 10 idiomas no total
 ・Já usava o app? Escolha Português (Brasil) nos ajustes do app, em Idioma de geração, para a IA escrever em português
+・Corrigido: em algumas versões do iOS, não era possível compartilhar o desenho do quiz nem abrir o menu ⋯ dos artigos da biblioteca
 ```
 (実測 315 / 上限 4000)
 
@@ -1298,6 +1308,7 @@ Ahora también en francés, italiano y portugués de Brasil.
 ・La app y todo lo que escribe la IA (resúmenes, temas y respuestas) siguen el idioma que elijas
 ・Ya son 10 idiomas. Cámbialo cuando quieras en Ajustes, en Idioma de generación
 ・En los iPhone con un idioma aún no disponible, la IA ahora escribe en inglés, igual que el resto de la app
+・Corregido: en algunas versiones de iOS no se podía compartir el dibujo del quiz ni abrir el menú ⋯ de los artículos de la biblioteca
 ```
 (実測 342 / 上限 4000)
 
