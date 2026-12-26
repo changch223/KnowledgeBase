@@ -20,7 +20,7 @@ size_for() {
 
 for locale in "${locales[@]}"; do
   mkdir -p "output/$locale"
-  for n in 01-sansui 02-quiz 03-wiki 04-chat 05-save 06-library; do
+  for n in 01-wiki 02-chat 03-sansui 04-quiz 05-save 06-library; do
     for suffix in "" -65 -63 -61; do
       f="$locale/$n$suffix.html"
       [ -f "$f" ] || continue

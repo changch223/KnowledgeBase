@@ -1,6 +1,10 @@
 # App Store スクリーンショット (自動生成)
 
-## v2.0 (2026-11) — まずここを読む
+## v2.3 (2026-12) — いまの並び
+- 6 枚: `01-wiki`（AI が要約）→ `02-chat`（AI に聞ける）→ `03-sansui` → `04-quiz` → `05-save` → `06-library`。検索結果に出る最初の 3 枚で「何のアプリか」が分かる順にした。
+- 見出しの大きさは `HEADLINE_PX`（言語ごと）。App Store Connect には中型（`-63`、1206×2622）だけ入れればよい。大型には自動で使われる。
+
+## v2.0 (2026-11)
 - 元画像はシミュレータのデモデータで撮る: `ScreenShot/capture.sh` (DEBUG ビルドの `-screenshotDemo` モード。
   iPhone 17 Pro で 7 ロケール × 5 画面を `ScreenShot/<locale>/` に保存。in-memory のデモデータなので実データや iCloud に触れない)。
 - 合成と PNG 化: `cd ScreenShot/appstore && python3 build.py && ./render.sh`
