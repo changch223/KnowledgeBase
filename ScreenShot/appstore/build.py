@@ -36,10 +36,10 @@ LOCALES = ["ja", "zh-Hans", "zh-Hant", "en", "ko", "es", "de"]
 # 元画像はロケールごとに ScreenShot/<locale>/<ファイル名> を優先探索し、無ければこのファイル名で
 # ScreenShot/ 直下 (ja 実機) にフォールバックする。
 SLIDE_LAYOUT = [
-    ("01-sansui", "knowledge base.PNG", "right", 1010),
-    ("02-quiz", "sansui quiz.PNG", "right", 1490),
-    ("03-wiki", "wiki page.PNG", "right", 2160),
-    ("04-chat", "AI Chat.PNG", "right", 2150),
+    ("01-wiki", "wiki page.PNG", "right", 2160),
+    ("02-chat", "AI Chat.PNG", "right", 2150),
+    ("03-sansui", "knowledge base.PNG", "right", 1010),
+    ("04-quiz", "sansui quiz.PNG", "right", 1490),
     ("05-save", "content page.PNG", "right", 1310),
     ("06-library", "library.PNG", "right", 1370),
 ]
@@ -47,37 +47,40 @@ SLIDE_LAYOUT = [
 # ロケール別キャプション。SLIDE_LAYOUT と同じ順序 6 件、各 (見出し, サブ, チップ文言)。
 # 《》の位置は言語ごとに自然な語順に置いてある (docs/app-store/RELEASE-MATERIALS.md §1-J の
 # ASO コピーに合わせた訳語・用語統一済み)。
+# 検索結果の小さい表示でも読めるよう、見出しは 1 行に収まる最大の大きさにする。
+HEADLINE_PX = {"ja": 104, "zh-Hans": 112, "zh-Hant": 112, "en": 92, "ko": 100, "es": 84, "de": 84}
+
 CAPTIONS = {
     "ja": [
+        ("保存した記事を、|AIが《要約》。", "要点を、トピックごとに1ページへ", "出典つき"),
+        ("読んだ記事のことを、|AIに《聞ける》。", "保存した記事をもとに、出典つきで回答", "出典つきの回答"),
         ("読んだことが、|《山》になる。", "思い出すほど、墨が濃くなる", "わたしの山水"),
         ("3問、1分。|《遊んで》思い出す。", "保存した記事の要点からクイズに", "間違えても減らない"),
-        ("AIが、あなただけの|《百科事典》を編さん。", "複数の記事を1ページに束ねる", "読むほど育つ"),
-        ("あなたの知識に、|《根拠付き》で答える。", "引用をタップで元記事へ", "出典付き回答"),
-        ("読んだその場で、|《2タップ》で保存。", "URL・写真・PDF・音声も", "共有からすぐ"),
+        ("「あとで読む」を、|《2タップ》で保存。", "URL・写真・PDF・音声も", "共有からすぐ"),
         ("分野もタグも、|AIが《自動》で整理。", "保存するほど、見つけやすくなる", "自動で分類"),
     ],
     "zh-Hans": [
+        ("保存的文章，|AI 帮你《总结》。", "要点按主题汇成一页", "附出处"),
+        ("读过的内容，|直接《问 AI》。", "根据你保存的文章，附出处回答", "附出处回答"),
         ("读过的内容，|变成一座《山》。", "越能想起，墨色越浓", "我的山水"),
         ("3道题，1分钟。|《边玩》边想起。", "用你保存的文章要点出题", "答错也不会变淡"),
-        ("AI 为你编纂|专属《百科全书》。", "多篇文章汇成一页", "越读越丰富"),
-        ("你的知识，|《有据可查》地回答。", "点击引用直达原文", "附出处回答"),
-        ("读到就存，|《两步》搞定。", "URL・照片・PDF・语音都行", "分享即可保存"),
+        ("稍后阅读，|《两步》保存。", "URL・照片・PDF・语音都行", "分享即可保存"),
         ("类别与标签，|AI《自动》整理。", "保存越多，越容易找到", "自动分类"),
     ],
     "zh-Hant": [
+        ("儲存的文章，|AI 幫你《摘要》。", "要點依主題彙整成一頁", "附出處"),
+        ("讀過的內容，|直接《問 AI》。", "根據你儲存的文章，附出處回答", "附出處回答"),
         ("讀過的內容，|變成一座《山》。", "越能想起，墨色越濃", "我的山水"),
         ("3題，1分鐘。|《邊玩》邊想起。", "用你儲存的文章要點出題", "答錯也不會變淡"),
-        ("AI 為你編纂|專屬《百科全書》。", "多篇文章彙整成一頁", "越讀越豐富"),
-        ("你的知識，|《有憑有據》地回答。", "點擊引用直達原文", "附出處回答"),
-        ("讀到就存，|《兩步》搞定。", "URL・照片・PDF・語音都行", "分享即可儲存"),
+        ("稍後閱讀，|《兩步》儲存。", "URL・照片・PDF・語音都行", "分享即可儲存"),
         ("類別與標籤，|AI《自動》整理。", "儲存越多，越容易找到", "自動分類"),
     ],
     "en": [
+        ("Saved articles,|《summarized》 by AI.", "Key points by topic, on one page", "With sources"),
+        ("《Ask AI》 about|what you've read.", "Answers from your saved articles, with sources", "Answers with sources"),
         ("What you read|becomes a 《mountain》.", "The more you recall, the deeper the ink", "My Ink Landscape"),
         ("3 questions. 1 minute.|Remember by 《playing》.", "Quizzes made from your saved articles", "Mistakes cost nothing"),
-        ("AI compiles your own|《personal encyclopedia》.", "Multiple articles, one page", "Grows as you read"),
-        ("Answers to your knowledge,|《backed by citations》.", "Tap a citation to jump to the source", "Answers with sources"),
-        ("Save as you read,|in just 《2 taps》.", "URL, photo, PDF, or audio", "Straight from Share Sheet"),
+        ("Read it later.|Save in 《2 taps》.", "URL, photo, PDF, or audio", "Straight from Share Sheet"),
         ("Categories and tags,|organized 《automatically》.", "The more you save, the easier to find", "Auto-classified"),
     ],
     # v1.1 追加ロケール (docs/app-store/RELEASE-MATERIALS.md §1-K 対応)。用語は各言語の
@@ -85,27 +88,27 @@ CAPTIONS = {
     # página de concepto/Corregir」、Deutsch「Wissen/Konzeptseite/Korrigieren」)。de は §1-K の
     # 方針どおりストアコピーのみ Sie 調 (アプリ内 UI は du 調のまま)。
     "ko": [
+        ("저장한 기사를|AI가 《요약》.", "요점을 주제별로 한 페이지에", "출처 표시"),
+        ("읽은 내용을|《AI에게》 질문.", "저장한 기사를 바탕으로 출처와 함께 답변", "출처 있는 답변"),
         ("읽은 것이|《산》이 됩니다.", "떠올릴수록 먹빛이 짙어집니다", "나의 산수화"),
         ("3문제, 1분.|《놀면서》 떠올리기.", "저장한 기사의 요점이 퀴즈로", "틀려도 옅어지지 않아요"),
-        ("AI가 만드는|나만의 《백과사전》.", "여러 기사를 한 페이지로 묶습니다", "읽을수록 자랍니다"),
-        ("당신의 지식에|《근거와 함께》 답합니다.", "인용을 탭하면 원본 기사로", "출처 있는 답변"),
-        ("읽은 그 자리에서|《두 번의 탭》으로 저장.", "URL・사진・PDF・음성도", "공유에서 바로"),
+        ("나중에 읽을 글,|《두 번의 탭》으로 저장.", "URL・사진・PDF・음성도", "공유에서 바로"),
         ("분야도 태그도|AI가 《자동으로》 정리.", "저장할수록 찾기 쉬워집니다", "자동 분류"),
     ],
     "es": [
+        ("La IA 《resume》|tus artículos.", "Lo esencial por tema, en una página", "Con fuentes"),
+        ("《Pregunta a la IA》|sobre lo que leíste.", "Responde con tus artículos y sus fuentes", "Respuestas con fuentes"),
         ("Lo que lees se|convierte en 《montaña》.", "Cuanto más recuerdas, más intensa la tinta", "Mi paisaje de tinta"),
         ("3 preguntas, 1 minuto.|Recuerda 《jugando》.", "Preguntas sacadas de tus artículos", "Fallar no resta nada"),
-        ("La IA crea tu propia|《enciclopedia》.", "Varios artículos, una sola página", "Crece con cada lectura"),
-        ("Responde a tu conocimiento|《con pruebas》.", "Toca una cita para ir a la fuente", "Respuestas con fuentes"),
-        ("Guarda en el momento,|en 《2 toques》.", "URL, foto, PDF o audio", "Directo desde Compartir"),
-        ("Categorías y etiquetas,|organizadas 《automáticamente》.", "Cuanto más guardas, más fácil de encontrar", "Clasificación automática"),
+        ("Léelo más tarde:|guarda en 《2 toques》.", "URL, foto, PDF o audio", "Directo desde Compartir"),
+        ("Categorías y etiquetas,|organizadas 《solas》.", "Cuanto más guardas, más fácil de encontrar", "Clasificación automática"),
     ],
     "de": [
-        ("Was Sie lesen,|wird zum 《Berg》.", "Je mehr Sie erinnern, desto kräftiger die Tusche", "Meine Tuschelandschaft"),
+        ("Die KI 《fasst》|Artikel 《zusammen》.", "Das Wichtigste je Thema auf einer Seite", "Mit Quellen"),
+        ("《Fragen Sie die KI》|zu Ihren Artikeln.", "Antworten aus Ihren Artikeln, mit Quellen", "Antworten mit Quellen"),
+        ("Was Sie lesen,|wird zum 《Berg》.", "Erinnern macht die Tusche kräftiger", "Meine Tuschelandschaft"),
         ("3 Fragen, 1 Minute.|《Spielend》 erinnern.", "Fragen aus Ihren gesicherten Artikeln", "Fehler kosten nichts"),
-        ("Die KI baut Ihre eigene|《Enzyklopädie》.", "Mehrere Artikel, eine Seite", "Wächst mit jeder Lektüre"),
-        ("Antworten auf Ihr Wissen,|《mit Belegen》.", "Tippen Sie auf ein Zitat für die Quelle", "Antworten mit Quellen"),
-        ("Sichern Sie sofort,|in 《nur 2 Tipps》.", "URL, Foto, PDF oder Audio", "Direkt aus dem Teilen-Menü"),
+        ("Später lesen:|mit 《2 Tipps》 sichern.", "URL, Foto, PDF oder Audio", "Direkt aus dem Teilen-Menü"),
         ("Kategorien und Tags,|《automatisch》 organisiert.", "Je mehr Sie sichern, desto leichter zu finden", "Automatisch sortiert"),
     ],
 }
@@ -138,21 +141,21 @@ TEMPLATE = """<!DOCTYPE html>
   /* ===== 上帯 (キャプション) — 見出しベースラインは全 5 枚で固定 ===== */
   .band {{
     position:absolute; top:0; left:0; right:0; height:560px;
-    padding:112px 96px 0 96px;
+    padding:92px 84px 0 84px;
   }}
   .headline {{
     font-family:"Hiragino Mincho ProN","YuMincho","Noto Serif JP",serif;
     font-weight:700;
     color:#1C1B19;                    /* 墨 sumiInk */
-    font-size:76px; line-height:1.30;
+    font-size:{headline_px}px; line-height:1.26;
     letter-spacing:0.005em;
   }}
   .headline .accent {{ color:#3A4A63; }}   /* 藍アクセント (キーワードのみ) */
   .sub {{
-    margin-top:30px;
-    font-weight:400;
+    margin-top:28px;
+    font-weight:500;
     color:#57524A;                    /* 墨中間 sumiMid */
-    font-size:40px; line-height:1.4;
+    font-size:46px; line-height:1.35;
   }}
   .hairline {{
     position:absolute; left:96px; right:96px; bottom:0;
@@ -262,6 +265,7 @@ def build_locale(locale: str):
                 lang=locale,
                 name=name + suffix,
                 slide_scale=slide_scale,
+                headline_px=HEADLINE_PX[locale],
                 headline=render_headline(headline),
                 sub=sub,
                 img=img_rel,

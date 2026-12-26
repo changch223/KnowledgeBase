@@ -1,7 +1,8 @@
 # App Store Connect メタデータ 一括コピペ表 — v2.3（7 ロケール）
 
 対象バージョン: **2.3** / build **8**。公開中は **v2.2（2026-12-26 日本時間）**。
-v2.2 版からの変更は「このバージョンの最新情報」だけ。名前・サブタイトル・プロモーション・概要・キーワード・URL・プライバシーの回答はそのまま。
+v2.2 版からの変更: 「このバージョンの最新情報」に加え、ASO のため名前・サブタイトル・プロモーション・概要の冒頭と順番・キーワード・カテゴリ（主: 仕事効率化 / 副: ユーティリティ）・スクリーンショットの順番と見出しを変更。URL とプライバシーの回答はそのまま。
+キーワードには、名前とサブタイトルに入っている語を重ねない（まとめて検索対象になるため）。
 ロケール順序: ja → en → zh-Hans → zh-Hant → ko → es → de。文字数は `len()` の実測。
 
 ---
@@ -26,43 +27,37 @@ v2.2 版からの変更は「このバージョンの最新情報」だけ。名
 ### 1. 名前
 
 ```
-まとメモ：AIが読んだ記事を自動まとめ
+まとメモ：あとで読む記事をAIが要約・自動整理
 ```
-(実測 19 / 上限 30)
+(実測 23 / 上限 30)
 
 ### 2. サブタイトル
 
 ```
-読んだ記事を、3問の遊びで思い出す
+Webやニュースを保存、クイズで復習
 ```
-(実測 17 / 上限 30)
-
+(実測 18 / 上限 30)
 
 ### 3. プロモーションテキスト
 
 ```
-読んだことが、山になる。保存した記事から3問のクイズが生まれ、思い出せるほど、あなたの山水が墨で濃くなります。間違えても減りません。見本つきで、入れてすぐ遊べます。
+保存した記事を、AIが要約して自動で整理。聞けば出典つきで答え、3問のクイズで読んだことを思い出せます。登録不要、AIの処理はすべてiPhoneの中。見本つきで、入れてすぐ試せます。
 ```
-(実測 82 / 上限 170)
+(実測 91 / 上限 170)
 
 ### 4. 概要
 
 ```
+記事を保存するだけ。AI が要点をまとめ、トピックごとに整理します。
+聞けば、保存した記事をもとに出典つきで答えます。3問のクイズで、読んだことを思い出せます。
+アカウント登録は不要。AI の処理は、すべて iPhone の中で行います。
+（AI 機能には、Apple Intelligence に対応した iPhone が必要です）
+
 ■ 「あとで読む」で、終わらせない。
 
 保存した記事、読み返せていますか？ためるだけで満足していませんか？
 まとメモは、保存した記事を AI が裏側で自動的に整理し、あなただけの百科事典に育て続けるアプリです。
 「あとで読む」を、ちゃんと「知識」に変えていきましょう。
-
-■ 新しい「わたしの山水」― 思い出すほど、濃くなる
-
-読んだトピックが、一つひとつの山になります。
-保存した記事の要点から3問のクイズが生まれ、思い出せると山の墨が濃くなり、松が増えていきます。
-
-・1回3問、約1分。答えのあとには、もとの記事を必ず表示
-・間違えても、しばらく開かなくても、山は薄くなりません
-・見本の問題つき。記事を保存する前でも、すぐに遊べます
-・できあがった山水は、1枚の絵にして共有できます（名前を入れる山は自分で選べます）
 
 ■ どこからでも、ひと手間で保存
 
@@ -90,6 +85,16 @@ v2.2 版からの変更は「このバージョンの最新情報」だけ。名
 ・引用番号をタップすると、まず出典をプレビュー。そのまま元記事へ
 ・一般知識で補うときは、はっきり明示
 ・キーワードで記事やトピックを探すのも同じ画面で
+
+■ 「わたしの山水」― 思い出すほど、濃くなる
+
+読んだトピックが、一つひとつの山になります。
+保存した記事の要点から3問のクイズが生まれ、思い出せると山の墨が濃くなり、松が増えていきます。
+
+・1回3問、約1分。答えのあとには、もとの記事を必ず表示
+・間違えても、しばらく開かなくても、山は薄くなりません
+・見本の問題つき。記事を保存する前でも、すぐに遊べます
+・できあがった山水は、1枚の絵にして共有できます（名前を入れる山は自分で選べます）
 
 ■ AI の間違いは、ひとことで直せる
 
@@ -120,7 +125,7 @@ v2.2 版からの変更は「このバージョンの最新情報」だけ。名
 
 さあ、あなたの iPhone の AI を最大限に活かして、読んだものを「自分だけの知識」に変えていきましょう。
 ```
-(実測 1729 / 上限 4000)
+(実測 1895 / 上限 4000)
 
 ### 5. このバージョンの最新情報
 
@@ -136,9 +141,9 @@ v2.2 版からの変更は「このバージョンの最新情報」だけ。名
 ### 6. キーワード
 
 ```
-あとで読む,記事保存,AI要約,まとめ,ノート,クリップ,スクラップ,知識整理,ブックマーク,オフライン,ウィキ,百科事典,PKM,翻訳,学習,クイズ,復習
+ブックマーク,リンク,クリップ,スクラップ,まとめ,ノート,知識,ナレッジ,PDF,文字起こし,翻訳,学習,勉強,読書,第二の脳,オフライン,情報収集,リスト,wiki,記録,メモ帳,管理,url
 ```
-(実測 78 / 上限 100)
+(実測 98 / 上限 100)
 
 ---
 
@@ -147,40 +152,35 @@ v2.2 版からの変更は「このバージョンの最新情報」だけ。名
 ### 1. 名前
 
 ```
-Knowledge Base: Second Brain
+Knowledge Base: AI Read Later
 ```
-(実測 28 / 上限 30)
+(実測 29 / 上限 30)
 
 ### 2. サブタイトル
 
 ```
-Recall what you read, by play
+Summarize & Recall Articles
 ```
-(実測 29 / 上限 30)
+(実測 27 / 上限 30)
 
 ### 3. プロモーションテキスト
 
 ```
-What you read becomes a mountain. Play 3 quick questions from your saved articles: the more you recall, the deeper the ink. Nothing fades if you miss.
+Save an article and AI sums it up by topic. Ask a question, get an answer with sources, and recall it with 3 quick questions. No account. AI runs on your iPhone.
 ```
-(実測 150 / 上限 170)
+(実測 161 / 上限 170)
 
 ### 4. 概要
 
 ```
+Save an article. AI pulls out the key points and organizes them by topic.
+Ask a question and get an answer with sources from what you saved. Then recall it with three quick questions.
+No account needed. All AI runs on your iPhone (requires Apple Intelligence).
+
 ■ Knowledge that grows on its own
 
 Just save the articles you find interesting — AI quietly compiles them into your own encyclopedia in the background.
 Knowledge Base is the gentle second brain that helps you graduate from "read once, forget forever."
-
-■ New: My Ink Landscape
-
-Every topic you read becomes a mountain. The app turns key points from your saved articles into three short questions. Recall one, and its mountain grows deeper in ink and gains pine trees.
-
-・Three questions, about a minute. The source article is always shown after you answer
-・Mountains never fade, whether you miss a question or take a long break
-・Sample questions included, so you can play before saving anything
-・Share your landscape as a picture. You choose which mountains show their names
 
 ■ Save from anywhere, in one step
 
@@ -209,6 +209,15 @@ Open the Knowledge tab to see what you saved recently and the key points of each
 - When general knowledge is used to fill a gap, it's always labeled clearly
 - Keyword search for articles and topics lives on the same screen
 
+■ My Ink Landscape
+
+Every topic you read becomes a mountain. The app turns key points from your saved articles into three short questions. Recall one, and its mountain grows deeper in ink and gains pine trees.
+
+・Three questions, about a minute. The source article is always shown after you answer
+・Mountains never fade, whether you miss a question or take a long break
+・Sample questions included, so you can play before saving anything
+・Share your landscape as a picture. You choose which mountains show their names
+
 ■ Fix AI's mistakes in one sentence
 
 - Tap "Review the Article Wording" on any article's detail page and describe the fix in plain language (e.g. "Claude Code is being misread as something else")
@@ -226,10 +235,6 @@ You always stay in control.
 
 English, Japanese, Simplified Chinese, Traditional Chinese, Korean, Spanish, and German. The interface and everything the AI writes — summaries, topics, and answers — follow the language you choose in Settings.
 
-■ A calm, considered aesthetic
-
-A palette of sumi ink and washi paper, elegant Mincho headlines, and breathing negative space inspired by seigaiha waves. Every time you open it, it feels quiet and refined.
-
 ■ Requirements (important)
 
 - AI features (automatic topics, asking the AI, summaries, translation, auto-tagging) require an iPhone that supports Apple Intelligence
@@ -238,7 +243,7 @@ A palette of sumi ink and washi paper, elegant Mincho headlines, and breathing n
 
 Now, put your iPhone's AI to full use and turn everything you read into knowledge that's truly your own.
 ```
-(実測 3821 / 上限 4000)
+(実測 3871 / 上限 4000)
 
 ### 5. このバージョンの最新情報
 
@@ -254,9 +259,9 @@ Knowledge Base 2.3 improves shared landscapes and makes it easier to reach us.
 ### 6. キーワード
 
 ```
-note,AI,knowledge,bookmark,read later,summary,wiki,PKM,offline,save article,quiz,translate
+second,brain,save,bookmark,manager,link,web,clipper,reading,list,note,pkm,wiki,offline,pdf,quiz
 ```
-(実測 90 / 上限 100)
+(実測 95 / 上限 100)
 
 ---
 
@@ -265,41 +270,36 @@ note,AI,knowledge,bookmark,read later,summary,wiki,PKM,offline,save article,quiz
 ### 1. 名前
 
 ```
-Knowledge Base：AI第二大脑
+Knowledge Base：AI知识库·稍后阅读
 ```
-(実測 21 / 上限 30)
+(実測 25 / 上限 30)
 
 ### 2. サブタイトル
 
 ```
-读过的文章，玩3道题就想起来
+保存文章自动总结，打造第二大脑
 ```
-(実測 14 / 上限 30)
+(実測 15 / 上限 30)
 
 ### 3. プロモーションテキスト
 
 ```
-读过的内容，会变成一座山。从保存的文章中生成3道小测验，越能想起，你的山水墨色越浓。答错也不会变淡。附带示例，下载后马上就能玩。没有广告。
+保存文章，AI 自动总结并按主题整理。提问就能得到附出处的回答，再用3道小测验想起读过的内容。无需注册，AI 全部在 iPhone 上运行。附带示例，下载后马上就能试。
 ```
-(実測 69 / 上限 170)
+(実測 84 / 上限 170)
 
 ### 4. 概要
 
 ```
+只需保存文章，AI 就会总结要点，并按主题整理。
+提问时，会根据你保存的文章给出附出处的回答。再用3道小测验，想起读过的内容。
+无需注册账号，AI 处理全部在 iPhone 上完成。
+（AI 功能需要支持 Apple Intelligence 的 iPhone）
+
 ■ 读过的知识，自动生长
 
 只需保存你感兴趣的文章，剩下的交给 AI——它会在背后持续为你编纂专属的百科全书。
 Knowledge Base 是让你从「读完就忘」毕业的、温柔的第二大脑。
-
-■ 全新「我的山水」：越能想起，墨色越浓
-
-你读过的每个主题，都会变成一座山。
-App 会从已保存文章的要点中出3道小题。想起来了，山的墨色就会变浓，松树也会增多。
-
-・每次3道题，约1分钟。作答后一定会显示原文章
-・答错或隔很久没打开，山都不会变淡
-・附带示例题目，保存文章之前就能玩
-・可以把山水做成一张图片分享（由你选择哪些山显示名称）
 
 ■ 随时随地，轻松保存
 
@@ -327,6 +327,16 @@ AI 会跨越多篇文章，自动创建「主题（专属于你的 Wiki）」，
 ・点按引用编号，先预览出处，再跳转到原文章
 ・需要补充一般常识时，会明确标示
 ・用关键词查找文章和主题，也在同一个画面
+
+■ 「我的山水」：越能想起，墨色越浓
+
+你读过的每个主题，都会变成一座山。
+App 会从已保存文章的要点中出3道小题。想起来了，山的墨色就会变浓，松树也会增多。
+
+・每次3道题，约1分钟。作答后一定会显示原文章
+・答错或隔很久没打开，山都不会变淡
+・附带示例题目，保存文章之前就能玩
+・可以把山水做成一张图片分享（由你选择哪些山显示名称）
 
 ■ AI 的错误，一句话就能更正
 
@@ -357,7 +367,7 @@ AI 会跨越多篇文章，自动创建「主题（专属于你的 Wiki）」，
 
 现在，就让你 iPhone 内的 AI 全力发挥，把读过的一切变成「专属于你的知识」吧。
 ```
-(実測 1418 / 上限 4000)
+(実測 1549 / 上限 4000)
 
 ### 5. このバージョンの最新情報
 
@@ -373,9 +383,9 @@ Knowledge Base 2.3 改进了山水图片的分享，也让反馈更方便。
 ### 6. キーワード
 
 ```
-笔记,备忘录,AI,知识管理,书签,稍后阅读,摘要,百科全书,Wiki,PKM,学习,整理,离线,保存文章,AI聊天,翻译,知识库,测验,复习
+笔记,书签,收藏,摘要,链接,网页,剪藏,知识管理,备忘录,学习,复习,测验,整理,离线,翻译,PDF,转文字,PKM,wiki,新闻,读书,阅读清单,资料,归纳,记忆,百科
 ```
-(実測 71 / 上限 100)
+(実測 87 / 上限 100)
 
 ---
 
@@ -384,41 +394,36 @@ Knowledge Base 2.3 改进了山水图片的分享，也让反馈更方便。
 ### 1. 名前
 
 ```
-Knowledge Base：AI第二大腦
+Knowledge Base：AI知識庫·稍後閱讀
 ```
-(実測 21 / 上限 30)
+(実測 25 / 上限 30)
 
 ### 2. サブタイトル
 
 ```
-讀過的文章，玩3題就想起來
+儲存文章自動摘要，打造第二大腦
 ```
-(実測 13 / 上限 30)
+(実測 15 / 上限 30)
 
 ### 3. プロモーションテキスト
 
 ```
-讀過的內容，會變成一座山。從儲存的文章中產生3題小測驗，越能想起，你的山水墨色越濃。答錯也不會變淡。附帶範例，下載後馬上就能玩。沒有廣告。
+儲存文章，AI 自動摘要並依主題整理。提問就能得到附出處的回答，再用3題小測驗想起讀過的內容。無需註冊，AI 全部在 iPhone 上執行。附帶範例，下載後馬上就能試。
 ```
-(実測 69 / 上限 170)
+(実測 84 / 上限 170)
 
 ### 4. 概要
 
 ```
+只需儲存文章，AI 就會摘要重點，並依主題整理。
+提問時，會根據你儲存的文章給出附出處的回答。再用3題小測驗，想起讀過的內容。
+無需註冊帳號，AI 處理全部在 iPhone 上完成。
+（AI 功能需要支援 Apple Intelligence 的 iPhone）
+
 ■ 讀過的知識，自動生長
 
 只需儲存你感興趣的文章，剩下的交給 AI——它會在背後持續為你編纂專屬的百科全書。
 Knowledge Base 是讓你從「讀完就忘」畢業的、溫柔的第二大腦。
-
-■ 全新「我的山水」：越能想起，墨色越濃
-
-你讀過的每個主題，都會變成一座山。
-App 會從已儲存文章的要點中出3題。想起來了，山的墨色就會變濃，松樹也會增加。
-
-・每次3題，約1分鐘。作答後一定會顯示原文章
-・答錯或隔很久沒打開，山都不會變淡
-・附帶範例題目，儲存文章之前就能玩
-・可以把山水做成一張圖片分享（由你選擇哪些山顯示名稱）
 
 ■ 隨時隨地，輕鬆儲存
 
@@ -446,6 +451,16 @@ AI 會跨越多篇文章，自動建立「主題（專屬於你的 Wiki）」，
 ・點按引用編號，先預覽出處，再跳轉到原文章
 ・需要補充一般常識時，會明確標示
 ・用關鍵字查找文章和主題，也在同一個畫面
+
+■ 「我的山水」：越能想起，墨色越濃
+
+你讀過的每個主題，都會變成一座山。
+App 會從已儲存文章的要點中出3題。想起來了，山的墨色就會變濃，松樹也會增加。
+
+・每次3題，約1分鐘。作答後一定會顯示原文章
+・答錯或隔很久沒打開，山都不會變淡
+・附帶範例題目，儲存文章之前就能玩
+・可以把山水做成一張圖片分享（由你選擇哪些山顯示名稱）
 
 ■ AI 的錯誤，一句話就能更正
 
@@ -476,7 +491,7 @@ AI 會跨越多篇文章，自動建立「主題（專屬於你的 Wiki）」，
 
 現在，就讓你 iPhone 內的 AI 全力發揮，把讀過的一切變成「專屬於你的知識」吧。
 ```
-(実測 1415 / 上限 4000)
+(実測 1546 / 上限 4000)
 
 ### 5. このバージョンの最新情報
 
@@ -492,9 +507,9 @@ Knowledge Base 2.3 改善了山水圖片的分享，也讓回饋更方便。
 ### 6. キーワード
 
 ```
-筆記,備忘錄,AI,知識管理,書籤,稍後閱讀,摘要,百科全書,Wiki,PKM,學習,整理,離線,儲存文章,AI聊天,翻譯,知識庫,測驗,複習
+筆記,書籤,收藏,總結,連結,網頁,剪藏,知識管理,備忘錄,學習,複習,測驗,整理,離線,翻譯,PDF,逐字稿,PKM,wiki,新聞,讀書,閱讀清單,資料,重點,記憶,百科
 ```
-(実測 71 / 上限 100)
+(実測 87 / 上限 100)
 
 ---
 
@@ -503,41 +518,36 @@ Knowledge Base 2.3 改善了山水圖片的分享，也讓回饋更方便。
 ### 1. 名前
 
 ```
-Knowledge Base: AI 두 번째 뇌
+Knowledge Base: 나중에 읽기 AI 요약
 ```
-(実測 25 / 上限 30)
+(実測 28 / 上限 30)
 
 ### 2. サブタイトル
 
 ```
-읽은 글을 3문제 놀이로 떠올리기
+기사 저장·자동 정리, 퀴즈로 복습
 ```
-(実測 18 / 上限 30)
+(実測 19 / 上限 30)
 
 ### 3. プロモーションテキスト
 
 ```
-읽은 것이 산이 됩니다. 저장한 기사에서 3문제 퀴즈가 만들어지고, 떠올릴수록 나의 산수화가 먹빛으로 짙어집니다. 틀려도 옅어지지 않습니다. 예시 문제로 바로 시작하세요.
+기사를 저장하면 AI가 요약하고 주제별로 정리합니다. 질문하면 출처와 함께 답하고, 3문제 퀴즈로 읽은 내용을 떠올릴 수 있습니다. 가입 불필요, AI는 모두 iPhone 안에서 실행됩니다.
 ```
-(実測 95 / 上限 170)
+(実測 106 / 上限 170)
 
 ### 4. 概要
 
 ```
+기사를 저장하기만 하면 AI가 요점을 요약하고 주제별로 정리합니다.
+질문하면 저장한 기사를 바탕으로 출처와 함께 답합니다. 3문제 퀴즈로 읽은 내용을 떠올려 보세요.
+계정 가입은 필요 없습니다. AI 처리는 모두 iPhone 안에서 이루어집니다.
+(AI 기능에는 Apple Intelligence를 지원하는 iPhone이 필요합니다)
+
 ■ 읽은 지식이, 저절로 자랍니다
 
 관심 있는 기사를 저장하기만 하면 됩니다. 나머지는 AI가 뒤에서 당신만의 백과사전을 계속 편집합니다.
 Knowledge Base는 「읽고 잊어버리는 습관」을 졸업하게 해주는, 다정한 제2의 뇌입니다.
-
-■ 새로운 ‘나의 산수화’ — 떠올릴수록 짙어집니다
-
-읽은 주제가 하나하나의 산이 됩니다.
-저장한 기사의 요점에서 3문제가 만들어지고, 떠올리면 산의 먹빛이 짙어지며 소나무가 늘어납니다.
-
-・한 번에 3문제, 약 1분. 답한 뒤에는 항상 원래 기사를 보여 줍니다
-・틀리거나 오래 열지 않아도 산은 옅어지지 않습니다
-・예시 문제가 있어 기사를 저장하기 전에도 바로 즐길 수 있습니다
-・완성한 산수화를 그림 한 장으로 공유할 수 있습니다(이름을 넣을 산은 직접 선택)
 
 ■ 어디서든, 한 번의 동작으로 저장
 
@@ -565,6 +575,16 @@ Knowledge Base는 「읽고 잊어버리는 습관」을 졸업하게 해주는,
 ・인용 번호를 탭하면 먼저 출처를 미리 보고, 그대로 원본 기사로 이동합니다
 ・일반 지식으로 보충할 때는 명확히 표시됩니다
 ・키워드로 기사와 주제를 찾는 것도 같은 화면에서 할 수 있습니다
+
+■ ‘나의 산수화’ — 떠올릴수록 짙어집니다
+
+읽은 주제가 하나하나의 산이 됩니다.
+저장한 기사의 요점에서 3문제가 만들어지고, 떠올리면 산의 먹빛이 짙어지며 소나무가 늘어납니다.
+
+・한 번에 3문제, 약 1분. 답한 뒤에는 항상 원래 기사를 보여 줍니다
+・틀리거나 오래 열지 않아도 산은 옅어지지 않습니다
+・예시 문제가 있어 기사를 저장하기 전에도 바로 즐길 수 있습니다
+・완성한 산수화를 그림 한 장으로 공유할 수 있습니다(이름을 넣을 산은 직접 선택)
 
 ■ AI의 실수는 한마디로 고칠 수 있습니다
 
@@ -595,7 +615,7 @@ Knowledge Base는 「읽고 잊어버리는 습관」을 졸업하게 해주는,
 
 이제, 당신의 iPhone에 담긴 AI를 최대한 활용해 읽은 모든 것을 「나만의 지식」으로 바꿔보세요.
 ```
-(実測 2006 / 上限 4000)
+(実測 2190 / 上限 4000)
 
 ### 5. このバージョンの最新情報
 
@@ -611,9 +631,9 @@ Knowledge Base 2.3에서는 산수화 공유와 의견 보내기가 더 편해�
 ### 6. キーワード
 
 ```
-노트,메모,AI,지식관리,북마크,나중에읽기,요약,위키,백과사전,PKM,학습,정리,오프라인,기사저장,AI채팅,번역,지식,퀴즈,복습
+세컨드브레인,북마크,링크,스크랩,노트,메모,지식관리,웹,뉴스,PDF,번역,받아쓰기,학습,공부,독서,오프라인,위키,PKM,리딩리스트,정보,클리핑,즐겨찾기,기록
 ```
-(実測 71 / 上限 100)
+(実測 87 / 上限 100)
 
 ---
 
@@ -622,40 +642,35 @@ Knowledge Base 2.3에서는 산수화 공유와 의견 보내기가 더 편해�
 ### 1. 名前
 
 ```
-Knowledge Base: IA 2º Cerebro
+Knowledge Base: Leer Más Tarde
 ```
-(実測 29 / 上限 30)
+(実測 30 / 上限 30)
 
 ### 2. サブタイトル
 
 ```
-Recuerda lo que lees, jugando
+Resume artículos con IA y quiz
 ```
-(実測 29 / 上限 30)
+(実測 30 / 上限 30)
 
 ### 3. プロモーションテキスト
 
 ```
-Lo que lees se convierte en montaña. Juega 3 preguntas de tus artículos: cuanto más recuerdas, más intensa la tinta. Si fallas, nada se borra.
+Guarda un artículo y la IA lo resume por temas. Pregunta y responde con fuentes. Recuérdalo con 3 preguntas. Sin cuenta: la IA funciona en tu iPhone.
 ```
-(実測 142 / 上限 170)
+(実測 149 / 上限 170)
 
 ### 4. 概要
 
 ```
+Guarda un artículo y la IA resume lo esencial por temas.
+Pregunta y te responde con fuentes. Recuérdalo con 3 preguntas.
+Sin cuenta. La IA funciona en tu iPhone (requiere Apple Intelligence).
+
 ■ El conocimiento que lees crece por sí solo
 
 Basta con guardar los artículos que te interesan. El resto se lo dejas a la IA, que teje en segundo plano tu propia enciclopedia.
 Knowledge Base es el segundo cerebro que te ayuda a dejar de «leer y olvidar».
-
-■ Nuevo: Mi paisaje de tinta
-
-Cada tema que lees es una montaña. Responde 3 preguntas sacadas de tus artículos: si recuerdas, gana tinta y pinos.
-
-・Un minuto, y siempre ves el artículo original
-・Las montañas nunca se desvanecen
-・Incluye preguntas de ejemplo
-・Comparte tu paisaje como imagen; tú eliges qué nombres aparecen
 
 ■ Guarda desde cualquier lugar, en un solo paso
 
@@ -684,6 +699,15 @@ Abre la pestaña Conocimiento para ver lo que guardaste recientemente y los punt
 ・Cuando se usa conocimiento general para completar la respuesta, se indica claramente
 ・La búsqueda por palabras clave de artículos y temas está en la misma pantalla
 
+■ Mi paisaje de tinta
+
+Cada tema que lees es una montaña. Responde 3 preguntas sacadas de tus artículos: si recuerdas, gana tinta y pinos.
+
+・Un minuto, y siempre ves el artículo original
+・Las montañas nunca se desvanecen
+・Incluye preguntas de ejemplo
+・Comparte tu paisaje como imagen; tú eliges qué nombres aparecen
+
 ■ Corrige los errores de la IA con una frase
 
 ・Toca «Revisar la redacción del artículo» en la página de detalle y describe el cambio en lenguaje natural (p. ej.: «Claude Code se reconoce mal como otro nombre»)
@@ -701,10 +725,6 @@ El control final siempre está en tus manos.
 
 Español, 日本語, 简体中文, 繁體中文, English, 한국어 y Deutsch. La interfaz y todo lo que escribe la IA (resúmenes, temas y respuestas) siguen el idioma que elijas en Ajustes.
 
-■ Una estética japonesa serena
-
-Una paleta de tinta sumi y papel washi, títulos en elegante Mincho y el respiro del patrón seigaiha en el espacio negativo. Cada vez que la abres, es una experiencia de lectura serena y refinada.
-
 ■ Requisitos (importante)
 
 ・Las funciones de IA (temas automáticos, preguntas a la IA, resúmenes, traducción, etiquetado automático) requieren un iPhone compatible con Apple Intelligence
@@ -713,7 +733,7 @@ Una paleta de tinta sumi y papel washi, títulos en elegante Mincho y el respiro
 
 Ahora, aprovecha al máximo la IA de tu iPhone y convierte todo lo que lees en un conocimiento verdaderamente tuyo.
 ```
-(実測 3995 / 上限 4000)
+(実測 3952 / 上限 4000)
 
 ### 5. このバージョンの最新情報
 
@@ -729,9 +749,9 @@ Knowledge Base 2.3 mejora los paisajes compartidos y facilita enviarnos comentar
 ### 6. キーワード
 
 ```
-nota,IA,conocimiento,marcador,resumen,wiki,PKM,offline,artículo,chat,traducir,enciclopedia,quiz
+segundo,cerebro,guardar,marcadores,enlaces,web,notas,lector,resumen,resumir,pdf,wiki,pkm,offline
 ```
-(実測 95 / 上限 100)
+(実測 96 / 上限 100)
 
 ---
 
@@ -740,40 +760,35 @@ nota,IA,conocimiento,marcador,resumen,wiki,PKM,offline,artículo,chat,traducir,e
 ### 1. 名前
 
 ```
-Knowledge Base: KI, 2. Gehirn
+Knowledge Base: Später lesen
 ```
-(実測 29 / 上限 30)
+(実測 28 / 上限 30)
 
 ### 2. サブタイトル
 
 ```
-Gelesenes spielend erinnern
+Artikel mit KI zusammenfassen
 ```
-(実測 27 / 上限 30)
+(実測 29 / 上限 30)
 
 ### 3. プロモーションテキスト
 
 ```
-Gelesenes wird zum Berg. Spielen Sie 3 Fragen aus Ihren Artikeln: Je mehr Sie erinnern, desto kräftiger die Tusche. Fehler kosten nichts.
+Artikel sichern, die KI fasst sie nach Themen zusammen. Fragen Sie nach und erhalten Sie Antworten mit Quellen. Ohne Konto, die KI läuft auf Ihrem iPhone.
 ```
-(実測 137 / 上限 170)
+(実測 154 / 上限 170)
 
 ### 4. 概要
 
 ```
+Artikel sichern, und die KI fasst das Wichtigste nach Themen zusammen.
+Fragen Sie nach: Antworten kommen mit Quellen. 3 Fragen helfen beim Erinnern.
+Ohne Konto. Die KI läuft auf Ihrem iPhone (Apple Intelligence nötig).
+
 ■ Wissen, das von selbst wächst
 
 Sichern Sie einfach die Artikel, die Sie interessieren. Den Rest übernimmt die KI und webt sie im Hintergrund zu Ihrer eigenen Enzyklopädie zusammen.
 Knowledge Base ist das sanfte zweite Gehirn, das Ihnen hilft, dem „Lesen und Vergessen" zu entkommen.
-
-■ Neu: Meine Tuschelandschaft
-
-Jedes Thema wird ein Berg. 3 Fragen aus Ihren Artikeln: Was Sie erinnern, wird kräftiger.
-
-・Etwa eine Minute, immer mit Quelle
-・Berge verblassen nie
-・Mit Beispielfragen
-・Als Bild teilbar
 
 ■ Von überall sichern, in einem Schritt
 
@@ -802,6 +817,15 @@ Die KI erstellt automatisch „Themen" (Ihr persönliches Wiki) über mehrere Ar
 ・Wird zur Ergänzung Allgemeinwissen verwendet, wird das klar gekennzeichnet
 ・Die Stichwortsuche nach Artikeln und Themen finden Sie auf demselben Bildschirm
 
+■ Meine Tuschelandschaft
+
+Jedes Thema wird ein Berg. 3 Fragen aus Ihren Artikeln: Was Sie erinnern, wird kräftiger.
+
+・Etwa eine Minute, immer mit Quelle
+・Berge verblassen nie
+・Mit Beispielfragen
+・Als Bild teilbar
+
 ■ KI-Fehler mit einem Satz korrigieren
 
 ・Tippen Sie auf der Artikeldetailseite auf „Formulierung des Artikels überprüfen" und beschreiben Sie die Korrektur in einfachen Worten (z. B. „Claude Code wird fälschlicherweise als anderer Name erkannt")
@@ -818,10 +842,6 @@ Die letzte Entscheidung liegt immer bei Ihnen.
 
 Deutsch, 日本語, 简体中文, 繁體中文, English, 한국어 und Español. Die Oberfläche und alles, was die KI schreibt – Zusammenfassungen, Themen und Antworten – folgen der Sprache, die Sie in den Einstellungen wählen.
 
-■ Eine ruhige, japanisch geprägte Ästhetik
-
-Eine Palette aus Sumi-Tinte und Washi-Papier, elegante Mincho-Überschriften und der ruhige Atem des Seigaiha-Musters im Weißraum. Jedes Öffnen fühlt sich still und stilvoll an.
-
 ■ Voraussetzungen (wichtig)
 
 ・Die KI-Funktionen (automatische Themen, Fragen an die KI, Zusammenfassungen, Übersetzung, automatische Tags) benötigen ein iPhone mit Apple-Intelligence-Unterstützung
@@ -830,7 +850,7 @@ Eine Palette aus Sumi-Tinte und Washi-Papier, elegante Mincho-Überschriften und
 
 Nutzen Sie jetzt die KI Ihres iPhones voll aus und verwandeln Sie alles, was Sie lesen, in Wissen, das wirklich Ihnen gehört.
 ```
-(実測 3981 / 上限 4000)
+(実測 3974 / 上限 4000)
 
 ### 5. このバージョンの最新情報
 
@@ -846,9 +866,9 @@ Knowledge Base 2.3 verbessert geteilte Landschaften und macht Feedback einfacher
 ### 6. キーワード
 
 ```
-notiz,KI,wissen,lesezeichen,zusammenfassung,wiki,PKM,offline,artikel,quiz,übersetzen,enzyklopädie
+zweites,gehirn,lesezeichen,merken,links,web,notizen,quiz,wiki,pkm,offline,pdf,lernen,leseliste
 ```
-(実測 97 / 上限 100)
+(実測 94 / 上限 100)
 
 ---
 
