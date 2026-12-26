@@ -1,6 +1,6 @@
 # Privacy Policy — まとメモ（Knowledge Base）
 
-_Last updated: 2026-12-25_
+_Last updated: 2026-12-26_
 
 まとメモ, also listed as Knowledge Base outside Japan ("the App"), is a personal knowledge app that saves articles you choose and organizes them on your device using on-device AI. This policy explains how the App handles your information.
 
@@ -35,8 +35,10 @@ _Last updated: 2026-12-25_
 - アプリを削除すると端末内データは消去されます。iCloud 同期データは iOS の iCloud 設定から削除できます。
 
 ### お問い合わせ
-ご質問・ご要望は GitHub Issues よりご連絡ください:
+ご質問・ご要望は、[ご意見・ご感想フォーム](https://docs.google.com/forms/d/e/1FAIpQLSdKLVu9Bo2mef1ct0fjcl8bixQN9zPfY-TpyZvTTVw455mApw/viewform) または GitHub Issues よりご連絡ください:
 https://github.com/changch223/KnowledgeBase/issues
+
+フォームは Google フォームを使っています。お送りいただいた内容 (任意でご記入いただいたメールアドレスを含む) は、お問い合わせへの対応とアプリの改善にのみ使います。
 
 ## English
 
@@ -69,5 +71,7 @@ https://github.com/changch223/KnowledgeBase/issues
 - Deleting the App removes on-device data; iCloud-synced data can be removed via iOS iCloud settings.
 
 ### Contact
-Please reach us via GitHub Issues:
+Please reach us with the [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdKLVu9Bo2mef1ct0fjcl8bixQN9zPfY-TpyZvTTVw455mApw/viewform) or via GitHub Issues:
 https://github.com/changch223/KnowledgeBase/issues
+
+The form is hosted on Google Forms. What you send, including an email address if you choose to add one, is used only to respond to you and to improve the App.
