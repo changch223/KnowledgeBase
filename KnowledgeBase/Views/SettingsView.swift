@@ -269,6 +269,38 @@ struct SettingsView: View {
                 Text("settings.section.aiStatus")
             }
 
+            // spec 112: 評価と連絡の入口。誰にでも同じ 2 行を見せる (満足度で振り分けない)。
+            Section {
+                Link(destination: AppStoreLink.writeReview) {
+                    HStack(spacing: DS.Spacing.lg) {
+                        Image(systemName: "star")
+                            .foregroundStyle(DS.Color.sumiInk)
+                            .frame(width: 24)
+                        Text("settings.feedback.review")
+                        Spacer()
+                        Image(systemName: "arrow.up.right.square")
+                            .foregroundStyle(.tertiary)
+                            .font(.caption)
+                    }
+                }
+                .accessibilityIdentifier("settings.review")
+                Link(destination: AppStoreLink.contact) {
+                    HStack(spacing: DS.Spacing.lg) {
+                        Image(systemName: "envelope")
+                            .foregroundStyle(DS.Color.sumiInk)
+                            .frame(width: 24)
+                        Text("settings.feedback.contact")
+                        Spacer()
+                        Image(systemName: "arrow.up.right.square")
+                            .foregroundStyle(.tertiary)
+                            .font(.caption)
+                    }
+                }
+                .accessibilityIdentifier("settings.support")
+            } header: {
+                Text("settings.section.feedback")
+            }
+
             // spec 050: プライバシー + サポート
             Section {
                 if let url = URL(string: "https://github.com/changch223/KnowledgeBase/blob/main/docs/privacy-policy.md") {
@@ -285,21 +317,6 @@ struct SettingsView: View {
                         }
                     }
                     .accessibilityIdentifier("settings.privacy")
-                }
-                if let url = URL(string: "https://github.com/changch223/KnowledgeBase/issues") {
-                    Link(destination: url) {
-                        HStack(spacing: DS.Spacing.lg) {
-                            Image(systemName: "questionmark.bubble")
-                                .foregroundStyle(DS.Color.sumiInk)
-                                .frame(width: 24)
-                            Text("不具合の報告 / 要望")
-                            Spacer()
-                            Image(systemName: "arrow.up.right.square")
-                                .foregroundStyle(.tertiary)
-                                .font(.caption)
-                        }
-                    }
-                    .accessibilityIdentifier("settings.support")
                 }
                 // spec 111: 同意が必要な地域では、広告の同意内容をいつでも変えられるようにする。
                 if AdsManager.shared.needsPrivacyOptions {

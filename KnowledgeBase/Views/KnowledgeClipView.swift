@@ -30,6 +30,9 @@ struct KnowledgeClipView: View {
     @State private var sinceForRecent: Date?
     /// spec 104: 右上 ＋ tap で追加 sheet
     @State private var showAddArticle: Bool = false
+    /// spec 112: トピックを読んでホームに戻ったら、評価をお願いしてよい区切りになる。
+    @State private var topicWasRead = false
+    @State private var reviewMoment = false
 
     // spec 066 (News+ フィード): 記事 + Wiki 更新を @Query で取り、FeedBuilder.assemble で
     // 時系列 mix。@Query ゆえ保存/更新で自動反映 (reactive)。AI 呼び出しゼロ。
@@ -177,7 +180,7 @@ struct KnowledgeClipView: View {
                 ArticleDetailView(article: article, embedNavigationStack: false)
             }
             .navigationDestination(for: ConceptPageDetailDestination.self) { dest in
-                ConceptPageDetailLoader(destinationID: dest.id)
+                ConceptPageDetailLoader(destinationID: dest.id, onRead: { topicWasRead = true })
             }
             .navigationDestination(for: ConceptPageListDestination.self) { _ in
                 ConceptPageListView()
@@ -222,6 +225,12 @@ struct KnowledgeClipView: View {
             .accessibilityIdentifier("clip.scroll")
         }
         .accessibilityIdentifier("clip.root")
+        .onChange(of: path.isEmpty) { _, isHome in
+            guard isHome, topicWasRead else { return }
+            topicWasRead = false
+            reviewMoment = true
+        }
+        .reviewMoment($reviewMoment) { path.isEmpty && !ReviewPrompt.trackingQuestionPending }
         .task {
             captureRecentSinceAndTouch()
             refreshFeedOrder()  // spec 080拡張: 初回表示時に並び順 snapshot を確定
@@ -316,11 +325,14 @@ struct CategoryDigestDetailDestination: Hashable {
 /// 削除済 @Model を参照し続けて crash する問題を防ぐ (2026-05-23 fix)。
 struct ConceptPageDetailLoader: View {
     let destinationID: UUID
+    /// spec 112: しばらく読んだときに呼ぶ。
+    let onRead: (() -> Void)?
     @Environment(\.dismiss) private var dismiss
     @Query private var matchingPages: [ConceptPage]
 
-    init(destinationID: UUID) {
+    init(destinationID: UUID, onRead: (() -> Void)? = nil) {
         self.destinationID = destinationID
+        self.onRead = onRead
         let id = destinationID
         _matchingPages = Query(filter: #Predicate<ConceptPage> { $0.id == id })
     }
@@ -328,7 +340,7 @@ struct ConceptPageDetailLoader: View {
     var body: some View {
         Group {
             if let page = matchingPages.first {
-                ConceptPageDetailView(conceptPage: page)
+                ConceptPageDetailView(conceptPage: page, onRead: onRead)
             } else {
                 Color.clear
                     .onAppear { dismiss() }

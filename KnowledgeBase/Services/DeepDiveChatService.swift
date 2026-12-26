@@ -326,6 +326,7 @@ final class DefaultDeepDiveChatService: DeepDiveChatServiceProtocol {
             return ""
         } catch {
             logger.error("generateTutorReply failed: \(String(describing: error), privacy: .public)")
+            ReviewPrompt.shared.noteFailure()
             return fallbackHint
         }
     }

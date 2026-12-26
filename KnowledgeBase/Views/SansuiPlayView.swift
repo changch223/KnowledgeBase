@@ -7,7 +7,6 @@
 
 import SwiftUI
 import SwiftData
-import StoreKit
 
 /// 遊ぶための一式 (画面を開いた時点の値)。
 struct SansuiSession: Identifiable {
@@ -78,7 +77,6 @@ struct SansuiPlayView: View {
     let onFinish: () -> Void
 
     @Environment(\.modelContext) private var modelContext
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.verticalSizeClass) private var verticalSize
@@ -95,7 +93,8 @@ struct SansuiPlayView: View {
     @State private var revealed = false
     @State private var outcome: SansuiProgress.Outcome?
     @State private var correctCount = 0
-    @State private var askReview = false
+    /// spec 112: 3 問のうち 2 問以上思い出せた回の終わりに、評価をお願いしてよい区切りになる。
+    @State private var reviewMoment = false
     @State private var showShare = false
     @State private var previewArticle: Article?
     @State private var loaded = false
@@ -297,12 +296,8 @@ struct SansuiPlayView: View {
                 secondaryButton("sansui.share.title", id: "sansui.share") { showShare = true }
             }
         }
-        .onAppear {
-            guard askReview else { return }
-            askReview = false
-            progress.markReviewAsked()
-            requestReview()
-        }
+        .onAppear { reviewMoment = allowsShare && correctCount >= 2 }
+        .reviewMoment($reviewMoment, insideModal: true) { !showShare && previewArticle == nil }
     }
 
     private var emptyView: some View {
@@ -414,7 +409,6 @@ struct SansuiPlayView: View {
                 mountains[m] = SansuiMountain(id: old.id, name: old.name, level: to, articleCount: old.articleCount, isSample: old.isSample)
             }
         }
-        if progress.shouldAskReview(after: result, topicID: q.topicID) { askReview = true }
         if recalled { UINotificationFeedbackGenerator().notificationOccurred(.success) }
         // 結果が画面に現れてから読み上げ位置を移す
         Task { try? await Task.sleep(for: .milliseconds(400)); resultFocused = true }

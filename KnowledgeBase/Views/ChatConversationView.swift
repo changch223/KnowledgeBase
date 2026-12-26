@@ -29,6 +29,7 @@ struct ChatConversationView: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(ServiceContainer.self) private var serviceContainer
 
     /// 全 ChatSession を最新順で取得 (空なら全削除直後)
@@ -55,6 +56,11 @@ struct ChatConversationView: View {
     /// spec 033: 擬似 streaming 中の assistant message ID と表示中の text
     @State private var streamingMessageID: UUID?
     @State private var streamingDisplayedText: String = ""
+
+    /// spec 112: 出典の記事を開いた時刻。読んで戻ったら、評価をお願いしてよい区切りになる。
+    @State private var sourceOpenedAt: Date?
+    @State private var reviewMoment = false
+    private static let sourceReadingTime: TimeInterval = 10
 
     /// spec 104: 渡された sessionID に固定 (最新 fallback は廃止)。消えていれば nil。
     private var currentSession: ChatSession? {
@@ -131,6 +137,21 @@ struct ChatConversationView: View {
             }
         }
         .accessibilityIdentifier("chat.tab.root")
+        .onAppear {
+            guard let opened = sourceOpenedAt else { return }
+            sourceOpenedAt = nil
+            if Date.now.timeIntervalSince(opened) >= Self.sourceReadingTime { reviewMoment = true }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // ほかのアプリにいた時間は、読んだ時間に入れない。
+            if phase == .active, sourceOpenedAt != nil { sourceOpenedAt = .now }
+        }
+        .onChange(of: errorMessage) { _, message in
+            if message != nil { ReviewPrompt.shared.noteFailure() }
+        }
+        .reviewMoment($reviewMoment) {
+            !isThinking && streamingMessageID == nil && errorMessage == nil && !inputFocused && inputText.isEmpty
+        }
         // spec 057: clarification chip tap → input field に auto-fill + 自動送信
         .onReceive(ChatMessageRow.clarificationTapNotificationPublisher) { tappedChip in
             inputText = tappedChip
@@ -201,7 +222,10 @@ struct ChatConversationView: View {
                         ChatMessageRow(
                             message: msg,
                             streamingTextOverride: streamingMessageID == msg.id ? streamingDisplayedText : nil,
-                            onArticleLinkTap: onOpenArticle
+                            onArticleLinkTap: { article in
+                                sourceOpenedAt = .now
+                                onOpenArticle(article)
+                            }
                         )
                         .id(msg.id)
                     }
