@@ -58,6 +58,7 @@ enum LanguageDetector {
     /// 来ても弾かないため、専用チェックにしている)。
     /// i18n Phase C: es/de パイプライン追加に伴い es/de も追加 (これらのパイプラインで ja/en 等の
     /// 記事を翻訳対象にするため)。
+    /// fr/it/pt は入れない: 端末の AI が直接読める言語で、入れると日本語の生成言語での処理が変わる。
     static let translationSupportedLanguageCodes: Set<String> = ["ja", "en", "ko", "es", "de"]
 
     /// `.other(raw)` の raw (NLLanguage.rawValue 相当、BCP-47) が翻訳対応言語かどうかを判定する。

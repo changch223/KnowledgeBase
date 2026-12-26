@@ -108,9 +108,15 @@ struct SansuiTests {
                     "Here is the question:\n\nQ: 寝つきを助けるには、いつ入浴する？\nA: 就寝90分前", "Sure! Here is one: \nA: 就寝90分前\nQ: 寝つきを助けるには、いつ入浴する？",
                     "作りました：\n\nA:\n就寝90分前\nQ: 寝つきを助けるには、いつ入浴する？",
                     "K: 例\nA: 例\nQ: 頼みごとに1つ添えるものは？\n\nK: 就寝90分前の入浴\nA: 就寝90分前\nQ: 寝つきを助けるには、いつ入浴する？",
-                    "P: 寝つきを助けるには、いつ入浴する？\nR: 就寝90分前"] {
+                    "P: 寝つきを助けるには、いつ入浴する？\nR: 就寝90分前",
+                    "Question : 寝つきを助けるには、いつ入浴する？\nRéponse : 就寝90分前", "Domanda: 寝つきを助けるには、いつ入浴する？\nRisposta: 就寝90分前",
+                    "Risposta:\n就寝90分前\nDomanda:\n寝つきを助けるには、いつ入浴する？", "Pergunta: 寝つきを助けるには、いつ入浴する？ Resposta: 就寝90分前"] {
             #expect(SansuiQuiz.parse(raw, insight: i) == QuizFace(question: "寝つきを助けるには、いつ入浴する？", answer: i), "\(raw)")
         }
+        // 文中の「D :」は見出しではない。見出しの前後が改行しない空白でも読める
+        let bone = "La vitamine D aide à fixer le calcium dans les os"
+        #expect(SansuiQuiz.parse("Q\u{00A0}: Selon l'article sur la vitamine D : quel minéral se fixe dans les os ?\nR\u{202F}: La vitamine D : calcium", insight: bone)?.question
+                == "Selon l'article sur la vitamine D : quel minéral se fixe dans les os ?")
         #expect(SansuiQuiz.parse("Q: 学びは何から始めるとよい？\nA: 「守」から始める", insight: "学びは「守」から始めるとよく身につく") != nil)
         #expect(SansuiQuiz.parse("A: 就寝90分前\nQ: 寝つきを助けるには、いつ入浴する？", insight: i) != nil)   // 順番は逆でもよい
     }

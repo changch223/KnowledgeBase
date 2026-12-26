@@ -51,7 +51,7 @@ final class DefaultSuggestedPromptGenerator: SuggestedPromptGeneratorProtocol {
     }
 
     private struct CacheEntry: Codable {
-        let date: String  // "yyyy-MM-dd"
+        let date: String  // "yyyy-MM-dd|画面の言語"
         let prompts: [SuggestedPrompt]
     }
 
@@ -63,7 +63,8 @@ final class DefaultSuggestedPromptGenerator: SuggestedPromptGeneratorProtocol {
     }
 
     func generateSuggestedPrompts(in context: ModelContext) async -> [SuggestedPrompt] {
-        let today = dateFormatter.string(from: now())
+        // 画面の言語を変えた日に、前の言語の候補を出さない
+        let today = dateFormatter.string(from: now()) + "|" + (Bundle.main.preferredLocalizations.first ?? "")
 
         // 1. cache check
         if let data = defaults.data(forKey: Self.cacheKey),
@@ -77,13 +78,13 @@ final class DefaultSuggestedPromptGenerator: SuggestedPromptGeneratorProtocol {
 
         // (a) 最新 ConceptPage
         if let cp = await fetchLatestConceptPage(in: context) {
-            let text = truncate("\(cp.name) について教えて", maxChars: Self.maxChars)
+            let text = truncate(String(localized: "chat.suggested.aboutTopic \(cp.name)"), maxChars: Self.maxChars)
             prompts.append(.init(id: UUID(), text: text, sourceType: .latestConceptPage))
         }
 
         // (b) 最新 Category (Article.categoryRaw distinct、最新 savedAt の Article から)
         if let cat = await fetchLatestCategory(in: context) {
-            let text = truncate("\(cat) 分野で何があった?", maxChars: Self.maxChars)
+            let text = truncate(String(localized: "chat.suggested.categoryNews \(cat)"), maxChars: Self.maxChars)
             prompts.append(.init(id: UUID(), text: text, sourceType: .latestCategory))
         }
 

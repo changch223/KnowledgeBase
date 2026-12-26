@@ -526,6 +526,13 @@ final class ChatService: ChatServiceProtocol {
             "esta semana", "este mes", "semana pasada", "recién", "últimamente", "ultimamente",
             // de
             "kürzlich", "neueste*", "letzte", "letzten", "letztes", "letzter", "diese woche", "dieser woche", "diesen monat", "zuletzt",
+            // fr
+            "récemment", "recemment", "récent*", "dernier", "derniers", "dernière", "dernières", "derniere", "dernieres",
+            "cette semaine", "ce mois", "dernièrement",
+            // it (es と同じ綴りの ultimo / ultima は上で一致する)
+            "di recente", "ultimi", "ultime", "questa settimana", "questo mese", "settimana scorsa", "ultimamente",
+            // pt
+            "recentemente", "esta semana", "essa semana", "nesta semana", "nessa semana", "desta semana", "dessa semana", "este mês", "neste mês", "deste mês", "semana passada",
         ]
         let meta = [
             // ja (従来どおり)
@@ -538,6 +545,12 @@ final class ChatService: ChatServiceProtocol {
             "artículo*", "articulo*", "guardad*", "guardé", "guarde", "guardaste", "resumen*", "resumir", "leído", "leido",
             // de
             "artikel*", "gespeichert*", "zusammenfassung*", "gelesen*",
+            // fr (article* は en と共通)
+            "enregistré*", "enregistre*", "sauvegardé*", "résumé des", "résumé de mes", "résumer", "résume", "résumez", "ai lu", "avons lu", "articles lus",
+            // it
+            "articol*", "salvat*", "riassunt*", "riassumi", "riepilogo", "ho letto", "che ho letti", "articoli letti",
+            // pt
+            "artigo*", "salvei", "eu salvo", "salvos recentemente", "que salvou", "resumo*", "resuma", "que li", "eu li", "lido", "lidos",
         ]
         // 中国語固有の語。日本語でも使う漢字語 (文章 / 重点 / 摘要 / 本週 / 近期 など) を含むため、
         // かな (ひらがな・カタカナ) を含まない質問にだけ適用する (日本語の質問の挙動を main と同じに保つ)。

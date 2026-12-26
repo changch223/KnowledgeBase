@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCREENSHOT_DIR = os.path.join(HERE, "..")  # ScreenShot/
 
 # 生成するロケール (App Store Connect のロケールコードに合わせる)
-LOCALES = ["ja", "zh-Hans", "zh-Hant", "en", "ko", "es", "de"]
+LOCALES = ["ja", "zh-Hans", "zh-Hant", "en", "ko", "es", "de", "fr", "it", "pt-BR"]
 
 # レイアウト共通設定 (ロケール非依存): (出力名, 既定の元画像ファイル名, チップ側 left/right, チップ top px)
 # 元画像はロケールごとに ScreenShot/<locale>/<ファイル名> を優先探索し、無ければこのファイル名で
@@ -48,7 +48,7 @@ SLIDE_LAYOUT = [
 # 《》の位置は言語ごとに自然な語順に置いてある (docs/app-store/RELEASE-MATERIALS.md §1-J の
 # ASO コピーに合わせた訳語・用語統一済み)。
 # 検索結果の小さい表示でも読めるよう、見出しは 1 行に収まる最大の大きさにする。
-HEADLINE_PX = {"ja": 104, "zh-Hans": 112, "zh-Hant": 112, "en": 92, "ko": 100, "es": 84, "de": 84}
+HEADLINE_PX = {"ja": 104, "zh-Hans": 112, "zh-Hant": 112, "en": 92, "ko": 100, "es": 84, "de": 84, "fr": 84, "it": 84, "pt-BR": 84}
 
 CAPTIONS = {
     "ja": [
@@ -110,6 +110,31 @@ CAPTIONS = {
         ("3 Fragen, 1 Minute.|《Spielend》 erinnern.", "Fragen aus Ihren gesicherten Artikeln", "Fehler kosten nichts"),
         ("Später lesen:|mit 《2 Tipps》 sichern.", "URL, Foto, PDF oder Audio", "Direkt aus dem Teilen-Menü"),
         ("Kategorien und Tags,|《automatisch》 organisiert.", "Je mehr Sie sichern, desto leichter zu finden", "Automatisch sortiert"),
+    ],
+    # v2.4 追加ロケール。es-MX (メキシコ) は es の画像をそのまま使う。
+    "fr": [
+        ("L'IA 《résume》|vos articles.", "L'essentiel par sujet, sur une page", "Avec les sources"),
+        ("《Interrogez l'IA》|sur vos lectures.", "Des réponses tirées de vos articles, sources à l'appui", "Réponses sourcées"),
+        ("Vos lectures|deviennent 《montagne》.", "Plus vous vous souvenez, plus l'encre est intense", "Mon paysage à l'encre"),
+        ("3 questions, 1 minute.|Retenir en 《jouant》.", "Des questions tirées de vos articles", "Une erreur n'enlève rien"),
+        ("À lire plus tard :|enregistré en 《2 gestes》.", "URL, photo, PDF ou audio", "Depuis Partager"),
+        ("Catégories et tags,|classés 《tout seuls》.", "Plus vous enregistrez, plus c'est facile à retrouver", "Classement automatique"),
+    ],
+    "it": [
+        ("L'IA 《riassume》|i tuoi articoli.", "I punti chiave per argomento, in una pagina", "Con le fonti"),
+        ("《Chiedi all'IA》|ciò che hai letto.", "Risposte dai tuoi articoli, con le fonti", "Risposte con fonti"),
+        ("Quello che leggi|diventa 《montagna》.", "Più ricordi, più l'inchiostro è intenso", "Il mio paesaggio"),
+        ("3 domande, 1 minuto.|Ricorda 《giocando》.", "Domande tratte dai tuoi articoli", "Sbagliare non toglie nulla"),
+        ("Leggi più tardi:|salva in 《2 tocchi》.", "URL, foto, PDF o audio", "Direttamente da Condividi"),
+        ("Categorie e tag,|in ordine 《da soli》.", "Più salvi, più è facile ritrovare", "Classificazione automatica"),
+    ],
+    "pt-BR": [
+        ("A IA 《resume》|seus artigos.", "O essencial por tópico, em uma página", "Com fontes"),
+        ("《Pergunte à IA》|sobre o que você leu.", "Respostas dos seus artigos, com fontes", "Respostas com fontes"),
+        ("O que você lê|vira 《montanha》.", "Quanto mais você lembra, mais forte a tinta", "Minha paisagem"),
+        ("3 perguntas, 1 minuto.|Lembre 《jogando》.", "Perguntas tiradas dos seus artigos", "Errar não tira nada"),
+        ("Leia mais tarde:|salve em 《2 toques》.", "URL, foto, PDF ou áudio", "Direto do Compartilhar"),
+        ("Categorias e tags,|organizadas 《sozinhas》.", "Quanto mais você salva, mais fácil de achar", "Classificação automática"),
     ],
 }
 

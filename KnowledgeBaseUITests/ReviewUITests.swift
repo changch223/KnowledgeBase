@@ -99,7 +99,7 @@ final class ReviewUITests: XCTestCase {
 
     @MainActor
     func testSharedPicture() throws {
-        for language in ["ja", "de", "es"] {
+        for language in ["ja", "de", "es", "fr", "it", "pt-BR"] {
             let app = launch(language: language)
             playQuiz(app, recalled: true)
             app.buttons["sansui.share"].tap()

@@ -22,6 +22,18 @@
             "value" : "Knowledge Base"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Knowledge Base"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Knowledge Base"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31,6 +43,12 @@
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
+            "value" : "Knowledge Base"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "Knowledge Base"
           }
         },
@@ -69,6 +87,18 @@
             "value" : "KnowledgeBase"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KnowledgeBase"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KnowledgeBase"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -78,6 +108,12 @@
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
+            "value" : "KnowledgeBase"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "KnowledgeBase"
           }
         },
@@ -116,6 +152,18 @@
             "value" : "El reconocimiento de voz se utiliza para transcribir archivos de audio a texto. El procesamiento se realiza en tu dispositivo y nunca se envía al exterior."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La reconnaissance vocale sert à transcrire des fichiers audio en texte. Le traitement se fait sur votre appareil et rien n'est envoyé à l'extérieur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il riconoscimento vocale serve a trascrivere i file audio in testo. L'elaborazione avviene sul tuo dispositivo e nulla viene inviato all'esterno."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -126,6 +174,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "음성 파일을 텍스트로 변환하기 위해 음성 인식을 사용합니다. 처리는 기기 내에서 이루어지며 외부로 전송되지 않습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O reconhecimento de fala é usado para transcrever arquivos de áudio em texto. O processamento acontece no seu aparelho e nada é enviado para fora."
           }
         },
         "zh-Hans" : {
@@ -163,6 +217,18 @@
             "value" : "Si lo permites, los anuncios pueden ajustarse a tus intereses. Tus artículos y preguntas nunca se usan para la publicidad. Todas las funciones siguen disponibles aunque no lo permitas."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si vous l'autorisez, les annonces peuvent mieux correspondre à vos intérêts. Vos articles et questions ne servent jamais à la publicité. Tout fonctionne même si vous refusez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se lo consenti, gli annunci possono essere più in linea con i tuoi interessi. I tuoi articoli e le tue domande non vengono mai usati per la pubblicità. Tutto funziona anche se rifiuti."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -173,6 +239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "허용하면 관심사에 맞는 광고가 표시될 수 있습니다. 저장한 기사와 질문 내용은 광고에 사용되지 않습니다. 허용하지 않아도 모든 기능을 사용할 수 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se você permitir, os anúncios podem combinar mais com seus interesses. Seus artigos e perguntas nunca são usados para anúncios. Tudo funciona mesmo se você recusar."
           }
         },
         "zh-Hans" : {

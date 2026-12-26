@@ -22,6 +22,18 @@
             "value" : "Margen para profundizar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À approfondir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da approfondire"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -32,6 +44,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "더 깊이 파고들 여지 있음"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dá para aprofundar"
           }
         },
         "zh-Hans" : {
@@ -69,6 +87,18 @@
             "value" : "Necesita actualización"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À mettre à jour"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da aggiornare"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -79,6 +109,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "업데이트 필요"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa de atualização"
           }
         },
         "zh-Hans" : {
@@ -116,6 +152,18 @@
             "value" : "Conocimiento nuevo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle connaissance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuova conoscenza"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -126,6 +174,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "새로운 지식"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo conhecimento"
           }
         },
         "zh-Hans" : {
@@ -163,6 +217,18 @@
             "value" : "Repaso"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révision"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripasso"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -173,6 +239,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "복습"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisão"
           }
         },
         "zh-Hans" : {
@@ -210,6 +282,18 @@
             "value" : "Comprensión superficial"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compréhension superficielle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprensione superficiale"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -220,6 +304,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "이해가 얕음"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compreensão superficial"
           }
         },
         "zh-Hans" : {
@@ -257,6 +347,18 @@
             "value" : "Muestra en pantalla ambiental la tarjeta que la IA cree que deberías explorar ahora."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche la carte que l'IA vous suggère d'explorer maintenant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra la scheda che secondo l'IA dovresti esplorare ora."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -267,6 +369,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "AI가 고른 '지금 더 알아볼' 카드를 앰비언트 화면으로 표시합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra o cartão que a IA sugere que você explore agora."
           }
         },
         "zh-Hans" : {
@@ -304,6 +412,18 @@
             "value" : "Prueba a guardar un artículo o hacer una pregunta en el Chat de IA"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrez un article ou posez une question dans le Chat IA"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prova a salvare un articolo o a fare una domanda nella Chat IA"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -314,6 +434,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "기사를 저장하거나 AI 채팅에 질문해 보세요"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimente salvar um artigo ou fazer uma pergunta no Chat com IA"
           }
         },
         "zh-Hans" : {
@@ -351,6 +477,18 @@
             "value" : "Toca para empezar a aprender"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez pour commencer à apprendre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca per iniziare a imparare"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -361,6 +499,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "탭해서 학습 시작하기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque para começar a aprender"
           }
         },
         "zh-Hans" : {
@@ -398,6 +542,18 @@
             "value" : "No hay tarjetas de aprendizaje"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune carte d'apprentissage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna scheda di studio"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -408,6 +564,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "학습 카드가 없습니다"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum cartão de estudo"
           }
         },
         "zh-Hans" : {
@@ -445,6 +607,18 @@
             "value" : "Margen para profundizar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À approfondir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da approfondire"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -455,6 +629,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "더 깊이 파고들 여지 있음"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dá para aprofundar"
           }
         },
         "zh-Hans" : {
@@ -492,6 +672,18 @@
             "value" : "Necesita actualización"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À mettre à jour"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da aggiornare"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -502,6 +694,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "업데이트 필요"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa de atualização"
           }
         },
         "zh-Hans" : {
@@ -539,6 +737,18 @@
             "value" : "Conocimiento nuevo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle connaissance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuova conoscenza"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -549,6 +759,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "새로운 지식"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo conhecimento"
           }
         },
         "zh-Hans" : {
@@ -586,6 +802,18 @@
             "value" : "Repaso"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Révision"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripasso"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -596,6 +824,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "복습"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisão"
           }
         },
         "zh-Hans" : {
@@ -633,6 +867,18 @@
             "value" : "Comprensión superficial"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compréhension superficielle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprensione superficiale"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -643,6 +889,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "이해가 얕음"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compreensão superficial"
           }
         },
         "zh-Hans" : {
@@ -680,6 +932,18 @@
             "value" : "Aprendizaje de hoy"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À apprendre aujourd'hui"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da imparare oggi"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -690,6 +954,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "오늘의 학습"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para aprender hoje"
           }
         },
         "zh-Hans" : {

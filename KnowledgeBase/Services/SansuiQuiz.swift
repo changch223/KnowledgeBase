@@ -140,7 +140,7 @@ nonisolated enum SansuiQuiz {
     /// 画面に出す答えは要点そのもの。AI の書いた答えは使わないので、間違った答えを見せることはない。
     static func parse(_ raw: String, insight: String, examples: [String] = []) -> QuizFace? {
         // 見出しは言語によって訳されることがある
-        guard let rawQ = field(/(?:Question|Pregunta|Frage|問題|问题|問い|질문|문제|Q|P|F)/, in: String(raw.prefix(1000))) else { return nil }
+        guard let rawQ = field(/(?:Question|Pregunta|Pergunta|Domanda|Frage|問題|问题|問い|질문|문제|Q|P|F|D)/, in: String(raw.prefix(1000))) else { return nil }
         let q = unquoted(rawQ)
         guard !examples.contains(q) else { return nil }   // 例の写し
         guard (6...120).contains(q.count), q.contains(where: { "?？".contains($0) }),
@@ -154,13 +154,14 @@ nonisolated enum SansuiQuiz {
 
     /// 「見出し: 中身」の中身 (次の見出しか行末まで)。例を復唱してから答えることがあるので、最後のものを使う。
     private static func field(_ label: Regex<Substring>, in raw: String) -> String? {
-        // 「A:」だけの行は次の行とつなぎ、1 行に詰まった見出しは行を分ける (前置きの文とはつながない)
-        let text = raw.replacing(/(^|\n)([\s*#\-]*(?:Question|Pregunta|Frage|Answer|Respuesta|Antwort|問題|问题|問い|질문|문제|答え|答案|回答|정답|답|答|[QAPFR])\s*\d*[\s*]*[:：])[ *]*\n+\s*/.ignoresCase(), with: { "\($0.1)\($0.2) " })
-            .replacing(/[ *　]+([QAPFR]\s*\d*\s*\**\s*[:：])/.ignoresCase(), with: { "\n\($0.1)" })
+        // 「A:」だけの行は次の行とつなぎ、1 行に詰まった見出しは行を分ける (前置きの文とはつながない)。
+        // D (Domanda) は行頭だけ。文中の「vitamine D :」で問いを切らないため
+        let text = raw.replacing(/(^|\n)([\s*#\-]*(?:Question|Pregunta|Pergunta|Domanda|Frage|Answer|Respuesta|Resposta|Risposta|Réponse|Antwort|問題|问题|問い|질문|문제|答え|答案|回答|정답|답|答|[QAPFRD])\s*\d*[\s*]*[:：])[ *]*\n+\s*/.ignoresCase(), with: { "\($0.1)\($0.2) " })
+            .replacing(/[ *　]+((?:Answer|Respuesta|Resposta|Risposta|Réponse|Antwort|[QAPFR])\s*\d*\s*\**\s*[:：])/.ignoresCase(), with: { "\n\($0.1)" })
         var found: String?
         for line in text.split(whereSeparator: \.isNewline) {
             guard let i = line.firstIndex(where: { $0 == ":" || $0 == "：" }) else { continue }
-            let head = line[..<i].filter { !" *#-　".contains($0) && !$0.isNumber }
+            let head = line[..<i].filter { !" *#-　\u{00A0}\u{202F}".contains($0) && !$0.isNumber }
             let value = line[line.index(after: i)...].trimmingCharacters(in: CharacterSet(charactersIn: " *　"))
             if !value.isEmpty, (try? label.ignoresCase().wholeMatch(in: String(head))) != nil { found = value }
         }

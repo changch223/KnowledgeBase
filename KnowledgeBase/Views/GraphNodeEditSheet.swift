@@ -129,7 +129,7 @@ struct GraphNodeEditSheet: View {
             _ = try store.rename(node, to: trimmedDraft)
             dismiss()
         } catch {
-            errorMessage = "保存に失敗しました。"
+            errorMessage = String(localized: "graph.error.save")
         }
     }
 
@@ -139,7 +139,7 @@ struct GraphNodeEditSheet: View {
             try store.merge(source: node, into: target)
             dismiss()
         } catch {
-            errorMessage = "統合に失敗しました。"
+            errorMessage = String(localized: "graph.error.merge")
         }
     }
 
@@ -149,7 +149,7 @@ struct GraphNodeEditSheet: View {
             try store.delete(node)
             dismiss()
         } catch {
-            errorMessage = "削除に失敗しました。"
+            errorMessage = String(localized: "graph.error.delete")
         }
     }
 }

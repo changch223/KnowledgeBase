@@ -136,6 +136,19 @@ struct CategoryRegistryTests {
         }
     }
 
+    /// 分野名は全言語をまたいで順番で解決する。同じつづり (Arte / Design / Sport など) が別の順番にあると誤変換になる。
+    @Test func testSharedSeedNamesSitAtTheSameIndexInEveryLanguage() {
+        var index: [String: Int] = [:]
+        for language in PipelineLanguage.allCases {
+            for seed in CategorySeed.allSeeds(for: language) {
+                #expect(index[seed.name] == nil || index[seed.name] == seed.order, "\(language) \(seed.name)")
+                index[seed.name] = seed.order
+            }
+            #expect(CategorySeed.seedDefinitions(for: language).map(\.name) == CategorySeed.allSeeds(for: language).map(\.name))
+            #expect(CategorySeed.otherCategory(for: language).name == CategorySeed.allSeeds(for: language).last?.name)
+        }
+    }
+
     @Test func testForeignSeedNamesExcludingZhHansContainsJaAndZhHantOnlyNames() {
         let foreign = CategorySeed.foreignSeedNames(excluding: .zhHans)
         // ja のシード名は zh-Hans から見て foreign

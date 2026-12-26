@@ -1,0 +1,10 @@
+{
+    "extension_name": {
+        "message": "Knowledge Base",
+        "description": "The display name for the extension."
+    },
+    "extension_description": {
+        "message": "Enregistrer automatiquement dans Knowledge Base les pages ouvertes dans Safari",
+        "description": "Description of what the extension does."
+    }
+}

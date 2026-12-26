@@ -9,7 +9,7 @@
 //
 //  「ズレ」の定義: 「今初回起動したら選ばれる言語」(= `PipelineLanguage.fromPreferredLanguages`
 //  で端末の優先言語から解決した値、初回固定 `lockIfFirstLaunch` と同じ解決ロジック) ≠
-//  「現在の生成言語」(= 保存済み `PipelineLanguage`)。未対応言語の端末で fallback (ja) が
+//  「現在の生成言語」(= 保存済み `PipelineLanguage`)。未対応言語の端末で fallback (en) が
 //  現在の生成言語と一致する場合はズレなしとみなす (出さない)。
 //
 

@@ -118,7 +118,7 @@ struct GraphNodeDetailView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                Text(otherEnd?.name ?? "(削除済)")
+                Text(otherEnd?.name ?? String(localized: "graph.node.deleted"))
                     .font(.body)
                     .foregroundStyle(.primary)
             }

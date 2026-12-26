@@ -579,5 +579,254 @@
     }
    ]
   }
+ ],
+ "fr": [
+  {
+   "id": "sleep",
+   "name": "Sommeil",
+   "items": [
+    {
+     "title": "Quand prendre un bain",
+     "insight": "Un bain chaud pris 1 à 2 heures avant le coucher aide à s'endormir",
+     "question": "Combien de temps avant le coucher prendre un bain chaud pour mieux s'endormir ?",
+     "answer": "1 à 2 heures",
+     "note": "L'envie de dormir vient souvent quand le corps se refroidit."
+    },
+    {
+     "title": "Garder la même heure de lever",
+     "insight": "Une heure de lever régulière aide à garder un bon rythme de sommeil",
+     "question": "Que faut-il garder identique chaque jour pour préserver son rythme de sommeil ?",
+     "answer": "heure de lever",
+     "note": "Évitez de trop la décaler les jours de repos."
+    },
+    {
+     "title": "Le café de l'après-midi et le sommeil",
+     "insight": "L'effet de la caféine dure des heures : levez le pied en fin d'après-midi",
+     "question": "Quelle substance agit pendant des heures et se limite en fin d'après-midi ?",
+     "answer": "caféine",
+     "note": "Chacun réagit différemment. Après une mauvaise nuit, repensez à l'heure de votre dernier café."
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Argent",
+   "items": [
+    {
+     "title": "Par où commencer son budget",
+     "insight": "Pour revoir un budget, commencez par les dépenses fixes : l'économie se répète chaque mois",
+     "question": "Quelles dépenses revoir en premier pour que l'économie se répète chaque mois ?",
+     "answer": "dépenses fixes",
+     "note": "Forfait mobile, assurances, abonnements inutilisés : un seul changement, des économies tous les mois."
+    },
+    {
+     "title": "Épargner d'abord",
+     "insight": "Mettez l'épargne de côté le jour de la paie, pas avec ce qu'il reste",
+     "question": "Quel est le meilleur moment pour mettre l'épargne de côté ?",
+     "answer": "jour de la paie",
+     "note": "Une fois l'argent mis de côté, vivre avec le reste devient naturel."
+    },
+    {
+     "title": "La règle de 72",
+     "insight": "72 ÷ taux d'intérêt (%) donne à peu près le nombre d'années pour doubler une somme",
+     "question": "Quel nombre diviser par le taux d'intérêt pour estimer quand une somme va doubler ?",
+     "answer": "72",
+     "note": "À 3 % d'intérêts composés, 72 ÷ 3 donne environ 24 ans. Ce n'est qu'une estimation rapide."
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "Utiliser l'IA",
+   "items": [
+    {
+     "title": "Ajouter un exemple",
+     "insight": "Ajouter un exemple à une demande rend les réponses de l'IA plus régulières",
+     "question": "Que peut-on ajouter à une demande pour rendre les réponses de l'IA plus régulières ?",
+     "answer": "un exemple",
+     "note": "Montrer un modèle est souvent plus clair que décrire le format voulu."
+    },
+    {
+     "title": "Vérifier ce que dit l'IA",
+     "insight": "L'IA peut écrire des erreurs convaincantes : vérifiez l'important à la source",
+     "question": "L'IA peut écrire des erreurs convaincantes. Où vérifier ce qui est important ?",
+     "answer": "source",
+     "note": "Les chiffres, les noms et les dates méritent une attention particulière."
+    },
+    {
+     "title": "Commencer par l'objectif",
+     "insight": "Donnez d'abord votre objectif à l'IA : la réponse risque moins de dévier",
+     "question": "Que faut-il dire d'abord à l'IA pour que la réponse ne dévie pas ?",
+     "answer": "objectif",
+     "note": "Savoir à quoi ça sert aide à trier ce qui compte et ce qui ne compte pas."
+    }
+   ]
+  }
+ ],
+ "it": [
+  {
+   "id": "sleep",
+   "name": "Sonno",
+   "items": [
+    {
+     "title": "Quando fare il bagno",
+     "insight": "Un bagno caldo 1–2 ore prima di dormire aiuta ad addormentarsi",
+     "question": "Quanto prima di dormire conviene fare un bagno caldo per addormentarsi meglio?",
+     "answer": "1–2 ore",
+     "note": "Il sonno tende ad arrivare mentre il corpo si raffredda."
+    },
+    {
+     "title": "Svegliarsi sempre alla stessa ora",
+     "insight": "Un orario di sveglia regolare aiuta a mantenere il ritmo del sonno",
+     "question": "Che cosa conviene tenere uguale ogni giorno per mantenere il ritmo del sonno?",
+     "answer": "orario di sveglia",
+     "note": "Cerca di non spostarlo troppo nei giorni liberi."
+    },
+    {
+     "title": "Il caffè del pomeriggio e il sonno",
+     "insight": "L'effetto della caffeina dura ore: vacci piano nel tardo pomeriggio",
+     "question": "Quale sostanza agisce per ore e va limitata nel tardo pomeriggio?",
+     "answer": "caffeina",
+     "note": "Ognuno reagisce in modo diverso. Dopo una notte agitata, ripensa all'ora dell'ultimo caffè."
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Soldi",
+   "items": [
+    {
+     "title": "Da dove iniziare con il bilancio",
+     "insight": "Per rivedere il bilancio parti dalle spese fisse: il risparmio si ripete ogni mese",
+     "question": "Quali spese rivedere per prime perché il risparmio si ripeta ogni mese?",
+     "answer": "spese fisse",
+     "note": "Telefono, assicurazioni, abbonamenti inutilizzati: li sistemi una volta e risparmi ogni mese."
+    },
+    {
+     "title": "Prima risparmiare",
+     "insight": "Metti da parte i risparmi il giorno dello stipendio, non con quello che avanza",
+     "question": "Qual è il momento migliore per mettere da parte i risparmi?",
+     "answer": "giorno dello stipendio",
+     "note": "Una volta messi da parte, vivere con il resto diventa la norma."
+    },
+    {
+     "title": "La regola del 72",
+     "insight": "72 ÷ tasso di interesse (%) dà all'incirca gli anni in cui una somma raddoppia",
+     "question": "Quale numero si divide per il tasso di interesse per stimare quando una somma raddoppia?",
+     "answer": "72",
+     "note": "Con un interesse composto del 3%, 72 ÷ 3 fa circa 24 anni. È solo una stima rapida."
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "Usare l'IA",
+   "items": [
+    {
+     "title": "Aggiungi un esempio",
+     "insight": "Aggiungere un esempio alla richiesta rende più costanti le risposte dell'IA",
+     "question": "Che cosa puoi aggiungere a una richiesta per rendere più costanti le risposte dell'IA?",
+     "answer": "un esempio",
+     "note": "Mostrare un modello è spesso più chiaro che descrivere il formato."
+    },
+    {
+     "title": "Controlla ciò che dice l'IA",
+     "insight": "L'IA può scrivere errori convincenti: verifica le cose importanti alla fonte",
+     "question": "L'IA può scrivere errori convincenti. Dove conviene verificare le cose importanti?",
+     "answer": "fonte",
+     "note": "Numeri, nomi e date meritano un controllo in più."
+    },
+    {
+     "title": "Parti dall'obiettivo",
+     "insight": "Di' subito all'IA il tuo obiettivo e la risposta rischia meno di divagare",
+     "question": "Che cosa conviene dire subito all'IA perché la risposta non divaghi?",
+     "answer": "obiettivo",
+     "note": "Sapere a cosa serve aiuta a distinguere ciò che conta."
+    }
+   ]
+  }
+ ],
+ "pt-BR": [
+  {
+   "id": "sleep",
+   "name": "Sono",
+   "items": [
+    {
+     "title": "Quando tomar banho",
+     "insight": "Um banho quente 1 a 2 horas antes de dormir ajuda a pegar no sono",
+     "question": "Quanto tempo antes de dormir vale tomar um banho quente para pegar no sono?",
+     "answer": "1 a 2 horas",
+     "note": "O sono costuma vir enquanto o corpo esfria."
+    },
+    {
+     "title": "Acordar sempre no mesmo horário",
+     "insight": "Um horário fixo para acordar ajuda a manter o ritmo do sono",
+     "question": "O que vale manter igual todos os dias para preservar o ritmo do sono?",
+     "answer": "horário fixo para acordar",
+     "note": "Tente não mudar muito nos dias de folga."
+    },
+    {
+     "title": "O café da tarde e o sono",
+     "insight": "O efeito da cafeína dura horas, então pegue leve no fim da tarde",
+     "question": "Qual substância age por horas e deve ser reduzida no fim da tarde?",
+     "answer": "cafeína",
+     "note": "Cada pessoa reage de um jeito. Depois de uma noite ruim, lembre a hora do último café."
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Dinheiro",
+   "items": [
+    {
+     "title": "Por onde começar o orçamento",
+     "insight": "Comece a revisar o orçamento pelos gastos fixos, onde a economia se repete todo mês",
+     "question": "Que gastos revisar primeiro para que a economia se repita todo mês?",
+     "answer": "gastos fixos",
+     "note": "Celular, seguros e assinaturas sem uso: ajuste uma vez e economize todo mês."
+    },
+    {
+     "title": "Guardar primeiro",
+     "insight": "Separe o dinheiro da poupança no dia do pagamento, e não do que sobrar",
+     "question": "Qual é o melhor momento para separar o dinheiro da poupança?",
+     "answer": "dia do pagamento",
+     "note": "Depois de separar, viver com o resto vira o padrão."
+    },
+    {
+     "title": "A regra dos 72",
+     "insight": "72 ÷ taxa de juros (%) dá mais ou menos os anos para o dinheiro dobrar",
+     "question": "Que número se divide pela taxa de juros para estimar quando o dinheiro dobra?",
+     "answer": "72",
+     "note": "Com juros compostos de 3%, 72 ÷ 3 dá uns 24 anos. É só uma estimativa rápida."
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "Usar IA",
+   "items": [
+    {
+     "title": "Inclua um exemplo",
+     "insight": "Incluir um exemplo no pedido deixa as respostas da IA mais consistentes",
+     "question": "O que incluir no pedido para deixar as respostas da IA mais consistentes?",
+     "answer": "um exemplo",
+     "note": "Mostrar um modelo costuma ser mais claro do que descrever o formato."
+    },
+    {
+     "title": "Confira o que a IA diz",
+     "insight": "A IA pode escrever erros convincentes, então confira o importante na fonte",
+     "question": "A IA pode escrever erros convincentes. Onde conferir o que é importante?",
+     "answer": "fonte",
+     "note": "Números, nomes e datas merecem atenção especial."
+    },
+    {
+     "title": "Comece pelo objetivo",
+     "insight": "Diga primeiro seu objetivo à IA, e a resposta tende a desviar menos",
+     "question": "O que dizer primeiro à IA para a resposta não desviar?",
+     "answer": "objetivo",
+     "note": "Saber para que serve ajuda a separar o que importa do que não importa."
+    }
+   ]
+  }
  ]
 }

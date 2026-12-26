@@ -7,7 +7,8 @@
 //  ユーザーごとに 1 つに固定される (docs/HANDOFF.md §2-2 の設計判断)。
 //
 //  - 保存値は App Group UserDefaults (`userDefaultsKey`) に
-//    "ja" / "zh-Hans" / "zh-Hant" / "en" / "ko" / "es" / "de" で永続化。
+//    "ja" / "zh-Hans" / "zh-Hant" / "en" / "ko" / "es" / "de" /
+//    "fr" / "it" / "pt-BR" で永続化。
 //  - 未設定 (初回起動、既存ユーザー含む) は端末の優先言語から解決する (`fromPreferredLanguages`)。
 //  - `current` はプロセス内キャッシュ付き (毎回 UserDefaults / Locale を読まない)。
 //  - 実際の read/write は `LanguageSettingsStore` (protocol + UserDefaults/InMemory 実装) が担う。
@@ -25,6 +26,9 @@ enum PipelineLanguage: String, Sendable, CaseIterable {
     case ko
     case es
     case de
+    case fr
+    case it
+    case ptBR = "pt-BR"
 
     /// App Group UserDefaults に保存する際のキー。`LanguageSettingsStore` も同じキーを使う (DRY)。
     static let userDefaultsKey = "settings.pipelineLanguage"
@@ -56,22 +60,31 @@ enum PipelineLanguage: String, Sendable, CaseIterable {
     }
 
     /// 端末の優先言語リスト (`Locale.preferredLanguages` 形式) から解決する純関数。
-    /// 先頭言語コードのみ見る。zh 系は繁体字判定 (Hant / TW / HK / MO) 以外を簡体字扱いにする。
-    /// ja / zh / en / ko / es / de 以外は全て ja にフォールバックする
-    /// (Phase A〜C は日中英韓西独 7 言語のみ対応)。
+    /// 上から順に見て、最初の対応言語を使う (iOS が画面の言語を選ぶ順番とほぼ同じ。
+    /// 例外: pt-PT の次に英語がある端末では、画面は英語、AI は読みやすいポルトガル語になる)。
+    /// 1 つも対応していなければ英語 (画面も英語になるので、AI の出力だけ日本語にならないように)。
+    /// zh 系は繁体字判定 (Hant / TW / HK / MO) 以外を簡体字扱いにする。pt-PT も pt-BR を使う。
     static func fromPreferredLanguages(_ preferredLanguages: [String]) -> PipelineLanguage {
-        guard let first = preferredLanguages.first?.lowercased() else { return .ja }
-        if first.hasPrefix("zh") {
-            if first.contains("hant") || first.contains("-tw") || first.contains("-hk") || first.contains("-mo") {
-                return .zhHant
-            }
-            return .zhHans
+        if preferredLanguages.isEmpty { return .ja }
+        return preferredLanguages.lazy.compactMap(supported).first ?? .en
+    }
+
+    private static func supported(_ identifier: String) -> PipelineLanguage? {
+        let id = identifier.lowercased()
+        switch id.split(whereSeparator: { "-_".contains($0) }).first {
+        case "ja": return .ja
+        case "zh":
+            let hant = ["hant", "-tw", "-hk", "-mo"].contains { id.contains($0) } && !id.contains("hans")
+            return hant ? .zhHant : .zhHans
+        case "en": return .en
+        case "ko": return .ko
+        case "es": return .es
+        case "de": return .de
+        case "fr": return .fr
+        case "it": return .it
+        case "pt": return .ptBR
+        default: return nil
         }
-        if first.hasPrefix("en") { return .en }
-        if first.hasPrefix("ko") { return .ko }
-        if first.hasPrefix("es") { return .es }
-        if first.hasPrefix("de") { return .de }
-        return .ja
     }
 
     /// テスト / 設定変更後にプロセスキャッシュを無効化する。
@@ -92,6 +105,9 @@ enum PipelineLanguage: String, Sendable, CaseIterable {
         case .ko: return "한국어"
         case .es: return "Español"
         case .de: return "Deutsch"
+        case .fr: return "Français"
+        case .it: return "Italiano"
+        case .ptBR: return "Português (Brasil)"
         }
     }
 
@@ -105,6 +121,9 @@ enum PipelineLanguage: String, Sendable, CaseIterable {
         case .ko: return "Korean"
         case .es: return "Spanish"
         case .de: return "German"
+        case .fr: return "French"
+        case .it: return "Italian"
+        case .ptBR: return "Brazilian Portuguese"
         }
     }
 
@@ -118,6 +137,9 @@ enum PipelineLanguage: String, Sendable, CaseIterable {
         case .ko: return "모든 출력은 한국어로 작성하세요."
         case .es: return "Escribe toda la salida en español."
         case .de: return "Schreibe die gesamte Ausgabe auf Deutsch."
+        case .fr: return "Rédige toute la sortie en français."
+        case .it: return "Scrivi tutto l'output in italiano."
+        case .ptBR: return "Escreva toda a saída em português do Brasil."
         }
     }
 
@@ -134,6 +156,9 @@ enum PipelineLanguage: String, Sendable, CaseIterable {
         case .ko: return ["제가 이해한 바로는", "일반적으로", "참고용으로만"]
         case .es: return ["Según tengo entendido", "Por lo general", "Solo a modo de referencia"]
         case .de: return ["Soweit ich es verstehe", "Im Allgemeinen", "Nur zur Orientierung"]
+        case .fr: return ["D'après ce que je comprends", "En général", "À titre indicatif"]
+        case .it: return ["Da quanto capisco", "In generale", "Solo a titolo indicativo"]
+        case .ptBR: return ["Pelo que entendo", "De modo geral", "Apenas como referência"]
         }
     }
 
@@ -149,6 +174,9 @@ enum PipelineLanguage: String, Sendable, CaseIterable {
         case .ko: return ["모릅니다", "답변할 수 없습니다", "관련 정보가 없습니다", "잘 모르겠습니다"]
         case .es: return ["No lo sé", "No puedo responder", "No hay información disponible", "No estoy seguro"]
         case .de: return ["Ich weiß es nicht", "Ich kann nicht antworten", "Keine Informationen verfügbar", "Ich bin mir nicht sicher"]
+        case .fr: return ["Je ne sais pas", "Je ne peux pas répondre", "Aucune information disponible", "Je ne suis pas sûr"]
+        case .it: return ["Non lo so", "Non posso rispondere", "Nessuna informazione disponibile", "Non sono sicuro"]
+        case .ptBR: return ["Não sei", "Não posso responder", "Nenhuma informação disponível", "Não tenho certeza"]
         }
     }
 
@@ -167,13 +195,16 @@ enum PipelineLanguage: String, Sendable, CaseIterable {
         case .ko: return .korean
         case .es: return .spanish
         case .de: return .german
+        case .fr: return .french
+        case .it: return .italian
+        case .ptBR: return .portuguese
         }
     }
 
     /// 検知された入力言語 (`LanguageDetector.detect` の戻り値) が、この pipeline 言語と
     /// 「翻訳不要」とみなせるほど一致するか。ja パイプラインは `.japanese` のみ一致、
     /// zh パイプライン (Hans/Hant どちらでも) は検知が zh-Hans/zh-Hant いずれでも一致する。
-    /// en パイプラインは `.english` のみ一致する。ko/es/de は `LanguageDetector.detect` に専用
+    /// en パイプラインは `.english` のみ一致する。ko/es/de/fr/it/pt は `LanguageDetector.detect` に専用
     /// case がないため `.other(raw)` で来る (`NLLanguage.korean/.spanish/.german` の rawValue は
     /// それぞれ "ko"/"es"/"de")、raw の prefix 判定で一致させる。
     func matches(detected: DetectedLanguage) -> Bool {
@@ -190,6 +221,12 @@ enum PipelineLanguage: String, Sendable, CaseIterable {
             return raw.lowercased().hasPrefix("es")
         case (.de, .other(let raw)):
             return raw.lowercased().hasPrefix("de")
+        case (.fr, .other(let raw)):
+            return raw.lowercased().hasPrefix("fr")
+        case (.it, .other(let raw)):
+            return raw.lowercased().hasPrefix("it")
+        case (.ptBR, .other(let raw)):
+            return raw.lowercased().hasPrefix("pt")  // 検知は "pt" で来る
         default:
             return false
         }

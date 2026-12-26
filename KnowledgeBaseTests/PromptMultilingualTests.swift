@@ -205,6 +205,12 @@ struct PromptMultilingualTests {
             "¿Qué artículos guardé recientemente?", "Resumen de los últimos artículos guardados", "artículos de esta semana",
             // de
             "Was habe ich kürzlich gespeichert? Zusammenfassung bitte", "Fasse die neuesten Artikel zusammen", "Artikel von dieser Woche",
+            // fr
+            "Quels articles ai-je enregistrés récemment ?", "Résumé de mes derniers articles", "Qu'est-ce que j'ai lu cette semaine ?",
+            // it
+            "Quali articoli ho salvato di recente?", "Riassunto degli ultimi articoli salvati", "articoli di questa settimana",
+            // pt
+            "O que eu salvei recentemente?", "Resumo dos últimos artigos salvos", "artigos desta semana", "O que li recentemente?",
         ]
         for q in positives {
             #expect(ChatService.isRecencyQuery(q), "should be recency: \(q)")
@@ -219,6 +225,10 @@ struct PromptMultilingualTests {
             "最新のiPhoneは?",
             "Was ist Swift?",
             "What is RAG?",
+            "Quel est le dernier iPhone ?", "Qual è l'ultimo iPhone?", "Qual é o último iPhone?",
+            // 別の言語・別の意味の同じつづり (letto = ベッド、salvo = 〜を除いて、résumé = 履歴書)
+            "What is the latest résumé format?", "Consigli per il letto: ultime tendenze", "¿Cuál es el último disco de Los Salvo?",
+            "Mostre um artigo sobre Swift", "Un article sur Swift", "Un articolo su Swift",
         ]
         for q in negatives {
             #expect(!ChatService.isRecencyQuery(q), "should NOT be recency: \(q)")
