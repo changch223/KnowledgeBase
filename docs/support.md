@@ -4,11 +4,14 @@
 
 ## お問い合わせ / Contact
 
-ご質問・不具合報告・ご要望は **GitHub Issues** よりお願いします:
+ご質問・不具合報告・ご要望・ご感想は、こちらのフォームからお送りください。ログインは不要です。
 
-👉 **https://github.com/changch223/KnowledgeBase/issues**
+👉 **[ご意見・ご感想フォーム / Feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdKLVu9Bo2mef1ct0fjcl8bixQN9zPfY-TpyZvTTVw455mApw/viewform)**
 
-For questions, bug reports, or feature requests, please open a GitHub Issue at the link above.
+Send questions, bug reports, ideas, or comments with the form above. No sign-in needed, and any language is fine.
+
+返信が必要な方は、フォームにメールアドレスをご記入ください (任意)。[GitHub Issues](https://github.com/changch223/KnowledgeBase/issues) でも受け付けています。
+If you would like a reply, add your email address in the form (optional). You can also open a [GitHub Issue](https://github.com/changch223/KnowledgeBase/issues).
 
 不具合報告では以下があると対応がスムーズです:
 - 端末モデル (例: iPhone 17)
