@@ -8,7 +8,10 @@
 import XCTest
 
 final class SansuiUITests: XCTestCase {
-    override func setUpWithError() throws { continueAfterFailure = false }
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait   // 起動テスト (LaunchTests) は横向きのまま終わることがある
+    }
 
     @MainActor
     private func keep(_ name: String) {

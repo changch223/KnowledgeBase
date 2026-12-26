@@ -2,7 +2,7 @@
 //  SuggestedPromptGeneratorTests.swift
 //  KnowledgeTreeTests
 //
-//  spec 056 — DefaultSuggestedPromptGenerator (動的生成 + cache + truncate) の単体テスト 6 ケース。
+//  spec 056 — DefaultSuggestedPromptGenerator (動的生成 + cache) の単体テスト 6 ケース。
 //
 
 import Testing
@@ -91,9 +91,9 @@ struct SuggestedPromptGeneratorTests {
         #expect(prompts[2].sourceType == .genericFallback)
     }
 
-    // MARK: - 4. 30 字超過 → truncate
+    // MARK: - 4. 長い名前でも、送る質問は切らない
 
-    @Test func testLongConceptPageNameTruncatedWithEllipsis() async throws {
+    @Test func testLongConceptPageNameIsSentWhole() async throws {
         let container = try makeContainer()
         let context = container.mainContext
         let defaults = makeIsolatedDefaults()
@@ -106,9 +106,7 @@ struct SuggestedPromptGeneratorTests {
         let prompts = await generator.generateSuggestedPrompts(in: context)
         let cpPrompt = prompts.first(where: { $0.sourceType == .latestConceptPage })
         #expect(cpPrompt != nil)
-        // 30 字以内 (truncate 効いている)
-        #expect(cpPrompt!.text.count <= 30)
-        #expect(cpPrompt!.text.contains("…"))
+        #expect(cpPrompt!.text.contains(cp.name))
     }
 
     // MARK: - 5. 同日 cache (call count 1)

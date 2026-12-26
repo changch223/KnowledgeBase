@@ -546,11 +546,11 @@ final class ChatService: ChatServiceProtocol {
             // de
             "artikel*", "gespeichert*", "zusammenfassung*", "gelesen*",
             // fr (article* は en と共通)
-            "enregistré*", "enregistre*", "sauvegardé*", "résumé des", "résumé de mes", "résumer", "résume", "résumez", "ai lu", "avons lu", "articles lus",
+            "enregistré*", "enregistre*", "sauvegardé*", "résumé des", "résumé de mes", "résumé de cette", "résumer", "résume", "résumez", "ai lu", "avons lu", "articles lus",
             // it
             "articol*", "salvat*", "riassunt*", "riassumi", "riepilogo", "ho letto", "che ho letti", "articoli letti",
             // pt
-            "artigo*", "salvei", "eu salvo", "salvos recentemente", "que salvou", "resumo*", "resuma", "que li", "eu li", "lido", "lidos",
+            "artigo*", "salvei", "eu salvo", "foi salvo", "itens salvos", "salvos recentemente", "que salvou", "resumo*", "resuma", "que li", "eu li", "lido", "lidos",
         ]
         // 中国語固有の語。日本語でも使う漢字語 (文章 / 重点 / 摘要 / 本週 / 近期 など) を含むため、
         // かな (ひらがな・カタカナ) を含まない質問にだけ適用する (日本語の質問の挙動を main と同じに保つ)。

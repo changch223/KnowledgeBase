@@ -162,7 +162,7 @@ nonisolated enum SansuiQuiz {
         for line in text.split(whereSeparator: \.isNewline) {
             guard let i = line.firstIndex(where: { $0 == ":" || $0 == "：" }) else { continue }
             let head = line[..<i].filter { !" *#-　\u{00A0}\u{202F}".contains($0) && !$0.isNumber }
-            let value = line[line.index(after: i)...].trimmingCharacters(in: CharacterSet(charactersIn: " *　"))
+            let value = line[line.index(after: i)...].trimmingCharacters(in: CharacterSet(charactersIn: " *　\u{00A0}\u{202F}"))
             if !value.isEmpty, (try? label.ignoresCase().wholeMatch(in: String(head))) != nil { found = value }
         }
         return found

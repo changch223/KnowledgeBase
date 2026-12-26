@@ -39,11 +39,11 @@ struct LintLogSummaryLabel: View {
         }
 
         var parts: [String] = []
-        if mergeCount > 0    { parts.append("統合 \(mergeCount)") }
-        if reclassifyCount > 0 { parts.append("再分類 \(reclassifyCount)") }
-        if deleteCount > 0   { parts.append("削除 \(deleteCount)") }
-        if linkCount > 0     { parts.append("リンク \(linkCount)") }
-        if promoteCount > 0  { parts.append("分野追加 \(promoteCount)") }
+        if mergeCount > 0    { parts.append(String(localized: "lintLog.summary.merged \(mergeCount)")) }
+        if reclassifyCount > 0 { parts.append(String(localized: "lintLog.summary.reclassified \(reclassifyCount)")) }
+        if deleteCount > 0   { parts.append(String(localized: "lintLog.summary.deleted \(deleteCount)")) }
+        if linkCount > 0     { parts.append(String(localized: "lintLog.summary.linked \(linkCount)")) }
+        if promoteCount > 0  { parts.append(String(localized: "lintLog.summary.categoriesAdded \(promoteCount)")) }
 
         guard !parts.isEmpty else { return nil }
         return parts.joined(separator: "・")

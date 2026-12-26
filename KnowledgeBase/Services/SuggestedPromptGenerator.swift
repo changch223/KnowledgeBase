@@ -11,7 +11,7 @@
 //   (c) 固定: 「最近保存した記事の要点は?」
 //   (d) 3 件未満なら generic fallback で埋める
 //
-//  各 prompt は最大 30 字、超過時 truncate (... 付き)。
+//  表示した文をそのまま質問として送るので、文は切らない (長い名前は表示側の行数で省略する)。
 //  UserDefaults `spec056_suggested_prompts_cache` に 1 日 1 回 cache。
 //
 
@@ -40,7 +40,6 @@ protocol SuggestedPromptGeneratorProtocol: AnyObject {
 @MainActor
 final class DefaultSuggestedPromptGenerator: SuggestedPromptGeneratorProtocol {
     static let cacheKey = "spec056_suggested_prompts_cache"
-    static let maxChars = 30
 
     private let defaults: UserDefaults
     private let now: () -> Date
@@ -78,13 +77,13 @@ final class DefaultSuggestedPromptGenerator: SuggestedPromptGeneratorProtocol {
 
         // (a) 最新 ConceptPage
         if let cp = await fetchLatestConceptPage(in: context) {
-            let text = truncate(String(localized: "chat.suggested.aboutTopic \(cp.name)"), maxChars: Self.maxChars)
+            let text = String(localized: "chat.suggested.aboutTopic \(cp.name)")
             prompts.append(.init(id: UUID(), text: text, sourceType: .latestConceptPage))
         }
 
         // (b) 最新 Category (Article.categoryRaw distinct、最新 savedAt の Article から)
         if let cat = await fetchLatestCategory(in: context) {
-            let text = truncate(String(localized: "chat.suggested.categoryNews \(cat)"), maxChars: Self.maxChars)
+            let text = String(localized: "chat.suggested.categoryNews \(cat)")
             prompts.append(.init(id: UUID(), text: text, sourceType: .latestCategory))
         }
 
@@ -146,10 +145,5 @@ final class DefaultSuggestedPromptGenerator: SuggestedPromptGeneratorProtocol {
             }
         }
         return nil
-    }
-
-    private func truncate(_ s: String, maxChars: Int) -> String {
-        guard s.count > maxChars else { return s }
-        return String(s.prefix(maxChars - 1)) + "…"
     }
 }

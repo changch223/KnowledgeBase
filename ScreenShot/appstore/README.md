@@ -6,7 +6,7 @@
 
 ## v2.0 (2026-11)
 - 元画像はシミュレータのデモデータで撮る: `ScreenShot/capture.sh` (DEBUG ビルドの `-screenshotDemo` モード。
-  iPhone 17 Pro で 7 ロケール × 5 画面を `ScreenShot/<locale>/` に保存。in-memory のデモデータなので実データや iCloud に触れない)。
+  iPhone 17 Pro で 10 ロケール × 6 画面を `ScreenShot/<locale>/` に保存。in-memory のデモデータなので実データや iCloud に触れない)。
 - 合成と PNG 化: `cd ScreenShot/appstore && python3 build.py && ./render.sh`
 - 出力サイズは 4 種: 無印 1320×2868 (6.9″) / `-65` 1242×2688 (6.5″) / `-63` 1206×2622 (6.3″) / `-61` 1179×2556 (6.1″)。
 - 以下は v3 (v1.1) 当時の説明。PNG 化は下のループの代わりに `render.sh` を使えばよい。
@@ -14,7 +14,7 @@
 ---
 
 実機スクショに上帯キャプション(明朝)+ 端末フレーム(和紙背景)を合成した **1320×2868 / 6.9″** の App Store 用スライド。
-v3 では **ja / zh-Hans / zh-Hant / en / ko / es / de** の 7 ロケール分を一度に生成する(App Store v1.1 多言語リリース対応、
+v3 では **ja / zh-Hans / zh-Hant / en / ko / es / de / fr / it / pt-BR** の 10 ロケール分を一度に生成する(App Store v1.1 多言語リリース対応、
 `docs/app-store/RELEASE-MATERIALS.md` §1-J〔zh/en〕・§1-K〔ko/es/de〕のコピーと用語統一済み)。
 
 ## v2 ブラッシュアップ (Apple 公式スクショのベストプラクティス反映)
