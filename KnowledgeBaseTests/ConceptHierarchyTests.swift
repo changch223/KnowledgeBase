@@ -66,6 +66,23 @@ struct ConceptHierarchyTests {
         (try? context.fetch(FetchDescriptor<ConceptPage>())) ?? []
     }
 
+    @Test func testIdentifierStyleTopicNamesBecomeWords() throws {
+        let container = try makeContainer()
+        let context = container.mainContext
+        let article = makeArticle(url: "https://a.com/u", title: "Villes", categoryRaw: "科学", in: context)
+        ConceptSynthesisCommon.processConceptHierarchy(
+            article: article,
+            hierarchy: ConceptHierarchyOutput(broadConcept: "Climat_urbain", specificConcepts: ["couverture_arbre", "couverture arbre", "_", "Text-to-SQL", "生成AI"]),
+            context: context, refreshTrigger: nil, logger: logger
+        )
+        #expect(Set(fetchPages(context).map(\.name)) == ["Climat urbain", "couverture arbre", "Text-to-SQL", "生成AI"])
+    }
+
+    @Test func testEntityTypeNamesAreNotNames() {
+        for n in ["person", " concept ", "organization"] { #expect(SwiftDataArticleKnowledgeStore.isEntityTypeName(n)) }
+        for n in ["Concept", "personne", "Apple", "人物"] { #expect(!SwiftDataArticleKnowledgeStore.isEntityTypeName(n)) }
+    }
+
     // MARK: - 1. processConceptHierarchy: broad + specific を親子付きで作成
 
     @Test func testProcessConceptHierarchyCreatesBroadAndSpecific() throws {
