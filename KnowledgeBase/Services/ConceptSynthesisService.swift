@@ -1452,6 +1452,11 @@ enum ConceptSynthesisCommon {
     /// entity 名は 2 文字未満 (例: "AI" は 2 文字なので含まれる、1 文字は除外) で ambiguous なので skip。
     static let minEntityNameLength = 2
 
+    /// AI がまれに "couverture_arbre" のような識別子の形で名付けるので、"_" を空白に戻す。
+    static func cleanTopicName(_ raw: String) -> String {
+        raw.split(whereSeparator: { $0 == "_" || $0.isWhitespace }).joined(separator: " ")
+    }
+
     // MARK: - spec 089: 要点 → 元記事 の出典照合
 
     /// 各 insight を最も関連する relatedArticle に照合し、id 文字列 (該当なしは "") を同 index で返す。
@@ -1597,7 +1602,7 @@ enum ConceptSynthesisCommon {
         logger: Logger
     ) {
         let categoryRaw = resolveCategoryRaw(for: article)
-        let broadName = hierarchy.broadConcept.trimmingCharacters(in: .whitespacesAndNewlines)
+        let broadName = cleanTopicName(hierarchy.broadConcept)
         guard broadName.count >= minEntityNameLength else { return }
 
         var pages: [ConceptPage] = (try? context.fetch(FetchDescriptor<ConceptPage>())) ?? []
@@ -1612,7 +1617,7 @@ enum ConceptSynthesisCommon {
         // 2. 具体概念ページ (L2、parent = broad)。広い概念と同名は skip。
         var seen = Set<String>([broadName.lowercased()])
         for raw in hierarchy.specificConcepts {
-            let name = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            let name = cleanTopicName(raw)
             guard name.count >= minEntityNameLength else { continue }
             let lower = name.lowercased()
             guard !seen.contains(lower) else { continue }

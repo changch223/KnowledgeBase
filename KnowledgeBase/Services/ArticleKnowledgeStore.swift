@@ -151,7 +151,9 @@ final class SwiftDataArticleKnowledgeStore: ArticleKnowledgeStoreProtocol {
         }
 
         // Entities: order を生成順、salience 順は表示時に sort
-        for (idx, entityOutput) in (output.entities ?? []).enumerated() {
+        // 端末の AI がまれに種別名 ("person" / "concept" 等) をそのまま名前として返す。タグになるので保存しない。
+        let entities = (output.entities ?? []).filter { !Self.isEntityTypeName($0.name) }
+        for (idx, entityOutput) in entities.enumerated() {
             let entity = KnowledgeEntity(
                 knowledge: knowledge,
                 name: entityOutput.name,
@@ -165,6 +167,11 @@ final class SwiftDataArticleKnowledgeStore: ArticleKnowledgeStoreProtocol {
         }
 
         try saveContext()
+    }
+
+    /// 名前が `EntityType` の case 名そのものか (小文字だけ。"Concept" のような固有名は残す)。
+    static func isEntityTypeName(_ name: String) -> Bool {
+        EntityType(rawValue: name.trimmingCharacters(in: .whitespacesAndNewlines)) != nil
     }
 
     func fetchPendingArticles() throws -> [Article] {
